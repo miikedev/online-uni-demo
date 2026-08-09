@@ -1,18 +1,35 @@
 @import "tailwindcss";
 
-:root {
-  --background-rgb: 214, 219, 220;
-  --foreground-rgb: 0, 0, 0;
+@theme {
+  /* Brand */
+  --color-blue: #07466E;
+  --color-blue-dark: #053553;
+  --color-blue-darker: #032538;
+  --color-blue-mid: #0E5C8C;
+  --color-blue-tint: #EAF2F7;
+  --color-blue-tint-2: #DCE9F0;
+
+  /* Neutrals */
+  --color-white: #FFFFFF;
+  --color-ink: #1B2733;
+  --color-ink-soft: #5B6B78;
+  --color-border: #B9CEDA;
+
+  /* Semantic (status only) */
+  --color-green: #1E8E5A;
+  --color-orange: #C9791C;
+  --color-red: #C4362E;
+
+  --default-border-color: var(--color-border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background-rgb: 0, 0, 0;
-    --foreground-rgb: 255, 255, 255;
-  }
+@utility banner-gradient {
+  background:
+    radial-gradient(circle at top right, var(--color-blue-mid), transparent 55%),
+    linear-gradient(to bottom, var(--color-blue-dark), var(--color-blue-darker));
 }
 
 body {
-  background: rgb(var(--background-rgb));
-  color: rgb(var(--foreground-rgb));
+  background-color: var(--color-blue-tint);
+  color: var(--color-ink);
 }
