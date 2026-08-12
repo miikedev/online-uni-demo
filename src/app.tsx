@@ -10,7 +10,9 @@ export default function App() {
       root={props => (
         <>
           <Nav />
-          <Suspense>{props.children}</Suspense>
+          <main class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
+            <Suspense>{props.children}</Suspense>
+          </main>
         </>
       )}
     >

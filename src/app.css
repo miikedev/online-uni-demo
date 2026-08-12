@@ -24,6 +24,10 @@
   --color-ink-soft: #5B6B78;
   --color-border: #B9CEDA;
 
+  /* On-dark text (nav, footer) */
+  --color-ice: #C9DCE8;
+  --color-sky-mist: #8FB9D4;
+
   /* Semantic (status only) */
   --color-green: #1E8E5A;
   --color-orange: #C9791C;

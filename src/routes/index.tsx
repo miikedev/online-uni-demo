@@ -8,7 +8,7 @@ export default function Home() {
   const posts = createAsync(() => getPosts());
     console.log('posts', posts())
   return (
-    <main class="text-center mx-auto text-ink p-4">
+    <div class="text-center text-ink p-4">
       <p class="my-4">
         <span>Home</span>
         {" - "}
@@ -20,6 +20,6 @@ export default function Home() {
           <h1 class="font-medium">{post.title}</h1>
           <p class="text-sm">{post.body}</p>
         </div>}</For>
-    </main>
+    </div>
   );
 }
