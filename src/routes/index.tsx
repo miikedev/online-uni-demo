@@ -5,8 +5,8 @@ const getPosts = query(async () => {
   return await posts.json();
 }, "products");
 export default function Home() {
-  const posts = createAsync(() => getPosts());
-    console.log('posts', posts())
+  // const posts = createAsync(() => getPosts());
+    // console.log('posts', posts())
   return (
     <div class="text-center text-ink p-4">
       <p class="my-4">
@@ -16,10 +16,10 @@ export default function Home() {
           About Page
         </A>{" "}
       </p>
-      <For each={posts()}>{(post) => <div class="list-none border-1 my-2 rounded-md py-4">
+      {/* <For each={posts()}>{(post) => <div class="list-none border-1 my-2 rounded-md py-4">
           <h1 class="font-medium">{post.title}</h1>
           <p class="text-sm">{post.body}</p>
-        </div>}</For>
+        </div>}</For> */}
     </div>
   );
 }
