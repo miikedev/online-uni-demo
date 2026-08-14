@@ -1,7 +1,11 @@
 import { Router } from "@solidjs/router";
 import { FileRoutes } from "@solidjs/start/router";
-import { Suspense } from "solid-js";
+import { HttpStatusCode } from "@solidjs/start";
+import { ErrorBoundary, Suspense } from "solid-js";
 import Nav from "~/components/Nav";
+import Footer from "~/components/Footer";
+import ErrorPage from "~/components/ErrorPage";
+import { errorPages } from "~/data/pages";
 import "./app.css";
 
 export default function App() {
@@ -10,7 +14,22 @@ export default function App() {
       root={props => (
         <>
           <Nav />
-          <Suspense>{props.children}</Suspense>
+          <main>
+            <ErrorBoundary
+              fallback={error => {
+                console.error(error);
+                return (
+                  <>
+                    <HttpStatusCode code={500} />
+                    <ErrorPage code={500} {...errorPages[500]} />
+                  </>
+                );
+              }}
+            >
+              <Suspense>{props.children}</Suspense>
+            </ErrorBoundary>
+          </main>
+          <Footer />
         </>
       )}
     >
