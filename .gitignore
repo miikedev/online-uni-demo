@@ -24,6 +24,9 @@ app.config.timestamp_*.js
 # Temp
 gitignore
 
+# Static exported pages
+*.html
+
 # System Files
 .DS_Store
 Thumbs.db
