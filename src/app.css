@@ -30,10 +30,52 @@
   --color-sky-mist: #8FB9D4;
   --color-sky-mist-2: #7FA3BC;
 
+  /* Hero (on-dark accents) */
+  --color-hero-sky: #9FC7DE;
+  --color-hero-line: #3E7DA3;
+
   /* Semantic (status only) */
   --color-green: #1E8E5A;
   --color-orange: #C9791C;
   --color-red: #C4362E;
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgba(7, 70, 110, 0.08);
+  --shadow-2: 0 10px 30px rgba(5, 53, 83, 0.16);
+  --shadow-3: 0 24px 60px rgba(5, 53, 83, 0.28);
+
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  --animate-drift: drift 5s ease-in-out infinite;
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-6deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(-3deg);
+    }
+  }
+
+  --animate-sway: sway 4s ease-in-out infinite;
+  @keyframes sway {
+    0%,
+    100% {
+      transform: rotate(-2deg);
+    }
+    50% {
+      transform: rotate(2deg);
+    }
+  }
 
   --default-border-color: var(--color-border);
 
@@ -56,6 +98,12 @@
   background:
     radial-gradient(circle at top right, var(--color-blue-mid), transparent 55%),
     linear-gradient(to bottom, var(--color-blue-dark), var(--color-blue-darker));
+}
+
+@utility hero-gradient {
+  background:
+    radial-gradient(720px 480px at 82% 15%, rgba(14, 92, 140, 0.55), transparent 60%),
+    linear-gradient(180deg, var(--color-blue-dark) 0%, var(--color-blue-darker) 100%);
 }
 
 body {

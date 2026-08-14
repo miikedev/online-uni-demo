@@ -2,6 +2,14 @@
 
 Everything you need to build a Solid project, powered by [`solid-start`](https://start.solidjs.com);
 
+## Error pages
+
+- **404** — rendered by the catch-all route `src/routes/[...404].tsx`.
+- **500** — rendered by the `ErrorBoundary` fallback in `src/app.tsx`.
+- **503** — served at the hosting/CDN level (the app can't render itself while it's down). Use the static `mnou-503.html` at the repo root as the maintenance page and configure your host to serve it (e.g. `--page=mnou-503.html` on Vercel/Netlify during maintenance).
+
+Error copy lives in `errorPages` in `src/data/pages.ts`; the shared layout is `src/components/ErrorPage.tsx`.
+
 ## Creating a project
 
 ```bash

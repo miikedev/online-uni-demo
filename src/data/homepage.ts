@@ -59,7 +59,7 @@ export const nav = {
     { name: "Academic", url: "/academic" },
     { name: "Admission", url: "/admission" },
     { name: "News & Events", url: "/news-events" },
-    { name: "E-Library", url: "/e-library" },
+    { name: "E-Library", url: "/elibrary" },
     { name: "Research", url: "/research" },
     { name: "About", url: "/about" },
     { name: "Collaboration", url: "/collaboration" },
@@ -76,7 +76,7 @@ export const hero = {
     { text: ", for students who refused to be left behind." },
   ],
   lede: "Myanmar Nway-Oo University was founded during the Spring Revolution to restore the educational rights of students whose studies were interrupted — built with 54 fully cooperative and 15 partner university councils.",
-  cta: { label: "Apply Now", href: "/#admission" },
+  cta: { label: "Apply Now", href: "#admission" },
 };
 
 export const mission = {
@@ -320,7 +320,7 @@ export const footer = {
       title: "Academics",
       links: [
         { label: "Faculty & School", url: "/academic" },
-        { label: "E-Library", url: "/e-library" },
+        { label: "E-Library", url: "/elibrary" },
         { label: "Degree Program", url: "#" },
         { label: "Quality Assurance", url: "#" },
       ],

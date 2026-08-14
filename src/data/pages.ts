@@ -4,6 +4,31 @@ export interface ComingSoonPage {
   description: string;
 }
 
+export interface ErrorPageContent {
+  eyebrow: string;
+  headline: string;
+  lede: string;
+  ctas: { label: string; href?: string; reload?: boolean; style: "primary" | "outline" }[];
+}
+
+export const errorPages = {
+  404: {
+    eyebrow: "Error · Page Not Found",
+    headline: "This page took a different path.",
+    lede: "The page you're looking for may have moved, been renamed, or never existed. The rest of MNOU — admissions, faculties, research and the library — is still exactly where you left it.",
+    ctas: [{ label: "Back to Home", href: "/", style: "primary" }],
+  },
+  500: {
+    eyebrow: "Error · Server Problem",
+    headline: "Something went wrong on our end.",
+    lede: "An unexpected error occurred while processing your request. This isn't something you did — our team has been notified and is working on it. Please try again in a moment.",
+    ctas: [
+      { label: "Try Again", reload: true, style: "primary" },
+      { label: "Back to Home", href: "/", style: "outline" },
+    ],
+  },
+} satisfies Record<number, ErrorPageContent>;
+
 export const comingSoonPages = {
   admission: {
     label: "Admission",

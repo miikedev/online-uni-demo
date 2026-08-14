@@ -1,25 +1,13 @@
-import { A } from "@solidjs/router";
+import { HttpStatusCode } from "@solidjs/start";
+import ErrorPage from "~/components/ErrorPage";
+import { errorPages } from "~/data/pages";
 
 export default function NotFound() {
+  const page = errorPages[404];
   return (
-    <div class="text-center text-ink p-4">
-      <h1 class="max-6-xs text-6xl text-blue font-thin uppercase my-16">Not Found</h1>
-      <p class="mt-8">
-        Visit{" "}
-        <a href="https://solidjs.com" target="_blank" class="text-blue-mid hover:underline">
-          solidjs.com
-        </a>{" "}
-        to learn how to build Solid apps.
-      </p>
-      <p class="my-4">
-        <A href="/" class="text-blue-mid hover:underline">
-          Home
-        </A>
-        {" - "}
-        <A href="/about" class="text-blue-mid hover:underline">
-          About Page
-        </A>
-      </p>
-    </div>
+    <>
+      <HttpStatusCode code={404} />
+      <ErrorPage code={404} {...page} />
+    </>
   );
 }
