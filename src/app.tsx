@@ -11,7 +11,7 @@ export default function App() {
       root={props => (
         <>
           <Nav />
-          <main class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
+          <main>
             <Suspense>{props.children}</Suspense>
           </main>
           <Footer />

@@ -1,16 +1,8 @@
 import { A, useLocation } from "@solidjs/router";
 import { createSignal } from "solid-js";
+import { nav } from "~/data/homepage";
 
-const navs = [
-  { name: "Home", url: "/" },
-  { name: "Academic", url: "/academic" },
-  { name: "Admission", url: "/admission" },
-  { name: "News & Events", url: "/news-events" },
-  { name: "E-Library", url: "/e-library" },
-  { name: "Research", url: "/research" },
-  { name: "About", url: "/about" },
-  { name: "Collaboration", url: "/collaboration" },
-];
+const navs = nav.links;
 
 export default function Nav() {
   const location = useLocation();
@@ -22,11 +14,11 @@ export default function Nav() {
     <nav class="sticky top-0 z-50 border-b border-white/10 bg-blue-darker">
       <div class="mx-auto flex w-full max-w-[1180px] items-center justify-between gap-6 px-8 py-[14px]">
         <A href="/" class="flex items-center gap-3">
-          <img src="/mnou-original-logo.png" alt="mnou logo" width={40} />
+          <img src={nav.logo} alt="mnou logo" width={40} />
           <div class="flex flex-col leading-[1.15] gap-1">
-            <span class="text-[15px] font-extrabold tracking-[0.01em] text-white">MNOU</span>
+            <span class="text-[15px] font-extrabold tracking-[0.01em] text-white">{nav.brandName}</span>
             <span class="font-burmese text-[11px] font-medium text-sky-mist">
-              မြန်မာနွေဦးတက္ကသိုလ်
+              {nav.brandBurmese}
             </span>
           </div>
         </A>
@@ -60,18 +52,18 @@ export default function Nav() {
           ))}
           <li>
             <a
-              href="#"
+              href={nav.ctaOutline.url}
               class="whitespace-nowrap rounded-lg border border-white/35 px-[18px] py-[9px] text-[13px] font-bold text-white transition-colors hover:border-white/60 hover:bg-white/10"
             >
-              Moodle
+              {nav.ctaOutline.label}
             </a>
           </li>
           <li>
             <A
-              href="/admission"
+              href={nav.ctaPrimary.url}
               class="whitespace-nowrap rounded-lg bg-blue-mid px-[18px] py-[9px] text-[13px] font-bold text-white transition-colors hover:bg-[#136ba3]"
             >
-              Apply Now
+              {nav.ctaPrimary.label}
             </A>
           </li>
         </ul>
