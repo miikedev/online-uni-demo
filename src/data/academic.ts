@@ -1,0 +1,328 @@
+import type { AboutCrumb } from "~/data/about";
+
+export const academicTabs = [
+  { label: "Faculty & School", url: "/academic/faculty-school" },
+  { label: "Degree Program", url: "/academic/degree-program" },
+  { label: "Quality Assurance", url: "/academic/quality-assurance" },
+];
+
+const academicCrumb = (label: string): AboutCrumb[] => [
+  { label: "Home", href: "/" },
+  { label: "Academics", href: "/academic/faculty-school" },
+  { label },
+];
+
+export const facultyIndexPage = {
+  title: "Faculty & School",
+  subtitle:
+    "MNOU's fifteen faculties, each offering diploma and undergraduate programs under the Interim Education Program.",
+  crumbs: academicCrumb("Faculty & School"),
+};
+
+export const degreePages = {
+  "degree-program": {
+    title: "Degree Program",
+    subtitle:
+      "Diploma, undergraduate, and post-graduate programs offered across MNOU's fifteen faculties as part of the Interim Education Program.",
+    crumbs: academicCrumb("Degree Program"),
+  },
+  "quality-assurance": {
+    title: "Quality Assurance",
+    subtitle:
+      "MNOU's approach to academic quality, standards, and continuous improvement across its faculties.",
+    crumbs: academicCrumb("Quality Assurance"),
+  },
+};
+
+export interface Faculty {
+  id: string;
+  idx: string;
+  name: string;
+  burmese: string;
+  icon: string;
+  slug?: string;
+}
+
+export const faculties: Faculty[] = [
+  {
+    id: "political-studies",
+    idx: "01",
+    name: "Faculty of Political Studies",
+    burmese: "နိုင်ငံရေးလေ့လာမှုပညာ မဟာဌာန",
+    icon: '<path d="M4 21h16M6 21V10l6-5 6 5v11M10 21v-6h4v6"/>',
+  },
+  {
+    id: "english",
+    idx: "02",
+    name: "Faculty of English",
+    burmese: "အင်္ဂလိပ်ဘာသာ မဟာဌာန",
+    icon: '<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',
+  },
+  {
+    id: "agriculture",
+    idx: "03",
+    name: "Faculty of Agriculture",
+    burmese: "စိုက်ပျိုးရေးပညာ မဟာဌာန",
+    icon: '<path d="M12 22V12M12 12C12 8 9 6 5 6c0 4 2 7 7 7zM12 12c0-5 3-8 7-8 0 5-2 9-7 9z"/>',
+  },
+  {
+    id: "law",
+    idx: "04",
+    name: "Faculty of Law",
+    burmese: "ဥပဒေပညာမဟာဌာန",
+    icon: '<path d="M12 3v18M5 8l-3 6a4 4 0 008 0zM19 8l-3 6a4 4 0 008 0zM5 8h14M3 21h18"/>',
+  },
+  {
+    id: "languages-and-literature",
+    idx: "05",
+    name: "Faculty of Languages and Literature",
+    burmese: "ဘာသာစကားနှင့် စာပေမဟာဌာန",
+    icon: '<path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 4.5A2.5 2.5 0 016.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15z"/>',
+  },
+  {
+    id: "natural-science",
+    idx: "06",
+    name: "Faculty of Natural Science",
+    burmese: "သဘာ၀သိပ္ပံမဟာဌာန",
+    icon: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',
+  },
+  {
+    id: "cooperatives",
+    idx: "07",
+    name: "Faculty of Cooperatives",
+    burmese: "သမဝါယမဘာသာရပ်မဟာဌာန",
+    icon: '<path d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 10a4 4 0 100-8 4 4 0 000 8zM23 20v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>',
+  },
+  {
+    id: "technology",
+    idx: "08",
+    name: "Faculty of Technology",
+    burmese: "နည်းပညာမဟာဌာန",
+    icon: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M4.5 19.5l2-2M17.5 6.5l2-2"/>',
+  },
+  {
+    id: "veterinary-medicine-and-animal-science",
+    idx: "09",
+    name: "Faculty of Veterinary Medicine and Animal Science",
+    burmese: "တိရစ္ဆာန်ဆေးပညာမဟာဌာန",
+    icon: '<circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6.5" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M12 22c-3 0-5-2-5-4.2 0-2.2 2.2-3.3 2.2-5.3 0-1 1.2-1.5 2.8-1.5s2.8.5 2.8 1.5c0 2 2.2 3.1 2.2 5.3 0 2.2-2 4.2-5 4.2z"/>',
+  },
+  {
+    id: "statistics",
+    idx: "10",
+    name: "Faculty of Statistics",
+    burmese: "စာရင်းအင်းပညာမဟာဌာန",
+    icon: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  },
+  {
+    id: "economics",
+    idx: "11",
+    name: "Faculty of Economics",
+    burmese: "ဘောဂဗေဒမဟာဌာန",
+    icon: '<path d="M3 17l6-6 4 4 8-8M21 7v6h-6"/>',
+  },
+  {
+    id: "earth-science",
+    idx: "12",
+    name: "Faculty of Earth Science",
+    burmese: "မြေကမ္ဘာသိပ္ပံမဟာဌာန",
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.8 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.8-4-9s1.5-6.5 4-9z"/>',
+  },
+  {
+    id: "performing-arts-and-visual-arts",
+    idx: "13",
+    name: "Faculty of Performing Arts and Visual Arts",
+    burmese: "ယဥ်ကျေးမှုနှင့်အနုပညာမဟာဌာန",
+    icon: '<path d="M12 3a9 9 0 00-1 17.9c1 .1 1.4-.5 1.4-1v-1.7c-2.6.6-3.2-1.1-3.2-1.1-.4-1.1-1-1.4-1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.6-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 015 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.6 1 1.5 1 2.6 0 3.8-2.3 4.6-4.5 4.9.4.3.7 1 .7 2v3c0 .5.4 1.1 1.4 1A9 9 0 0012 3z"/>',
+  },
+  {
+    id: "business-and-management-sciences",
+    idx: "14",
+    name: "Faculty of Business and Management Sciences",
+    burmese: "စီးပွားရေးနှင့်စီမံခန့်ခွဲမှုသိပ္ပံမဟာဌာန",
+    icon: '<rect x="3" y="8" width="18" height="12" rx="1.5"/><path d="M8 8V6a2 2 0 012-2h4a2 2 0 012 2v2"/>',
+    slug: "business-and-management-sciences",
+  },
+  {
+    id: "humanities-and-social-science",
+    idx: "15",
+    name: "Faculty of Humanities and Social Science",
+    burmese: "လူသားပညာနှင့် လူမှုရေးသိပ္ပံမဟာဌာန",
+    icon: '<circle cx="9" cy="8" r="3"/><path d="M2 21v-1a5 5 0 015-5h4a5 5 0 015 5v1"/><circle cx="18" cy="9" r="2.4"/><path d="M17 21v-1a4 4 0 00-1.4-3"/>',
+  },
+];
+
+export interface FacultyProgram {
+  name: string;
+  slug?: string;
+}
+
+export interface FacultyPage {
+  title: string;
+  subtitle: string;
+  crumbs: AboutCrumb[];
+  programCount: number;
+  description: string;
+  programs: FacultyProgram[];
+}
+
+const facultyPageCrumb = (label: string): AboutCrumb[] => [
+  { label: "Home", href: "/" },
+  { label: "Academics", href: "/academic/faculty-school" },
+  { label },
+];
+
+export const facultyPages: Record<string, FacultyPage> = {
+  "business-and-management-sciences": {
+    title: "Faculty of Business and Management Sciences",
+    subtitle:
+      "စီးပွားရေးနှင့်စီမံခန့်ခွဲမှုသိပ္ပံမဟာဌာန — Undergraduate programs in commerce and business administration, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Business and Management Sciences"),
+    programCount: 6,
+    description:
+      "All undergraduate programs run under the Faculty of Business and Management Sciences as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Commerce (Banking and Finance)" },
+      { name: "Bachelor of Commerce (Human Resources Management)" },
+      { name: "Bachelor of Commerce (Marketing Management)" },
+      { name: "Bachelor of Business Administration (Finance)" },
+      { name: "Bachelor of Business Administration (Marketing)" },
+      {
+        name: "Bachelor of Business Administration (Human Resources Management)",
+        slug: "bba-human-resources-management",
+      },
+    ],
+  },
+};
+
+export interface ProgramPage {
+  title: string;
+  subtitle: string;
+  crumbs: AboutCrumb[];
+  facts: { label: string; value: string }[];
+  overview: string;
+  objectives: string[];
+  curriculum: string[];
+  careers: string[];
+  applyNote: string;
+  facultyName: string;
+  facultyBurmese: string;
+}
+
+export const programPages: Record<string, ProgramPage> = {
+  "bba-human-resources-management": {
+    title: "Bachelor of Business Administration (Human Resources Management)",
+    subtitle:
+      "An undergraduate program from the Faculty of Business and Management Sciences, focused on recruitment, workforce planning, and organizational development for Myanmar's public and private sectors.",
+    crumbs: [
+      { label: "Home", href: "/" },
+      { label: "Academics", href: "/academic/faculty-school" },
+      {
+        label: "Business and Management Sciences",
+        href: "/academic/faculties/business-and-management-sciences",
+      },
+      { label: "BBA (HRM)" },
+    ],
+    facts: [
+      { label: "Faculty", value: "Business & Management Sciences" },
+      { label: "Degree Level", value: "Undergraduate" },
+      { label: "Duration", value: "4 Years" },
+      { label: "Mode of Study", value: "Online / Interim Education Program" },
+    ],
+    overview:
+      "The Bachelor of Business Administration (Human Resources Management) prepares students to plan, staff, and develop the workforce of Myanmar's public offices, enterprises, and non-profit organizations. The program combines core business administration foundations with a concentration in recruitment, employee relations, compensation, and organizational development, delivered through MNOU's Interim Education Program for students who have lost their educational rights.",
+    objectives: [
+      "Build a solid foundation in management, accounting, and organizational behavior.",
+      "Develop practical skills in recruitment, training, performance appraisal, and compensation planning.",
+      "Apply labour law and workplace ethics within Myanmar's regulatory context.",
+      "Strengthen leadership, communication, and decision-making abilities for HR roles.",
+    ],
+    curriculum: [
+      "Principles of Management",
+      "Human Resource Management",
+      "Organizational Behavior",
+      "Financial & Managerial Accounting",
+      "Labour Law & Industrial Relations",
+      "Recruitment & Selection",
+      "Compensation & Benefits",
+      "Training & Development",
+      "Business Communication",
+      "Strategic Human Resource Management",
+    ],
+    careers: [
+      "Human Resources Officer / Executive",
+      "Recruitment & Talent Acquisition Specialist",
+      "Training & Development Coordinator",
+      "Compensation & Benefits Analyst",
+      "Administrative or People-Operations roles across public and private sectors",
+    ],
+    applyNote:
+      "Admissions for this program follow MNOU's general Interim Education Program requirements.",
+    facultyName: "Business and Management Sciences",
+    facultyBurmese: "စီးပွားရေးနှင့်စီမံခန့်ခွဲမှုသိပ္ပံမဟာဌာန",
+  },
+};
+
+export interface DegreeCategory {
+  id: string;
+  label: string;
+  programs: string[];
+}
+
+export const programUrls: Record<string, string> = {
+  "Bachelor of Business Administration (Human Resources Management)":
+    "/academic/programs/bba-human-resources-management",
+};
+
+export const degreePrograms: DegreeCategory[] = [
+  {
+    id: "diploma",
+    label: "Diploma",
+    programs: [
+      "Certificate Course in Engineering Geology",
+      "Certificate Course in Exploration and Production Geology",
+    ],
+  },
+  {
+    id: "undergraduate",
+    label: "Undergraduate",
+    programs: [
+      "Bachelor of Science (Geoscience)",
+      "Bachelor of Science (Botany)",
+      "Bachelor of Science (Mathematics)",
+      "Bachelor of Arts (Sculpture)",
+      "Bachelor of Arts (Painting)",
+      "Bachelor of Arts (Music)",
+      "Bachelor of Arts (Dramatic Arts)",
+      "Bachelor of Arts (Cinema and Drama)",
+      "Bachelor of Arts (Myanmar)",
+      "Bachelor of Arts (English)",
+      "Bachelor of Law (LLB)",
+      "Bachelor of Arts (Library and Information Studies)",
+      "Bachelor of Arts (Oriental Studies)",
+      "Bachelor of Arts (Anthropology)",
+      "Bachelor of Arts (History)",
+      "Bachelor of Arts (Philosophy)",
+      "Bachelor of Science (Chemistry)",
+      "Bachelor of Science (Biochemistry)",
+      "Bachelor of Arts (Geography)",
+      "Bachelor of Science (Zoology)",
+      "Bachelor of Science (Computer Science)",
+      "Bachelor of Agricultural Science",
+      "Bachelor of Science (Physics)",
+      "Certificate Course in Geographic Information System, GIS",
+      "Bachelor of Science (Industrial Chemistry)",
+      "Bachelor of Commerce (Banking and Finance)",
+      "Bachelor of Commerce (Human Resources Management)",
+      "Bachelor of Commerce (Marketing Management)",
+      "Bachelor of Business Administration (Finance)",
+      "Bachelor of Business Administration (Marketing)",
+      "Bachelor of Business Administration (Human Resources Management)",
+    ],
+  },
+  {
+    id: "postgraduate",
+    label: "Post-graduate",
+    programs: [],
+  },
+];

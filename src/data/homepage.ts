@@ -319,10 +319,10 @@ export const footer = {
     {
       title: "Academics",
       links: [
-        { label: "Faculty & School", url: "/academic" },
+        { label: "Faculty & School", url: "/academic/faculty-school" },
         { label: "E-Library", url: "/elibrary" },
-        { label: "Degree Program", url: "#" },
-        { label: "Quality Assurance", url: "#" },
+        { label: "Degree Program", url: "/academic/degree-program" },
+        { label: "Quality Assurance", url: "/academic/quality-assurance" },
       ],
     },
     {
