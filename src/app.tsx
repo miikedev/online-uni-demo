@@ -11,6 +11,7 @@ import "./app.css";
 export default function App() {
   return (
     <Router
+      scrollRestoration={false}
       root={props => (
         <>
           <Nav />
