@@ -58,7 +58,7 @@ export const nav = {
     { name: "Home", url: "/" },
     { name: "Academic", url: "/academic" },
     { name: "Admission", url: "/admission" },
-    { name: "News & Events", url: "/news-events" },
+    { name: "News & Events", url: "/news-and-events" },
     { name: "E-Library", url: "/elibrary" },
     { name: "Research", url: "/research" },
     { name: "About", url: "/about" },
