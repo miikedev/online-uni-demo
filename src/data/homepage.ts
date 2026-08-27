@@ -1,5 +1,3 @@
-export type PartnerColor = "blue" | "blue-mid" | "blue-dark" | "blue-darker";
-
 export interface NavLink {
   name: string;
   url: string;
@@ -24,13 +22,6 @@ export interface TimelineItem {
 export interface NewsCard extends Icon {
   title: string;
   description: string;
-}
-
-export interface Partner {
-  mark: string;
-  name: string;
-  url: string;
-  color: PartnerColor;
 }
 
 export interface FooterLink {
@@ -200,95 +191,6 @@ export const collab = {
   heading: "Who collaborates with us",
   lede: "MNOU works hand in hand with interim university councils across the country to deliver the Interim Education Program.",
   note: "Logos shown are sample placeholders representing each partner institution.",
-  partners: [
-    {
-      mark: "IAC",
-      name: "Interim Administrative Council (Monywa University)",
-      url: "https://www.facebook.com/people/Monywa-University-Interim-Administrative-Council/100067855294477/",
-      color: "blue",
-    },
-    { mark: "IUC", name: "Interim University Council (Bhamo)", url: "https://www.mnou.university/", color: "blue-mid" },
-    { mark: "UCT", name: "University Council (Taunggok University)", url: "https://www.mnou.university/", color: "blue-dark" },
-    {
-      mark: "HTU",
-      name: "Hinthada Technological University IUAC",
-      url: "https://www.facebook.com/htuiuac",
-      color: "blue-darker",
-    },
-    {
-      mark: "BUC",
-      name: "Bago University Interim Administrative Council",
-      url: "https://www.facebook.com/iac.bagouniversity",
-      color: "blue",
-    },
-    {
-      mark: "UON",
-      name: "University of Nursing (Mandalay) — Interim University Council",
-      url: "https://www.facebook.com/IUCUONMandalay",
-      color: "blue-mid",
-    },
-    {
-      mark: "NUAC",
-      name: "National University of Arts and Culture — Yangon",
-      url: "https://www.facebook.com/IUCUONMandalay",
-      color: "blue-dark",
-    },
-    {
-      mark: "UMC",
-      name: "University of Mandalay Interim Council",
-      url: "https://www.facebook.com/umic22222",
-      color: "blue-darker",
-    },
-    {
-      mark: "YAU",
-      name: "Yezin Agricultural University Interim Council",
-      url: "https://www.facebook.com/profile.php?id=100067551173044",
-      color: "blue",
-    },
-    {
-      mark: "DTU",
-      name: "Dawei Technological University Council",
-      url: "https://www.facebook.com/dtuinterimcouncil",
-      color: "blue-mid",
-    },
-    { mark: "ILU", name: "Interim Lashio University Council", url: "https://www.facebook.com/LsoUC21", color: "blue-dark" },
-    {
-      mark: "NMC",
-      name: "Interim National Management Degree College Council",
-      url: "https://www.facebook.com/profile.php?id=100069636201197",
-      color: "blue-darker",
-    },
-    {
-      mark: "IVS",
-      name: "Interim University Council — Veterinary Science",
-      url: "https://www.facebook.com/iuacuvs",
-      color: "blue",
-    },
-    {
-      mark: "KUC",
-      name: "Kyaukse University Administrative Council",
-      url: "https://www.facebook.com/iac.kyaukseuniversity",
-      color: "blue-mid",
-    },
-    {
-      mark: "MUC",
-      name: "Maubin University Interim Administrative Council",
-      url: "https://www.facebook.com/iac.kyaukseuniversity",
-      color: "blue-dark",
-    },
-    {
-      mark: "SMV",
-      name: "Singapore-Myanmar Vocational Training Institute",
-      url: "https://www.mnou.university/",
-      color: "blue-darker",
-    },
-    {
-      mark: "WYU",
-      name: "West Yangon University — Interim Administrative Council",
-      url: "https://www.mnou.university/",
-      color: "blue",
-    },
-  ] as Partner[],
 };
 
 export const footer = {
