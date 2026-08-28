@@ -68,16 +68,16 @@ export default function Nav() {
 
         <ul
           id="mobile-nav"
-          class={`min-[1140px]:flex items-center gap-[18px] max-[1140px]:absolute max-[1140px]:top-full max-[1140px]:left-0 max-[1140px]:right-0 max-[1140px]:flex-wrap max-[1140px]:items-start max-[1140px]:gap-x-4 max-[1140px]:gap-y-3 max-[1140px]:max-h-[calc(100dvh-60px)] max-[1140px]:overflow-y-auto max-[1140px]:overscroll-contain max-[1140px]:border-b max-[1140px]:border-white/10 max-[1140px]:bg-blue-darker max-[1140px]:px-8 max-[1140px]:py-2 max-[1140px]:pb-4 max-sm:px-5 ${
+          class={`min-[1140px]:flex items-center gap-[18px] max-[1140px]:absolute max-[1140px]:top-full max-[1140px]:left-0 max-[1140px]:right-0 max-[1140px]:flex-wrap max-[1140px]:items-start max-[1140px]:gap-x-4 max-[1140px]:gap-y-3 max-[640px]:gap-y-2.5 max-[1140px]:max-h-[calc(100dvh-60px)] max-[1140px]:overflow-y-auto max-[1140px]:overscroll-contain max-[1140px]:border-b max-[1140px]:border-white/10 max-[1140px]:bg-blue-darker max-[1140px]:px-8 max-[1140px]:py-2 max-[1140px]:pb-4 max-[640px]:pb-3 max-sm:px-5 ${
             open() ? "flex" : "hidden"
           }`}
         >
           {navs.map((item) => (
-            <li class="max-[640px]:w-[calc(50%-8px)]">
+            <li>
               <A
                 href={item.url}
                 onClick={close}
-                class={`whitespace-nowrap border-b-2 text-[13.5px] font-semibold transition-colors ${
+                class={`whitespace-nowrap border-b-2 text-[13.5px] font-semibold transition-colors max-[640px]:block max-[640px]:w-full ${
                   isActive(item.url)
                     ? "text-white"
                     : "border-transparent text-ice hover:text-white"
