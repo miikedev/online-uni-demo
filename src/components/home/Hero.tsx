@@ -25,11 +25,11 @@ export default function Hero() {
             </div>
           </div>
           <div class="relative flex items-center justify-center">
-            <div class="absolute h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(159,199,222,0.28),transparent_70%)] blur-[6px]" />
+            <div class="absolute h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(159,199,222,0.28),transparent_70%)] blur-[6px] max-[480px]:hidden" />
             <img
               src={nav.logo}
               alt="MNOU logo"
-              class="relative w-[min(320px,60vw)] animate-float drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]"
+              class="relative w-[min(320px,60vw)] animate-float drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)] max-[480px]:hidden"
             />
           </div>
         </div>

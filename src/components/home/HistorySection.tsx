@@ -16,7 +16,7 @@ export default function HistorySection() {
         <div class="relative max-w-[820px]">
           <div class="absolute bottom-[6px] top-[6px] left-[74px] w-[2px] bg-border max-[640px]:left-[14px]" />
           {history.timeline.map((item) => (
-            <Reveal class="relative grid grid-cols-[60px_1fr] gap-7 pb-[38px] last:pb-0 max-[640px]:grid-cols-[0_1fr] max-[640px]:gap-8">
+            <Reveal class="relative grid grid-cols-[60px_1fr] gap-7 pb-[38px] last:pb-0 max-[640px]:grid-cols-1 max-[640px]:pl-9">
               <div class="pt-[2px] text-right text-[12.5px] font-bold text-blue-mid max-[640px]:hidden">
                 {item.date}
               </div>
