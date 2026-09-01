@@ -18,7 +18,7 @@ export default function ErrorPage(props: { code: number } & ErrorPageContent) {
             <h1 class="mb-4 text-[clamp(24px,3.2vw,34px)] font-extrabold leading-[1.3] tracking-[-0.01em]">
               {props.headline}
             </h1>
-            <p class="max-w-[480px] text-[15.5px] leading-[1.8] text-ink-soft">{props.lede}</p>
+            <p class="max-w-[480px] text-[17px] leading-[1.8] text-ink-medium">{props.lede}</p>
             <div class="flex flex-wrap gap-3.5 pt-8">
               {props.ctas.map((cta) =>
                 cta.reload ? (

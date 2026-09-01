@@ -25,7 +25,7 @@ export default function PageHead(props: {
           ))}
         </div>
         <h1 class="max-w-[640px] text-[clamp(26px,3.6vw,38px)] font-extrabold tracking-display">{props.title}</h1>
-        <p class="mt-[14px] max-w-[560px] text-[14.5px] leading-[1.7] text-ice">{props.subtitle}</p>
+        <p class="mt-[14px] max-w-[560px] text-[16px] leading-[1.7] text-white">{props.subtitle}</p>
       </div>
     </header>
   );

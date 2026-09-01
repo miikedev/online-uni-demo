@@ -13,7 +13,7 @@ export default function AdmissionSection() {
             <h2 class="mb-4 text-[clamp(24px,3vw,32px)] font-extrabold leading-[1.2] tracking-[-0.015em] text-blue">
               {admission.heading}
             </h2>
-            <p class="max-w-[440px] text-[15px] leading-[1.75] text-ink-soft">{admission.lede}</p>
+            <p class="max-w-[440px] text-[15px] leading-[1.75] text-ink-medium">{admission.lede}</p>
             <div class="mt-7">
               <A
                 href={admission.cta.href}

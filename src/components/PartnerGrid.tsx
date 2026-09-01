@@ -20,7 +20,7 @@ export default function PartnerGrid(props: {
           <h2 class="text-[clamp(24px,3vw,32px)] font-extrabold tracking-[-0.015em] text-blue">
             {props.heading}
           </h2>
-          <p class="mt-3 text-[14.5px] leading-[1.7] text-ink-soft">{props.lede}</p>
+          <p class="mt-3 text-[16px] leading-[1.7] text-ink-medium">{props.lede}</p>
         </Reveal>
 
         <Reveal class="mt-9 grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-[14px]">
