@@ -15,7 +15,7 @@ export default function Mission() {
             </h2>
             {mission.paragraphs.map((paragraph, i) => (
               <p
-                class={`text-[15px] leading-[1.8] text-ink-soft ${i > 0 ? "mt-[14px]" : ""}`}
+                class={`text-[15px] leading-[1.8] text-ink-medium ${i > 0 ? "mt-[14px]" : ""}`}
               >
                 {paragraph}
               </p>
