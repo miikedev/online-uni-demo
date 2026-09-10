@@ -4,6 +4,7 @@ export interface Partner {
   url: string;
   image: string;
   external?: boolean;
+  group?: "Local" | "International";
 }
 
 const PLACEHOLDER = "https://www.mnou.university/";
@@ -117,6 +118,7 @@ export const partners: Partner[] = [
     name: "Singapore-Myanmar Vocational Training Institute",
     image: "/iucs-logos/smvti.jpg",
     url: PLACEHOLDER,
+    group: "International",
   },
   {
     acronym: "WYU",
