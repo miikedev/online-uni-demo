@@ -8,7 +8,7 @@ export default function DegreeProgramTabs(props: { categories: DegreeCategory[] 
 
   return (
     <>
-      <section class="bg-blue-tint pt-11">
+      <section class="bg-white pt-[44px]">
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <div class="flex flex-wrap gap-2 pb-8">
             {props.categories.map((cat) => {
@@ -16,7 +16,7 @@ export default function DegreeProgramTabs(props: { categories: DegreeCategory[] 
               return (
                 <button
                   onClick={() => setActiveId(cat.id)}
-                  class={`cursor-pointer rounded-full border-[1.5px] px-5 py-[11px] text-[13.5px] font-bold transition-colors ${
+                  class={`cursor-pointer rounded-full border-[1.5px] px-5 py-[11px] text-[14px] font-bold transition-colors ${
                     isActive()
                       ? "border-blue bg-blue text-white"
                       : "border-border bg-white text-blue hover:border-blue-mid"
@@ -30,7 +30,7 @@ export default function DegreeProgramTabs(props: { categories: DegreeCategory[] 
         </div>
       </section>
 
-      <section class="bg-blue-tint pb-24">
+      <section class="bg-white pb-24">
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <Reveal>
             <h2 class="mb-5 text-[clamp(20px,2.6vw,26px)] font-extrabold tracking-[-0.015em] text-blue">
@@ -48,7 +48,7 @@ export default function DegreeProgramTabs(props: { categories: DegreeCategory[] 
                           url ? "border-blue-mid shadow-[0_0_0_3px_rgba(14,92,140,0.1)]" : ""
                         }`}
                       >
-                        <span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] bg-blue-tint">
+                        <span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] bg-white">
                           <svg
                             viewBox="0 0 24 24"
                             fill="none"

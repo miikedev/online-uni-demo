@@ -1,5 +1,5 @@
 import { A, useLocation } from "@solidjs/router";
-import { newsTabs } from "~/data/news-events";
+import { newsTabs } from "~/data/news";
 
 export default function NewsSubnav() {
   const location = useLocation();

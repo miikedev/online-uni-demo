@@ -5,6 +5,7 @@
 @import "@fontsource/inter/600.css";
 @import "@fontsource/inter/700.css";
 @import "@fontsource/inter/800.css";
+@import "@fontsource/inter/900.css";
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/padauk/400.css";
 @import "@fontsource/padauk/700.css";
@@ -21,11 +22,11 @@
   /* Neutrals */
   --color-white: #FFFFFF;
   --color-ink: #1B2733;
-  --color-ink-medium: #45565F;
-  --color-ink-soft: #5B6B78;
+  --color-ink-soft: #333333;
   --color-border: #B9CEDA;
+  --color-border-strong: #07466E;
 
-  /* On-dark text (nav, footer) */
+  /* On-dark text (nav, footer) — kept for backward compat */
   --color-ice: #C9DCE8;
   --color-ice-2: #B9D2E1;
   --color-sky-mist: #8FB9D4;
@@ -37,13 +38,19 @@
 
   /* Semantic (status only) */
   --color-green: #1E8E5A;
+  --color-green-bg: #E7F5EE;
   --color-orange: #C9791C;
+  --color-orange-bg: #FBF0E1;
   --color-red: #C4362E;
+  --color-red-bg: #FBEAE9;
 
   /* Elevation */
   --shadow-1: 0 1px 2px rgba(7, 70, 110, 0.08);
   --shadow-2: 0 10px 30px rgba(5, 53, 83, 0.16);
   --shadow-3: 0 24px 60px rgba(5, 53, 83, 0.28);
+
+  /* Radius */
+  --radius: 12px;
 
   --animate-float: float 6s ease-in-out infinite;
   @keyframes float {
@@ -108,7 +115,7 @@
 }
 
 body {
-  background-color: var(--color-blue-tint);
+  background-color: var(--color-white);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-weight: 400;

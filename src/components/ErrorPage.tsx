@@ -4,7 +4,7 @@ import type { ErrorPageContent } from "~/data/pages";
 
 export default function ErrorPage(props: { code: number } & ErrorPageContent) {
   return (
-    <section class="bg-white py-24 text-ink">
+    <section class="bg-white py-[72px] text-ink">
       <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
         <div class="grid w-full grid-cols-[1.1fr_0.9fr] items-center gap-12 max-[920px]:grid-cols-1">
           <div>
@@ -18,7 +18,7 @@ export default function ErrorPage(props: { code: number } & ErrorPageContent) {
             <h1 class="mb-4 text-[clamp(24px,3.2vw,34px)] font-extrabold leading-[1.3] tracking-[-0.01em]">
               {props.headline}
             </h1>
-            <p class="max-w-[480px] text-[17px] leading-[1.8] text-ink-medium">{props.lede}</p>
+            <p class="max-w-[480px] text-[17px] leading-[1.8] text-ink-soft">{props.lede}</p>
             <div class="flex flex-wrap gap-3.5 pt-8">
               {props.ctas.map((cta) =>
                 cta.reload ? (

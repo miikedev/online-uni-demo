@@ -44,20 +44,17 @@ export default function Nav() {
   });
 
   return (
-    <nav ref={navRef} class="sticky top-0 z-50 border-b border-white/10 bg-blue-darker">
+    <nav
+      ref={navRef}
+      class="sticky top-0 z-[100] bg-white shadow-[0_1px_2px_rgba(7,70,110,0.08)]"
+    >
       <div class="mx-auto flex w-full max-w-[1180px] items-center justify-between gap-6 px-8 py-[14px] max-sm:px-5">
-        <A href="/" class="flex items-center gap-3" onClick={close}>
-          <img src={nav.logo} alt="mnou logo" width={40} />
-          <div class="flex flex-col leading-[1.15] gap-1">
-            <span class="text-[15px] font-extrabold tracking-[0.01em] text-white">{nav.brandName}</span>
-            <span class="font-burmese text-[11px] font-medium text-sky-mist">
-              {nav.brandBurmese}
-            </span>
-          </div>
+        <A href="/" class="flex items-center" onClick={close}>
+          <img src={nav.logo} alt="mnou logo" class="h-[34px] w-auto" />
         </A>
 
         <button
-          class="hidden cursor-pointer border-0 bg-transparent p-1 text-[22px] text-white max-[1140px]:block"
+          class="hidden cursor-pointer border-0 bg-transparent p-1 text-[22px] text-ink max-[1140px]:block"
           aria-label={open() ? "Close menu" : "Open menu"}
           aria-expanded={open()}
           aria-controls="mobile-nav"
@@ -68,7 +65,7 @@ export default function Nav() {
 
         <ul
           id="mobile-nav"
-          class={`min-[1140px]:flex items-center gap-[18px] max-[1140px]:absolute max-[1140px]:top-full max-[1140px]:left-0 max-[1140px]:right-0 max-[1140px]:flex-wrap max-[1140px]:items-start max-[1140px]:gap-x-4 max-[1140px]:gap-y-3 max-[640px]:gap-y-2.5 max-[1140px]:max-h-[calc(100dvh-60px)] max-[1140px]:overflow-y-auto max-[1140px]:overscroll-contain max-[1140px]:border-b max-[1140px]:border-white/10 max-[1140px]:bg-blue-darker max-[1140px]:px-8 max-[1140px]:py-2 max-[1140px]:pb-4 max-[640px]:pb-3 max-sm:px-5 ${
+          class={`min-[1140px]:flex items-center gap-[30px] max-[1140px]:absolute max-[1140px]:top-full max-[1140px]:left-0 max-[1140px]:right-0 max-[1140px]:flex-wrap max-[1140px]:items-start max-[1140px]:gap-4 max-[1140px]:max-h-[calc(100dvh-60px)] max-[1140px]:overflow-y-auto max-[1140px]:overscroll-contain max-[1140px]:border-b max-[1140px]:border-border max-[1140px]:bg-white max-[1140px]:px-8 max-[1140px]:py-2 max-[1140px]:pb-5 max-[1140px]:shadow-2 max-sm:px-5 ${
             open() ? "flex" : "hidden"
           }`}
         >
@@ -77,34 +74,14 @@ export default function Nav() {
               <A
                 href={item.url}
                 onClick={close}
-                class={`whitespace-nowrap border-b-2 text-[13.5px] font-semibold transition-colors max-[640px]:block max-[640px]:w-full ${
-                  isActive(item.url)
-                    ? "text-white"
-                    : "border-transparent text-ice hover:text-white"
+                class={`whitespace-nowrap text-[14px] font-semibold transition-colors max-[640px]:block max-[640px]:w-full ${
+                  isActive(item.url) ? "text-blue" : "text-ink-soft hover:text-blue"
                 }`}
               >
                 {item.name}
               </A>
             </li>
           ))}
-          <li class="max-[1140px]:w-[calc(50%-8px)]">
-            <a
-              href={nav.ctaOutline.url}
-              onClick={close}
-              class="whitespace-nowrap rounded-lg border border-white/35 px-[18px] py-[9px] text-[13px] font-bold text-white transition-colors hover:border-white/60 hover:bg-white/10 max-[1140px]:block max-[1140px]:w-full max-[1140px]:text-center"
-            >
-              {nav.ctaOutline.label}
-            </a>
-          </li>
-          <li class="max-[1140px]:w-[calc(50%-8px)]">
-            <A
-              href={nav.ctaPrimary.url}
-              onClick={close}
-              class="whitespace-nowrap rounded-lg bg-blue-mid px-[18px] py-[9px] text-[13px] font-bold text-white transition-colors hover:bg-[#136ba3] max-[1140px]:block max-[1140px]:w-full max-[1140px]:text-center"
-            >
-              {nav.ctaPrimary.label}
-            </A>
-          </li>
         </ul>
       </div>
     </nav>

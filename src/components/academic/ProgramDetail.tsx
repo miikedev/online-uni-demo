@@ -5,7 +5,7 @@ export default function ProgramDetail(props: { page: ProgramPage; slug: string }
   const facultyUrl = () => `/academic/faculties/${props.slug}`;
   return (
     <>
-      <section class="bg-blue-tint pt-10">
+      <section class="bg-white pt-10">
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <div class="grid grid-cols-4 gap-[14px] pb-9 max-[860px]:grid-cols-2 max-[520px]:grid-cols-1">
             <For each={props.page.facts}>
@@ -22,7 +22,7 @@ export default function ProgramDetail(props: { page: ProgramPage; slug: string }
         </div>
       </section>
 
-      <section class="bg-blue-tint pb-24">
+      <section class="bg-white pb-24">
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <div class="grid grid-cols-[2fr_1fr] items-start gap-7 max-[900px]:grid-cols-1">
             <div class="rounded-[12px] border-[1.5px] border-border bg-white p-9 shadow-1">
@@ -94,7 +94,7 @@ export default function ProgramDetail(props: { page: ProgramPage; slug: string }
                 <h3 class="mb-3 text-sm font-extrabold text-blue">Ready to apply?</h3>
                 <p class="mb-4 text-[13px] leading-[1.7] text-ink-soft">{props.page.applyNote}</p>
                 <a
-                  href="/admission"
+                  href="/academic/admission"
                   class="block rounded-lg bg-blue-mid py-3 text-center text-[13.5px] font-bold text-white transition-colors hover:bg-[#136ba3]"
                 >
                   Apply Now

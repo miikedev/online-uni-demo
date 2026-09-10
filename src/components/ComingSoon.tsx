@@ -1,11 +1,19 @@
 import { A } from "@solidjs/router";
 
-export default function ComingSoon(props: { eyebrow: string; title: string; description: string }) {
+export default function ComingSoon(props: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}) {
+  const ctaLabel = props.ctaLabel;
+  const ctaHref = props.ctaHref;
   return (
-    <section class="bg-blue-tint pt-24 pb-[108px]">
+    <section class="bg-white pt-24 pb-[108px]">
       <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
         <div class="mx-auto max-w-[620px] text-center">
-          <div class="mx-auto mb-[26px] flex h-16 w-16 items-center justify-center rounded-2xl border-[1.5px] border-border bg-blue-tint-2">
+          <div class="mx-auto mb-[26px] flex h-16 w-16 items-center justify-center rounded-2xl border-[1.5px] border-border bg-white shadow-1">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -26,18 +34,29 @@ export default function ComingSoon(props: { eyebrow: string; title: string; desc
             {props.description}
           </p>
           <div class="flex flex-wrap justify-center gap-3">
-            <A
-              href="/"
-              class="inline-flex items-center gap-2 rounded-[9px] border-[1.5px] border-transparent bg-blue px-6 py-[13px] text-[13.5px] font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-blue-mid"
-            >
-              Back to Home
-            </A>
-            <A
-              href="/academic"
-              class="inline-flex items-center gap-2 rounded-[9px] border-[1.5px] border-border bg-white px-6 py-[13px] text-[13.5px] font-bold text-blue transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-mid"
-            >
-              Explore Academics
-            </A>
+            {ctaLabel ? (
+              <A
+                href={ctaHref ?? "/"}
+                class="inline-flex items-center gap-2 rounded-[9px] border-[1.5px] border-transparent bg-blue px-6 py-[13px] text-[13.5px] font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-blue-mid"
+              >
+                {ctaLabel}
+              </A>
+            ) : (
+              <>
+                <A
+                  href="/"
+                  class="inline-flex items-center gap-2 rounded-[9px] border-[1.5px] border-transparent bg-blue px-6 py-[13px] text-[13.5px] font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-blue-mid"
+                >
+                  Back to Home
+                </A>
+                <A
+                  href="/academic"
+                  class="inline-flex items-center gap-2 rounded-[9px] border-[1.5px] border-border bg-white px-6 py-[13px] text-[13.5px] font-bold text-blue transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-mid"
+                >
+                  Explore Academics
+                </A>
+              </>
+            )}
           </div>
         </div>
       </div>

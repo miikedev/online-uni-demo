@@ -5,7 +5,7 @@ import type { FacultyPage } from "~/data/academic";
 export default function FacultyDetail(props: { page: FacultyPage }) {
   return (
     <>
-      <section class="bg-blue-tint pt-11">
+      <section class="bg-white pt-11">
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <div class="flex flex-wrap items-end justify-between gap-5 pb-7">
             <div>
@@ -23,7 +23,7 @@ export default function FacultyDetail(props: { page: FacultyPage }) {
         </div>
       </section>
 
-      <section class="bg-blue-tint pb-24">
+      <section class="bg-white pb-24">
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <Reveal class="grid grid-cols-2 gap-[14px] max-[760px]:grid-cols-1">
             <For each={props.page.programs}>
@@ -36,7 +36,7 @@ export default function FacultyDetail(props: { page: FacultyPage }) {
                       isFeatured ? "border-blue-mid shadow-[0_0_0_3px_rgba(14,92,140,0.1)]" : ""
                     }`}
                   >
-                    <span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] bg-blue-tint">
+                    <span class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] bg-white">
                       <svg
                         viewBox="0 0 24 24"
                         fill="none"

@@ -15,7 +15,7 @@ export const news: NewsCategory = {
       tag: "University",
       excerpt:
         "The university has broadened its academic offerings, giving students more degree and diploma pathways to choose from.",
-      detailUrl: "/news-and-events/news/faculty-expansion",
+      detailUrl: "/news/faculty-expansion",
     },
     {
       id: "partnership-growth",
@@ -27,7 +27,7 @@ export const news: NewsCategory = {
       tag: "Collaboration",
       excerpt:
         "MNOU representatives have held discussions with prospective partner institutions to expand academic collaboration opportunities.",
-      detailUrl: "/news-and-events/news/partnership-growth",
+      detailUrl: "/news/partnership-growth",
     },
     {
       id: "student-support",
@@ -39,7 +39,7 @@ export const news: NewsCategory = {
       tag: "Student Life",
       excerpt:
         "MNOU has expanded advising and technical support resources to help students prepare for the upcoming semester.",
-      detailUrl: "/news-and-events/news/student-support",
+      detailUrl: "/news/student-support",
     },
   ],
 };
