@@ -3,7 +3,7 @@ import type { AboutFacultyItem } from "~/data/about";
 
 export default function AboutFaculty(props: { items: AboutFacultyItem[] }) {
   return (
-    <section class="bg-blue-tint pb-24">
+    <section class="bg-blue-tint py-24">
       <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
         <Reveal class="grid grid-cols-3 gap-[18px] max-[920px]:grid-cols-2 max-[620px]:grid-cols-1">
           {props.items.map((item) => (

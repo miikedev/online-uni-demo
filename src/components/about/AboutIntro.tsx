@@ -6,7 +6,7 @@ export default function AboutIntro(props: { paragraphs: string[] }) {
       <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
         <Reveal class="flex flex-col gap-4">
           {props.paragraphs.map((p) => (
-            <p class="max-w-[760px] text-[17px] leading-[1.85] text-ink-medium">{p}</p>
+            <p class="max-w-[760px] text-[17px] leading-[1.85] text-ink-soft">{p}</p>
           ))}
         </Reveal>
       </div>

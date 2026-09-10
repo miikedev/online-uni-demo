@@ -5,7 +5,7 @@ import Reveal from "~/components/home/Reveal";
 
 export default function AdmissionSection() {
   return (
-    <section id="admission" class="bg-white py-24">
+    <section id="admission" class="bg-white py-12">
       <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
         <div class="grid grid-cols-[0.9fr_1.1fr] items-center gap-14 max-[860px]:grid-cols-1">
           <Reveal>
@@ -13,7 +13,7 @@ export default function AdmissionSection() {
             <h2 class="mb-4 text-[clamp(24px,3vw,32px)] font-extrabold leading-[1.2] tracking-[-0.015em] text-blue">
               {admission.heading}
             </h2>
-            <p class="max-w-[440px] text-[15px] leading-[1.75] text-ink-medium">{admission.lede}</p>
+            <p class="max-w-[440px] text-[16px] leading-[1.75] text-ink-soft">{admission.lede}</p>
             <div class="mt-7">
               <A
                 href={admission.cta.href}
@@ -24,15 +24,15 @@ export default function AdmissionSection() {
             </div>
           </Reveal>
 
-          <Reveal class="rounded-2xl border-[1.5px] border-blue-tint-2 bg-blue-tint p-8">
+          <Reveal class="rounded-[16px] border-[1.5px] border-blue-tint-2 bg-white p-8">
             {admission.eligibility.map((item, i) => (
               <div
                 class={`flex gap-[14px] py-[14px] ${i < admission.eligibility.length - 1 ? "border-b border-blue-tint-2" : ""}`}
               >
-                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue text-[12.5px] font-bold text-white">
+                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue text-[12px] font-bold text-white">
                   {i + 1}
                 </div>
-                <p class="pt-[3px] text-[13.5px] leading-[1.6] text-ink">{item}</p>
+                <p class="pt-[3px] text-[14px] leading-[1.6] text-ink">{item}</p>
               </div>
             ))}
           </Reveal>

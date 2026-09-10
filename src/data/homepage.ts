@@ -42,14 +42,13 @@ export interface SocialLink extends Icon {
 }
 
 export const nav = {
-  logo: "/mnou-original-logo.png",
+  logo: "/mnou-original-logo-new.svg",
   brandName: "MNOU",
   brandBurmese: "မြန်မာနွေဦးတက္ကသိုလ်",
   links: [
     { name: "Home", url: "/" },
     { name: "Academic", url: "/academic" },
-    { name: "Admission", url: "/admission" },
-    { name: "News & Events", url: "/news-and-events" },
+    { name: "News", url: "/news" },
     { name: "E-Library", url: "/elibrary" },
     { name: "Research", url: "/research" },
     { name: "About", url: "/about" },
@@ -60,6 +59,7 @@ export const nav = {
 };
 
 export const hero = {
+  image: "/mnou-original-logo.png",
   eyebrow: "Public Autonomous University · Est. 2022",
   title: [
     { text: "Learning that " },
@@ -120,7 +120,7 @@ export const admission = {
   eyebrow: "Admission",
   heading: "Six paths in, one place to start.",
   lede: "Students meeting any of the qualifications on the right can apply for entrance to MNOU — no matter which route their education took.",
-  cta: { label: "Explore Admission", href: "/admission" },
+  cta: { label: "Explore Admission", href: "/academic/admission" },
   eligibility: [
     "Holders of BECA certificates",
     "Completed high school certified by ethnic education boards",
@@ -165,14 +165,9 @@ export const history = {
 };
 
 export const news = {
-  heading: "News & events",
-  viewAll: { label: "View all", href: "/news-events" },
+  heading: "News",
+  viewAll: { label: "View all", href: "/news" },
   cards: [
-    {
-      title: "Opening Ceremony",
-      description: "Opening updates, welcome sessions, and ceremony highlights from across MNOU's faculties.",
-      paths: ["M4 21V9l8-5 8 5v12M9 21v-6h6v6"],
-    },
     {
       title: "Announcements",
       description: "Operational notices, schedule changes, and university-wide updates for students and staff.",
@@ -182,6 +177,11 @@ export const news = {
       title: "News",
       description: "Recent stories, program launches, and campus activities from around the university.",
       paths: ["M4 19.5A2.5 2.5 0 016.5 17H20M4 4.5A2.5 2.5 0 016.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15z"],
+    },
+    {
+      title: "Opening Ceremony",
+      description: "Opening updates, welcome sessions, and ceremony highlights from across MNOU's faculties.",
+      paths: ["M4 21V9l8-5 8 5v12M9 21v-6h6v6"],
     },
   ] as NewsCard[],
 };
@@ -195,7 +195,7 @@ export const collab = {
 
 export const footer = {
   brand: {
-    logo: "/mnou-original-logo.png",
+    logo: "/mnou-original-logo-new.svg",
     name: "MNOU",
     description:
       "Public Comprehensive Online University, providing academic programs to students who have lost their educational rights.",
@@ -214,8 +214,8 @@ export const footer = {
     {
       title: "Admission",
       links: [
-        { label: "Academic Calendar", url: "/admission" },
-        { label: "Admission Rules", url: "/admission" },
+        { label: "Academic Calendar", url: "/academic/admission" },
+        { label: "Admission Rules", url: "/academic/admission" },
       ],
     },
     {

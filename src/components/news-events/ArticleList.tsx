@@ -1,10 +1,11 @@
 import { createSignal, For } from "solid-js";
-import type { Article } from "~/data/news-events/types";
+import type { Article } from "~/data/news/types";
 import ArticleCard from "./ArticleCard";
 
 export default function ArticleList(props: {
   articles: Article[];
   countLabel: string;
+  label: string;
 }) {
   const [query, setQuery] = createSignal("");
 
@@ -16,7 +17,7 @@ export default function ArticleList(props: {
         a.title.en.toLowerCase().includes(q) ||
         a.title.my.toLowerCase().includes(q) ||
         a.excerpt.toLowerCase().includes(q)
-    );
+    );  
   };
 
   const countText = () => {
@@ -34,7 +35,7 @@ export default function ArticleList(props: {
           <div class="flex flex-wrap items-center justify-between gap-5 pb-8">
             <div>
               <h2 class="text-[clamp(22px,2.8vw,28px)] font-extrabold tracking-heading text-blue">
-                {props.countLabel === "articles" ? "Latest news" : "Official announcements"}
+                {props.label}
               </h2>
               <div class="mt-2 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-border bg-white px-3 py-1 text-[12px] font-bold text-blue-mid">
                 {countText()}

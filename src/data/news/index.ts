@@ -15,7 +15,7 @@ export const newsCategories: NewsCategory[] = [
 ];
 
 export const newsTabs = [
-  { label: "Opening Ceremony", url: "/news-and-events/opening-ceremony" },
-  { label: "Announcements", url: "/news-and-events/announcements" },
-  { label: "News", url: "/news-and-events/news" },
+  { label: "Announcements", url: "/news/announcements" },
+  { label: "News", url: "/news/news" },
+  { label: "Opening Ceremony", url: "/news/opening-ceremony" },
 ];

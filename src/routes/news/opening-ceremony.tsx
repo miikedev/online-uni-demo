@@ -1,12 +1,12 @@
 import PageHead from "~/components/PageHead";
 import NewsSubnav from "~/components/news-events/NewsSubnav";
 import ArticleList from "~/components/news-events/ArticleList";
-import { openingCeremony } from "~/data/news-events";
+import { openingCeremony } from "~/data/news";
 
 const crumbs = [
   { label: "Home", href: "/" },
-  { label: "News & Events", href: "/news-and-events/opening-ceremony" },
-  { label: "Opening Ceremony" },
+  { label: "News", href: "/news/news" },
+  { label: "Opening Ceremony", href: "/news/opening-ceremony" },
 ];
 
 export default function OpeningCeremony() {
@@ -19,6 +19,7 @@ export default function OpeningCeremony() {
       />
       <NewsSubnav />
       <ArticleList
+        label={openingCeremony.label}
         articles={openingCeremony.articles}
         countLabel={openingCeremony.countLabel}
       />

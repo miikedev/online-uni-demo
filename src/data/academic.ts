@@ -4,9 +4,10 @@ export const academicTabs = [
   { label: "Faculty & School", url: "/academic/faculty-school" },
   { label: "Degree Program", url: "/academic/degree-program" },
   { label: "Quality Assurance", url: "/academic/quality-assurance" },
+  { label: "Admission", url: "/academic/admission" },
 ];
 
-const academicCrumb = (label: string): AboutCrumb[] => [
+export const academicCrumb = (label: string): AboutCrumb[] => [
   { label: "Home", href: "/" },
   { label: "Academics", href: "/academic/faculty-school" },
   { label },

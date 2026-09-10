@@ -1,11 +1,11 @@
 import PageHead from "~/components/PageHead";
 import NewsSubnav from "~/components/news-events/NewsSubnav";
 import ArticleList from "~/components/news-events/ArticleList";
-import { announcements } from "~/data/news-events";
+import { announcements } from "~/data/news";
 
 const crumbs = [
   { label: "Home", href: "/" },
-  { label: "News & Events", href: "/news-and-events/opening-ceremony" },
+  { label: "News", href: "/news/opening-ceremony" },
   { label: "Announcements" },
 ];
 
@@ -19,6 +19,7 @@ export default function Announcements() {
       />
       <NewsSubnav />
       <ArticleList
+        label={announcements.label}
         articles={announcements.articles}
         countLabel={announcements.countLabel}
       />

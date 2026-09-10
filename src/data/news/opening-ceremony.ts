@@ -16,7 +16,7 @@ export const openingCeremony: NewsCategory = {
       excerpt:
         "A message of congratulations sent to MNOU's opening ceremony by the committee representing the Pyidaungsu Hluttaw.",
       thumbnail: "https://mnou.s3.amazonaws.com/news/images/Artboard_1.png",
-      detailUrl: "/news-and-events/opening-ceremony/crph-congratulatory-letter",
+      detailUrl: "/news/opening-ceremony/crph-congratulatory-letter",
     },
     {
       id: "mnou-opening-announcement",
@@ -29,7 +29,7 @@ export const openingCeremony: NewsCategory = {
       excerpt:
         "Announcement No. 15/2022 from the Ministry of Education, dated October 7, 2022, declaring the establishment of MNOU as an education program for students in higher education.",
       thumbnail: "https://mnou.s3.amazonaws.com/news/images/Artboard_1.png",
-      detailUrl: "/news-and-events/opening-ceremony/mnou-opening-announcement",
+      detailUrl: "/news/opening-ceremony/mnou-opening-announcement",
     },
   ],
 };

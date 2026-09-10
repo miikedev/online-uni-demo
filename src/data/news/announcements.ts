@@ -15,7 +15,7 @@ export const announcements: NewsCategory = {
       tag: "Academic",
       excerpt:
         "MNOU has published the academic calendar covering registration, course start dates, and examination periods for the coming semester.",
-      detailUrl: "/news-and-events/announcements/academic-calendar",
+      detailUrl: "/news/announcements/academic-calendar",
     },
     {
       id: "scholarship-applications",
@@ -27,7 +27,7 @@ export const announcements: NewsCategory = {
       tag: "Admission",
       excerpt:
         "Students seeking financial assistance are invited to submit scholarship applications through the admissions office ahead of the posted deadline.",
-      detailUrl: "/news-and-events/announcements/scholarship-applications",
+      detailUrl: "/news/announcements/scholarship-applications",
     },
     {
       id: "elibrary-access",
@@ -39,7 +39,7 @@ export const announcements: NewsCategory = {
       tag: "E-Library",
       excerpt:
         "New instructions for logging into the e-Library platform and accessing digital course materials have been issued to all enrolled students.",
-      detailUrl: "/news-and-events/announcements/elibrary-access",
+      detailUrl: "/news/announcements/elibrary-access",
     },
   ],
 };
