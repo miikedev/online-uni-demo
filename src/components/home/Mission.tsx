@@ -5,7 +5,7 @@ import Reveal from "~/components/home/Reveal";
 
 export default function Mission() {
   return (
-    <section class="bg-white py-[60px]">
+    <section class="bg-white py-12 max-sm:py-7">
       <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
         <div class="grid grid-cols-2 items-start gap-14 max-[860px]:grid-cols-1">
           <Reveal>

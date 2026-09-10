@@ -4,6 +4,9 @@ import { solidStart } from "@solidjs/start/config";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
+  build: {
+    cssMinify: false,
+  },
   plugins: [
     solidStart({middleware: "./src/middleware/index.ts"}),
     tailwindcss(),

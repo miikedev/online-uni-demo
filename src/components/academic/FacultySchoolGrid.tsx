@@ -63,7 +63,7 @@ export default function FacultySchoolGrid(props: { faculties: Faculty[] }) {
 
       <section class="bg-white pb-24">
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
-          <Reveal class="grid auto-rows-fr grid-cols-3 gap-[18px] max-[920px]:grid-cols-2 max-[620px]:grid-cols-1">
+          <Reveal class="grid auto-rows-fr grid-cols-3 gap-[18px] below-920:grid-cols-2 max-[620px]:grid-cols-1">
             <For each={visible()}>
               {(faculty) => (
                 <a

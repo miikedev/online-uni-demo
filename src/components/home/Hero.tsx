@@ -2,9 +2,9 @@ import { hero, nav } from "~/data/homepage";
 
 export default function Hero() {
   return (
-    <header class="relative mt-0 overflow-hidden bg-white pt-[88px] text-ink">
+    <header class="relative mt-0 overflow-hidden bg-white pt-[44px] above-md:pt-[70px] text-ink">
       <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
-        <div class="grid grid-cols-[1.15fr_0.85fr] items-center gap-12 pb-[44px] max-[920px]:grid-cols-1">
+        <div class="grid grid-cols-[1.15fr_0.85fr] items-center gap-12 pb-12 max-sm:pb-7 below-920:grid-cols-1">
           <div>
             <div class="before:mr-2 before:inline-block before:h-[1.5px] before:w-[26px] before:bg-blue-mid before:align-middle pb-5 text-[12px] font-bold uppercase tracking-[0.14em] text-blue-mid">
               {hero.eyebrow}
