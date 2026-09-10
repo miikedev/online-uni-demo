@@ -10,7 +10,7 @@ export default function CollabSection() {
       lede={collab.lede}
       note={collab.note}
       partners={partners}
-      class="bg-white py-12"
+      class="bg-white py-12 max-sm:py-7"
     />
   );
 }

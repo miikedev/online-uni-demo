@@ -102,6 +102,12 @@
   --leading-body: 1.7;
 }
 
+@custom-variant below-640  (@media not all and (min-width: 640px));
+@custom-variant below-920  (@media not all and (min-width: 920px));
+@custom-variant below-1140 (@media not all and (min-width: 1140px));
+@custom-variant above-md   (@media not all and (max-width: 767px));
+@custom-variant above-1140 (@media not all and (max-width: 1139px));
+
 @utility banner-gradient {
   background:
     radial-gradient(circle at top right, var(--color-blue-mid), transparent 55%),

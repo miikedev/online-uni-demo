@@ -3,7 +3,7 @@ import Reveal from "~/components/home/Reveal";
 
 export default function Stats() {
   return (
-    <section class="bg-white py-12">
+    <section class="bg-white py-12 max-sm:py-7">
       <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
         <div class="grid grid-cols-4 gap-5 max-[760px]:grid-cols-2">
           {stats.map((stat) => (

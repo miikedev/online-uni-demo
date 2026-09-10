@@ -54,7 +54,7 @@ export default function Nav() {
         </A>
 
         <button
-          class="hidden cursor-pointer border-0 bg-transparent p-1 text-[22px] text-ink max-[1140px]:block"
+          class="hidden cursor-pointer border-0 bg-transparent p-1 text-[22px] text-ink below-1140:block"
           aria-label={open() ? "Close menu" : "Open menu"}
           aria-expanded={open()}
           aria-controls="mobile-nav"
@@ -65,7 +65,7 @@ export default function Nav() {
 
         <ul
           id="mobile-nav"
-          class={`min-[1140px]:flex items-center gap-[30px] max-[1140px]:absolute max-[1140px]:top-full max-[1140px]:left-0 max-[1140px]:right-0 max-[1140px]:flex-wrap max-[1140px]:items-start max-[1140px]:gap-4 max-[1140px]:max-h-[calc(100dvh-60px)] max-[1140px]:overflow-y-auto max-[1140px]:overscroll-contain max-[1140px]:border-b max-[1140px]:border-border max-[1140px]:bg-white max-[1140px]:px-8 max-[1140px]:py-2 max-[1140px]:pb-5 max-[1140px]:shadow-2 max-sm:px-5 ${
+          class={`above-1140:flex items-center gap-[30px] below-1140:absolute below-1140:top-full below-1140:left-0 below-1140:right-0 below-1140:flex-wrap below-1140:items-start below-1140:gap-4 below-1140:max-h-[calc(100dvh-60px)] below-1140:overflow-y-auto below-1140:overscroll-contain below-1140:border-b below-1140:border-border below-1140:bg-white below-1140:px-8 below-1140:py-7 below-1140:pb-7 below-1140:shadow-2 max-sm:px-5 ${
             open() ? "flex" : "hidden"
           }`}
         >
@@ -74,7 +74,7 @@ export default function Nav() {
               <A
                 href={item.url}
                 onClick={close}
-                class={`whitespace-nowrap text-[14px] font-semibold transition-colors max-[640px]:block max-[640px]:w-full ${
+                class={`whitespace-nowrap text-[14px] font-semibold transition-colors below-640:block below-640:w-full ${
                   isActive(item.url) ? "text-blue" : "text-ink-soft hover:text-blue"
                 }`}
               >

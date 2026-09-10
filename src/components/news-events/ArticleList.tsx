@@ -30,7 +30,7 @@ export default function ArticleList(props: {
 
   return (
     <>
-      <section class="bg-blue-tint pt-11 pb-0">
+      <section class="pt-11 pb-0">
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <div class="flex flex-wrap items-center justify-between gap-5 pb-8">
             <div>
@@ -63,7 +63,7 @@ export default function ArticleList(props: {
           </div>
         </div>
       </section>
-      <section class="bg-blue-tint pb-24">
+      <section class="pb-24">
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <div class="flex flex-col gap-4.5">
             <For each={filtered()}>

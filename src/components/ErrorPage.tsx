@@ -6,7 +6,7 @@ export default function ErrorPage(props: { code: number } & ErrorPageContent) {
   return (
     <section class="bg-white py-[72px] text-ink">
       <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
-        <div class="grid w-full grid-cols-[1.1fr_0.9fr] items-center gap-12 max-[920px]:grid-cols-1">
+        <div class="grid w-full grid-cols-[1.1fr_0.9fr] items-center gap-12 below-920:grid-cols-1">
           <div>
             <div class="mb-5 inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-blue-mid">
               <span class="inline-block h-[1.5px] w-[26px] bg-blue-mid" />
