@@ -1,5 +1,5 @@
 import { Navigate } from "@solidjs/router";
 
 export default function NewsEventsIndex() {
-  return <Navigate href="/news/opening-ceremony" />;
+  return <Navigate href="/news/announcements" />;
 }
