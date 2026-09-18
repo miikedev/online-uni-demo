@@ -1,8 +1,8 @@
 import { For } from "solid-js";
 import type { ProgramPage } from "~/data/academic";
 
-export default function ProgramDetail(props: { page: ProgramPage; slug: string }) {
-  const facultyUrl = () => `/academic/faculties/${props.slug}`;
+export default function ProgramDetail(props: { page: ProgramPage }) {
+  const facultyUrl = () => `/academic/faculties/${props.page.facultySlug}`;
   return (
     <>
       <section class="bg-white pt-10">

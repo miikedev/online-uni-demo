@@ -27,6 +27,9 @@ gitignore
 # Static exported pages
 *.html
 
+# Legacy design prototypes
+src/mnou-portfolio-updated-ui/
+
 # System Files
 .DS_Store
 Thumbs.db
