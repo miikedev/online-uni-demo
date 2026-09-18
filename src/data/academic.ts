@@ -47,6 +47,7 @@ export interface Faculty {
 export const faculties: Faculty[] = [
   {
     id: "political-studies",
+    slug: "political-studies",
     idx: "01",
     name: "Faculty of Political Studies",
     burmese: "နိုင်ငံရေးလေ့လာမှုပညာ မဟာဌာန",
@@ -54,6 +55,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "english",
+    slug: "english",
     idx: "02",
     name: "Faculty of English",
     burmese: "အင်္ဂလိပ်ဘာသာ မဟာဌာန",
@@ -61,6 +63,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "agriculture",
+    slug: "agriculture",
     idx: "03",
     name: "Faculty of Agriculture",
     burmese: "စိုက်ပျိုးရေးပညာ မဟာဌာန",
@@ -68,6 +71,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "law",
+    slug: "law",
     idx: "04",
     name: "Faculty of Law",
     burmese: "ဥပဒေပညာမဟာဌာန",
@@ -75,6 +79,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "languages-and-literature",
+    slug: "languages-and-literature",
     idx: "05",
     name: "Faculty of Languages and Literature",
     burmese: "ဘာသာစကားနှင့် စာပေမဟာဌာန",
@@ -82,6 +87,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "natural-science",
+    slug: "natural-science",
     idx: "06",
     name: "Faculty of Natural Science",
     burmese: "သဘာ၀သိပ္ပံမဟာဌာန",
@@ -89,6 +95,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "cooperatives",
+    slug: "cooperatives",
     idx: "07",
     name: "Faculty of Cooperatives",
     burmese: "သမဝါယမဘာသာရပ်မဟာဌာန",
@@ -96,6 +103,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "technology",
+    slug: "technology",
     idx: "08",
     name: "Faculty of Technology",
     burmese: "နည်းပညာမဟာဌာန",
@@ -103,6 +111,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "veterinary-medicine-and-animal-science",
+    slug: "veterinary-medicine-and-animal-science",
     idx: "09",
     name: "Faculty of Veterinary Medicine and Animal Science",
     burmese: "တိရစ္ဆာန်ဆေးပညာမဟာဌာန",
@@ -110,6 +119,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "statistics",
+    slug: "statistics",
     idx: "10",
     name: "Faculty of Statistics",
     burmese: "စာရင်းအင်းပညာမဟာဌာန",
@@ -117,6 +127,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "economics",
+    slug: "economics",
     idx: "11",
     name: "Faculty of Economics",
     burmese: "ဘောဂဗေဒမဟာဌာန",
@@ -124,6 +135,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "earth-science",
+    slug: "earth-science",
     idx: "12",
     name: "Faculty of Earth Science",
     burmese: "မြေကမ္ဘာသိပ္ပံမဟာဌာန",
@@ -131,6 +143,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "performing-arts-and-visual-arts",
+    slug: "performing-arts-and-visual-arts",
     idx: "13",
     name: "Faculty of Performing Arts and Visual Arts",
     burmese: "ယဥ်ကျေးမှုနှင့်အနုပညာမဟာဌာန",
@@ -146,6 +159,7 @@ export const faculties: Faculty[] = [
   },
   {
     id: "humanities-and-social-science",
+    slug: "humanities-and-social-science",
     idx: "15",
     name: "Faculty of Humanities and Social Science",
     burmese: "လူသားပညာနှင့် လူမှုရေးသိပ္ပံမဟာဌာန",
@@ -194,6 +208,203 @@ export const facultyPages: Record<string, FacultyPage> = {
       },
     ],
   },
+  "political-studies": {
+    title: "Faculty of Political Studies",
+    subtitle:
+      "နိုင်ငံရေးလေ့လာမှုပညာ မဟာဌာန — Undergraduate programs in political science and governance, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Political Studies"),
+    programCount: 3,
+    description:
+      "All undergraduate programs run under the Faculty of Political Studies as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Arts (Political Science)" },
+      { name: "Bachelor of Arts (International Relations)" },
+      { name: "Diploma in Political Science" },
+    ],
+  },
+  english: {
+    title: "Faculty of English",
+    subtitle:
+      "အင်္ဂလိပ်ဘာသာ မဟာဌာန — Undergraduate programs in English language and literature, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of English"),
+    programCount: 3,
+    description:
+      "All undergraduate programs run under the Faculty of English as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Arts (English)" },
+      { name: "Diploma in English" },
+      { name: "Certificate Course in English Proficiency" },
+    ],
+  },
+  agriculture: {
+    title: "Faculty of Agriculture",
+    subtitle:
+      "စိုက်ပျိုးရေးပညာ မဟာဌာန — Undergraduate programs in agricultural science and extension, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Agriculture"),
+    programCount: 2,
+    description:
+      "All undergraduate programs run under the Faculty of Agriculture as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Agricultural Science" },
+      { name: "Diploma in Agricultural Extension" },
+    ],
+  },
+  law: {
+    title: "Faculty of Law",
+    subtitle:
+      "ဥပဒေပညာမဟာဌာန — Undergraduate programs in law and legal studies, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Law"),
+    programCount: 2,
+    description:
+      "All undergraduate programs run under the Faculty of Law as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Law (LLB)" },
+      { name: "Diploma in Law" },
+    ],
+  },
+  "languages-and-literature": {
+    title: "Faculty of Languages and Literature",
+    subtitle:
+      "ဘာသာစကားနှင့် စာပေမဟာဌာန — Undergraduate programs in languages, literature, and information studies, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Languages and Literature"),
+    programCount: 3,
+    description:
+      "All undergraduate programs run under the Faculty of Languages and Literature as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Arts (Myanmar)" },
+      { name: "Bachelor of Arts (Oriental Studies)" },
+      { name: "Bachelor of Arts (Library and Information Studies)" },
+    ],
+  },
+  "natural-science": {
+    title: "Faculty of Natural Science",
+    subtitle:
+      "သဘာ၀သိပ္ပံမဟာဌာန — Undergraduate programs in the natural sciences and mathematics, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Natural Science"),
+    programCount: 6,
+    description:
+      "All undergraduate programs run under the Faculty of Natural Science as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Science (Botany)" },
+      { name: "Bachelor of Science (Chemistry)" },
+      { name: "Bachelor of Science (Biochemistry)" },
+      { name: "Bachelor of Science (Physics)" },
+      { name: "Bachelor of Science (Zoology)" },
+      { name: "Bachelor of Science (Mathematics)" },
+    ],
+  },
+  cooperatives: {
+    title: "Faculty of Cooperatives",
+    subtitle:
+      "သမဝါယမဘာသာရပ်မဟာဌာန — Undergraduate programs in cooperative studies and management, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Cooperatives"),
+    programCount: 2,
+    description:
+      "All undergraduate programs run under the Faculty of Cooperatives as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Science (Cooperative Studies)" },
+      { name: "Diploma in Cooperative Management" },
+    ],
+  },
+  technology: {
+    title: "Faculty of Technology",
+    subtitle:
+      "နည်းပညာမဟာဌာန — Undergraduate programs in technology and computing, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Technology"),
+    programCount: 3,
+    description:
+      "All undergraduate programs run under the Faculty of Technology as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Science (Computer Science)" },
+      { name: "Certificate Course in Geographic Information System, GIS" },
+      { name: "Diploma in Information Technology" },
+    ],
+  },
+  "veterinary-medicine-and-animal-science": {
+    title: "Faculty of Veterinary Medicine and Animal Science",
+    subtitle:
+      "တိရစ္ဆာန်ဆေးပညာမဟာဌာန — Undergraduate programs in veterinary medicine and animal science, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Veterinary Medicine and Animal Science"),
+    programCount: 2,
+    description:
+      "All undergraduate programs run under the Faculty of Veterinary Medicine and Animal Science as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Veterinary Science (BVSc)" },
+      { name: "Diploma in Animal Husbandry" },
+    ],
+  },
+  statistics: {
+    title: "Faculty of Statistics",
+    subtitle:
+      "စာရင်းအင်းပညာမဟာဌာန — Undergraduate programs in statistics and data analysis, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Statistics"),
+    programCount: 2,
+    description:
+      "All undergraduate programs run under the Faculty of Statistics as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Science (Statistics)" },
+      { name: "Diploma in Applied Statistics" },
+    ],
+  },
+  economics: {
+    title: "Faculty of Economics",
+    subtitle:
+      "ဘောဂဗေဒမဟာဌာန — Undergraduate programs in economics and economic analysis, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Economics"),
+    programCount: 2,
+    description:
+      "All undergraduate programs run under the Faculty of Economics as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Science (Economics)" },
+      { name: "Diploma in Economics" },
+    ],
+  },
+  "earth-science": {
+    title: "Faculty of Earth Science",
+    subtitle:
+      "မြေကမ္ဘာသိပ္ပံမဟာဌာန — Undergraduate programs in geoscience and earth science, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Earth Science"),
+    programCount: 4,
+    description:
+      "All undergraduate programs run under the Faculty of Earth Science as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Certificate Course in Engineering Geology" },
+      { name: "Certificate Course in Exploration and Production Geology" },
+      { name: "Bachelor of Science (Geoscience)" },
+      { name: "Bachelor of Science (Geography)" },
+    ],
+  },
+  "performing-arts-and-visual-arts": {
+    title: "Faculty of Performing Arts and Visual Arts",
+    subtitle:
+      "ယဥ်ကျေးမှုနှင့်အနုပညာမဟာဌာန — Undergraduate programs in the performing and visual arts, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Performing Arts and Visual Arts"),
+    programCount: 5,
+    description:
+      "All undergraduate programs run under the Faculty of Performing Arts and Visual Arts as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Arts (Sculpture)" },
+      { name: "Bachelor of Arts (Painting)" },
+      { name: "Bachelor of Arts (Music)" },
+      { name: "Bachelor of Arts (Dramatic Arts)" },
+      { name: "Bachelor of Arts (Cinema and Drama)" },
+    ],
+  },
+  "humanities-and-social-science": {
+    title: "Faculty of Humanities and Social Science",
+    subtitle:
+      "လူသားပညာနှင့် လူမှုရေးသိပ္ပံမဟာဌာန — Undergraduate programs in the humanities and the social sciences, delivered as part of MNOU's Interim Education Program.",
+    crumbs: facultyPageCrumb("Faculty of Humanities and Social Science"),
+    programCount: 4,
+    description:
+      "All undergraduate programs run under the Faculty of Humanities and Social Science as part of MNOU's Interim Education Program.",
+    programs: [
+      { name: "Bachelor of Arts (Anthropology)" },
+      { name: "Bachelor of Arts (History)" },
+      { name: "Bachelor of Arts (Philosophy)" },
+      { name: "Bachelor of Arts (Library and Information Studies)" },
+    ],
+  },
 };
 
 export interface ProgramPage {
@@ -206,6 +417,7 @@ export interface ProgramPage {
   curriculum: string[];
   careers: string[];
   applyNote: string;
+  facultySlug: string;
   facultyName: string;
   facultyBurmese: string;
 }
@@ -259,6 +471,7 @@ export const programPages: Record<string, ProgramPage> = {
     ],
     applyNote:
       "Admissions for this program follow MNOU's general Interim Education Program requirements.",
+    facultySlug: "business-and-management-sciences",
     facultyName: "Business and Management Sciences",
     facultyBurmese: "စီးပွားရေးနှင့်စီမံခန့်ခွဲမှုသိပ္ပံမဟာဌာန",
   },
