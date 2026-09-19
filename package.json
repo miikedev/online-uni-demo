@@ -25,5 +25,15 @@
   },
   "engines": {
     "node": ">=24"
+  },
+  "overrides": {
+    "picomatch@<2.3.2": ">=2.3.2",
+    "browserslist@<=4.28.6": ">=4.28.7"
+  },
+  "pnpm": {
+    "overrides": {
+      "picomatch@<2.3.2": ">=2.3.2",
+      "browserslist@<=4.28.6": ">=4.28.7"
+    }
   }
 }

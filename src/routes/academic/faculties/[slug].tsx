@@ -10,7 +10,11 @@ import { errorPages } from "~/data/pages";
 
 export default function FacultySlugPage() {
   const params = useParams();
-  const page = createMemo(() => facultyPages[params.slug]);
+  const page = createMemo(() =>
+    Object.hasOwn(facultyPages, params.slug)
+      ? facultyPages[params.slug]
+      : undefined,
+  );
   return (
     <>
       {page() ? (
