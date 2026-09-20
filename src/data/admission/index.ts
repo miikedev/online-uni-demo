@@ -1,0 +1,27 @@
+export type {
+  Program,
+  FaqItem,
+  ProcessStep,
+  InfoCard,
+  FileKey,
+  FileDef,
+  FileAttachment,
+  ApplicationStatus,
+  QrPaymentMethod,
+  RegistrationData,
+} from "./types";
+export { REGISTRATION_STEP_LABELS, GOOGLE_ONBOARDING_STEP_LABELS } from "./types";
+
+export { programs } from "./programs";
+export { faqData } from "./faq";
+export { processSteps } from "./process";
+export { infoCards } from "./info-cards";
+export { fileDefs, qrPaymentMethods, rejectRemark } from "./files";
+
+import type { ApplicationStatus } from "./types";
+
+export const statusBadgeVariant: Record<ApplicationStatus, "green" | "orange" | "red"> = {
+  "Pending Approval": "orange",
+  Approved: "green",
+  Rejected: "red",
+};
