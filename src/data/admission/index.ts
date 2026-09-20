@@ -20,7 +20,7 @@ export { infoCards } from "./info-cards";
 export { fileDefs, qrPaymentMethods, rejectRemark } from "./files";
 export { portalNavItems, logoutIcon } from "./nav";
 export type { PortalNavItem } from "./nav";
-export { mockApplicant, admissionCycle } from "./mock-applicant";
+export { mockApplicant, admissionCycle, mockProfile, mockProfileFile } from "./mock-applicant";
 export type { MockApplicant } from "./mock-applicant";
 
 import type { ApplicationStatus } from "./types";

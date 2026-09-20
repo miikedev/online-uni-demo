@@ -1,7 +1,8 @@
 import type { JSX } from "solid-js";
 import { createContext, useContext } from "solid-js";
 import { createStore, produce } from "solid-js/store";
-import type { ApplicationStatus, RegSnapshot } from "~/data/admission";
+import type { ApplicationStatus, FileAttachment, RegSnapshot, RegistrationData } from "~/data/admission";
+import { mockProfile, mockProfileFile } from "~/data/admission";
 
 // Mock, client-only "session" for the admission portal. There is no backend
 // yet (see project notes) — this store exists purely so the UI can behave
@@ -19,6 +20,9 @@ export interface AdmissionState {
   drafts: Record<string, RegSnapshot>;
   /** Snapshot taken at submit time — drives the read-only copy and "Edit". */
   submittedData: RegSnapshot | null;
+  /** "My Profile" — independent of any submitted application. */
+  profile: RegistrationData;
+  profileFile: FileAttachment | null;
 }
 
 export interface AdmissionActions {
@@ -28,6 +32,9 @@ export interface AdmissionActions {
   submitApplication(programId: string, snapshot: RegSnapshot): void;
   cancelSubmission(): void;
   setApplicationStatus(status: ApplicationStatus): void;
+  updateProfile(patch: Partial<RegistrationData>): void;
+  setProfileFile(file: FileAttachment): void;
+  removeProfileFile(): void;
 }
 
 export type AdmissionStore = [AdmissionState, AdmissionActions];
@@ -41,6 +48,8 @@ export function AdmissionProvider(props: { children: JSX.Element }) {
     applicationStatus: "Pending Approval",
     drafts: {},
     submittedData: null,
+    profile: { ...mockProfile },
+    profileFile: { ...mockProfileFile },
   });
 
   const actions: AdmissionActions = {
@@ -71,6 +80,9 @@ export function AdmissionProvider(props: { children: JSX.Element }) {
       });
     },
     setApplicationStatus: (status) => setState("applicationStatus", status),
+    updateProfile: (patch) => setState("profile", (p) => ({ ...p, ...patch })),
+    setProfileFile: (file) => setState("profileFile", file),
+    removeProfileFile: () => setState("profileFile", null),
   };
 
   return <AdmissionContext.Provider value={[state, actions]}>{props.children}</AdmissionContext.Provider>;
