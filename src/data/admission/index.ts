@@ -17,6 +17,8 @@ export { faqData } from "./faq";
 export { processSteps } from "./process";
 export { infoCards } from "./info-cards";
 export { fileDefs, qrPaymentMethods, rejectRemark } from "./files";
+export { portalNavItems, logoutIcon } from "./nav";
+export type { PortalNavItem } from "./nav";
 
 import type { ApplicationStatus } from "./types";
 
