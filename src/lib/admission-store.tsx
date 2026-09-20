@@ -1,7 +1,7 @@
 import type { JSX } from "solid-js";
 import { createContext, useContext } from "solid-js";
-import { createStore } from "solid-js/store";
-import type { ApplicationStatus } from "~/data/admission";
+import { createStore, produce } from "solid-js/store";
+import type { ApplicationStatus, RegSnapshot } from "~/data/admission";
 
 // Mock, client-only "session" for the admission portal. There is no backend
 // yet (see project notes) — this store exists purely so the UI can behave
@@ -15,14 +15,17 @@ export interface AdmissionState {
   /** Program id (see ~/data/admission Program.id) of the submitted/active application. */
   submittedProgram: string;
   applicationStatus: ApplicationStatus;
-  /** Program ids that have an unsubmitted, in-progress draft. */
-  drafts: Record<string, boolean>;
+  /** Unsubmitted, in-progress drafts keyed by program id. */
+  drafts: Record<string, RegSnapshot>;
+  /** Snapshot taken at submit time — drives the read-only copy and "Edit". */
+  submittedData: RegSnapshot | null;
 }
 
 export interface AdmissionActions {
-  hasDraft(programId: string): boolean;
-  setDraft(programId: string, hasDraft: boolean): void;
-  submitApplication(programId: string): void;
+  getDraft(programId: string): RegSnapshot | undefined;
+  saveDraft(programId: string, snapshot: RegSnapshot): void;
+  clearDraft(programId: string): void;
+  submitApplication(programId: string, snapshot: RegSnapshot): void;
   cancelSubmission(): void;
   setApplicationStatus(status: ApplicationStatus): void;
 }
@@ -37,21 +40,35 @@ export function AdmissionProvider(props: { children: JSX.Element }) {
     submittedProgram: "",
     applicationStatus: "Pending Approval",
     drafts: {},
+    submittedData: null,
   });
 
   const actions: AdmissionActions = {
-    hasDraft: (programId) => !!state.drafts[programId],
-    setDraft: (programId, hasDraft) => setState("drafts", programId, hasDraft),
-    submitApplication: (programId) => {
+    getDraft: (programId) => state.drafts[programId],
+    saveDraft: (programId, snapshot) => setState("drafts", programId, snapshot),
+    clearDraft: (programId) =>
+      setState(
+        "drafts",
+        produce((drafts) => {
+          delete drafts[programId];
+        }),
+      ),
+    submitApplication: (programId, snapshot) => {
       setState({
         applicationSubmitted: true,
         submittedProgram: programId,
         applicationStatus: "Pending Approval",
+        submittedData: snapshot,
       });
-      setState("drafts", programId, false);
+      actions.clearDraft(programId);
     },
     cancelSubmission: () => {
-      setState({ applicationSubmitted: false, submittedProgram: "", applicationStatus: "Pending Approval" });
+      setState({
+        applicationSubmitted: false,
+        submittedProgram: "",
+        applicationStatus: "Pending Approval",
+        submittedData: null,
+      });
     },
     setApplicationStatus: (status) => setState("applicationStatus", status),
   };

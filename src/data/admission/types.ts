@@ -94,6 +94,36 @@ export interface RegistrationData {
   special: string;
 }
 
+export const emptyRegistrationData: RegistrationData = {
+  mmName: "",
+  enName: "",
+  nationality: "",
+  nrc: "",
+  birthday: "",
+  religion: "",
+  email: "",
+  location: "",
+  gMmName: "",
+  gEnName: "",
+  gNrc: "",
+  relationship: "",
+  institutionType: "Public",
+  lastSchool: "",
+  lastYear: "",
+  previousDegree: "",
+  special: "",
+};
+
+/** Full wizard state for one program's application — the unit that gets
+ * persisted as a draft (unsubmitted) or as the submitted snapshot. */
+export interface RegSnapshot {
+  data: RegistrationData;
+  files: Partial<Record<FileKey, FileAttachment>>;
+  disabilityYes: boolean;
+  cdmYes: boolean | null;
+  step: number;
+}
+
 export const REGISTRATION_STEP_LABELS = [
   "Personal",
   "Guardian",

@@ -5,31 +5,11 @@ import FilePreviewModal from "~/components/ui/FilePreviewModal";
 import Stepper from "~/components/ui/Stepper";
 import { showToast } from "~/components/ui/Toast";
 import type { FileAttachment, RegistrationData } from "~/data/admission";
-import { GOOGLE_ONBOARDING_STEP_LABELS } from "~/data/admission";
+import { GOOGLE_ONBOARDING_STEP_LABELS, emptyRegistrationData } from "~/data/admission";
 import AcademicBackgroundFields from "~/components/portal/fields/AcademicBackgroundFields";
 import GuardianInfoFields from "~/components/portal/fields/GuardianInfoFields";
 import PersonalInfoFields from "~/components/portal/fields/PersonalInfoFields";
 import AuthCard from "./AuthCard";
-
-const emptyData: RegistrationData = {
-  mmName: "",
-  enName: "",
-  nationality: "",
-  nrc: "",
-  birthday: "",
-  religion: "",
-  email: "",
-  location: "",
-  gMmName: "",
-  gEnName: "",
-  gNrc: "",
-  relationship: "",
-  institutionType: "Public",
-  lastSchool: "",
-  lastYear: "",
-  previousDegree: "",
-  special: "",
-};
 
 /** 3-step profile-completion wizard shown right after "Google Sign In" on
  * the Login screen (mock: there is no real Google auth yet — this always
@@ -38,7 +18,7 @@ const emptyData: RegistrationData = {
 export default function GoogleOnboardingWizard() {
   const navigate = useNavigate();
   const [step, setStep] = createSignal(1);
-  const [data, setData] = createSignal<RegistrationData>({ ...emptyData });
+  const [data, setData] = createSignal<RegistrationData>({ ...emptyRegistrationData });
   const [file, setFile] = createSignal<FileAttachment | null>(null);
   const [previewOpen, setPreviewOpen] = createSignal(false);
 

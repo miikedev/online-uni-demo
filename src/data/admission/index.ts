@@ -9,8 +9,9 @@ export type {
   ApplicationStatus,
   QrPaymentMethod,
   RegistrationData,
+  RegSnapshot,
 } from "./types";
-export { REGISTRATION_STEP_LABELS, GOOGLE_ONBOARDING_STEP_LABELS } from "./types";
+export { REGISTRATION_STEP_LABELS, GOOGLE_ONBOARDING_STEP_LABELS, emptyRegistrationData } from "./types";
 
 export { programs } from "./programs";
 export { faqData } from "./faq";
