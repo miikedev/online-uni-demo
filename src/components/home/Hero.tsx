@@ -1,3 +1,4 @@
+import { A } from "@solidjs/router";
 import { hero, nav } from "~/data/homepage";
 
 export default function Hero() {
@@ -16,12 +17,12 @@ export default function Hero() {
             </h1>
             <p class="mt-[22px] max-w-[520px] text-[16px] leading-[1.75] text-ink-soft">{hero.lede}</p>
             <div class="mt-[34px] flex flex-wrap gap-[14px]">
-              <a
+              <A
                 href={hero.cta.href}
                 class="inline-flex items-center gap-2 rounded-[9px] border-[1.5px] border-transparent bg-blue px-6 py-[13px] text-[14px] font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-blue-dark hover:shadow-2"
               >
                 {hero.cta.label}
-              </a>
+              </A>
             </div>
           </div>
           <div class="relative flex items-center justify-center">
