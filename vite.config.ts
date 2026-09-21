@@ -20,8 +20,8 @@ export default defineConfig({
             "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
             "Strict-Transport-Security":
               "max-age=63072000; includeSubDomains; preload",
-            "Content-Security-Policy":
-              "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+            // Content-Security-Policy is served per-request from
+            // src/middleware/index.ts with a request-scoped script nonce.
           },
         },
       },
