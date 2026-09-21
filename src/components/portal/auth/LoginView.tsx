@@ -1,4 +1,4 @@
-import { A, useNavigate } from "@solidjs/router";
+import { useNavigate } from "@solidjs/router";
 import Button from "~/components/ui/Button";
 import AuthCard from "./AuthCard";
 
@@ -32,18 +32,6 @@ export default function LoginView() {
         <GoogleIcon />
         Google Sign In
       </Button>
-
-      <div class="text-center text-[12px] text-ink-soft">or</div>
-
-      <Button fullWidth variant="ghost" href="/portal/privacy">
-        Register with Email
-      </Button>
-
-      <div class="flex justify-center text-[12.5px]">
-        <A href="/portal/forgot-password" class="font-semibold text-blue-mid hover:underline">
-          Forgot password?
-        </A>
-      </div>
     </AuthCard>
   );
 }
