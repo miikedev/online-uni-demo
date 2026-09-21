@@ -67,7 +67,7 @@ export const hero = {
     { text: ", for students who refused to be left behind." },
   ],
   lede: "Myanmar Nway-Oo University was founded during the Spring Revolution to restore the educational rights of students whose studies were interrupted — built with 54 fully cooperative and 15 partner university councils.",
-  cta: { label: "Apply Now", href: "#admission" },
+  cta: { label: "Apply Now", href: "/portal/login" },
 };
 
 export const mission = {
