@@ -35,6 +35,16 @@ export interface InfoCard {
   href?: string;
 }
 
+/** One support-team card on the portal's Contact Us page. */
+export interface ContactTeam {
+  id: string;
+  title: string;
+  description: string;
+  email: string;
+  /** Optional expected reply window, e.g. "Within 1–2 business days". */
+  responseTime?: string;
+}
+
 /** Keys line up with the upload slots used across the registration wizard,
  * Google onboarding, and profile edit screens. */
 export type FileKey = "academic" | "disability" | "cdm" | "payment";

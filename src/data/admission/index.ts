@@ -3,6 +3,7 @@ export type {
   FaqItem,
   ProcessStep,
   InfoCard,
+  ContactTeam,
   FileKey,
   FileDef,
   FileAttachment,
@@ -17,6 +18,7 @@ export { programs } from "./programs";
 export { faqData } from "./faq";
 export { processSteps } from "./process";
 export { infoCards } from "./info-cards";
+export { contactTeams, contactSubjects } from "./contact";
 export { fileDefs, qrPaymentMethods, rejectRemark } from "./files";
 export { portalNavItems, logoutIcon } from "./nav";
 export type { PortalNavItem } from "./nav";
