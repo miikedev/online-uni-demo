@@ -15,7 +15,7 @@ export default function ArticleContent(props: ArticleContentProps) {
   const blocks = () => props.article.body.filter((b) => b.type !== "figure");
 
   return (
-    <article class="mx-auto mt-8 max-w-[840px] overflow-hidden rounded-[10px] border-[1.5px] border-border bg-white shadow-2">
+    <article class="mx-auto mt-8 max-w-[840px] overflow-hidden rounded-xl border-[1.5px] border-border bg-white shadow-2">
       <Show when={figure()}>
         <ArticleFigure
           src={(figure() as { src: string }).src}
