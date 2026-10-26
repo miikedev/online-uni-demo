@@ -11,7 +11,7 @@ export default function AboutSubnav() {
           return (
             <A
               href={tab.url}
-              class={`whitespace-nowrap border-b-[2.5px] px-4 py-4 text-[13.5px] font-bold transition-colors ${
+              class={`whitespace-nowrap border-b-[2.5px] px-4 py-4 text-subnav font-bold transition-colors ${
                 active
                   ? "border-blue text-blue"
                   : "border-transparent text-ink-soft hover:text-blue"

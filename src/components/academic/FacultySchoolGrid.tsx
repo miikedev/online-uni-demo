@@ -21,7 +21,7 @@ export default function FacultySchoolGrid(props: { faculties: Faculty[] }) {
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <div class="flex flex-wrap items-center justify-between gap-5 pb-8">
             <div>
-              <h2 class="text-[clamp(22px,2.8vw,28px)] font-extrabold tracking-[-0.015em] text-blue">
+              <h2 class="text-heading-list font-extrabold tracking-[-0.015em] text-blue">
                 All faculties
               </h2>
               <div class="mt-2 inline-flex items-center gap-1.5 rounded-[20px] border-[1.5px] border-border bg-white px-3 py-[5px] text-xs font-bold text-blue-mid">
@@ -48,12 +48,12 @@ export default function FacultySchoolGrid(props: { faculties: Faculty[] }) {
                   onInput={(e) => setQuery(e.currentTarget.value)}
                   placeholder="Search faculties…"
                   autocomplete="off"
-                  class="w-full rounded-[10px] border-[1.5px] border-border bg-white py-3 pl-10 pr-[14px] text-[14px] text-ink transition-colors placeholder:text-ink-soft/70 focus:border-blue-mid focus:outline-none focus:shadow-[0_0_0_3px_rgba(14,92,140,0.14)]"
+                  class="w-full rounded-[10px] border-[1.5px] border-border bg-white py-3 pl-10 pr-[14px] text-body text-ink transition-colors placeholder:text-ink-soft/70 focus:border-blue-mid focus:outline-none focus:shadow-[0_0_0_3px_rgba(14,92,140,0.14)]"
                 />
               </div>
               <a
                 href="/academic/admission"
-                class="whitespace-nowrap rounded-lg bg-blue px-[22px] py-[11px] text-[14px] font-bold text-white transition-colors hover:bg-blue-dark max-[760px]:order-2 max-[760px]:w-full max-[760px]:text-center"
+                class="whitespace-nowrap rounded-lg bg-blue px-[22px] py-[11px] text-body font-bold text-white transition-colors hover:bg-blue-dark max-[760px]:order-2 max-[760px]:w-full max-[760px]:text-center"
               >
                 View Admission
               </a>
@@ -70,7 +70,7 @@ export default function FacultySchoolGrid(props: { faculties: Faculty[] }) {
             </For>
           </Reveal>
           {visible().length === 0 && (
-            <p class="rounded-[12px] border-[1.5px] border-dashed border-border bg-white px-5 py-[70px] text-center text-[14.5px] text-ink-soft">
+            <p class="rounded-[12px] border-[1.5px] border-dashed border-border bg-white px-5 py-[70px] text-center text-body text-ink-soft">
               No faculties match your search. Try a different name.
             </p>
           )}

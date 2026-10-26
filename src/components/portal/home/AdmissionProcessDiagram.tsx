@@ -14,11 +14,11 @@ export default function AdmissionProcessDiagram() {
         {(step, i) => (
           <>
             <div class="flex w-[150px] min-w-[120px] shrink-0 flex-col items-center p-[10px] text-center below-1140:w-[44%] below-1140:min-w-0 max-sm:w-full">
-              <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-full border-[1.5px] border-blue bg-blue-tint text-[19px] font-extrabold text-blue">
+              <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-full border-[1.5px] border-blue bg-blue-tint text-title-sm font-extrabold text-blue">
                 {step.step}
               </div>
-              <h4 class="mb-1 text-[13.5px] font-bold text-ink">{step.title}</h4>
-              <p class="text-[12px] leading-[1.5] text-ink-soft">{step.description}</p>
+              <h4 class="mb-1 text-label font-bold text-ink">{step.title}</h4>
+              <p class="text-caption leading-[1.5] text-ink-soft">{step.description}</p>
             </div>
             {i() < processSteps.length - 1 && (
               <div class="mt-[10px] flex h-14 w-8 shrink-0 items-center justify-center below-1140:hidden">

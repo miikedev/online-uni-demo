@@ -14,7 +14,7 @@ export default function FaqAccordion(props: { items: readonly FaqItem[] }) {
               <button
                 type="button"
                 onClick={() => setOpenIndex(isOpen() ? null : i())}
-                class="flex w-full items-center justify-between gap-3 bg-white px-5 py-4 text-left text-[14px] font-semibold text-ink"
+                class="flex w-full items-center justify-between gap-3 bg-white px-5 py-4 text-left text-body font-semibold text-ink"
               >
                 <span>{item.question}</span>
                 <svg
@@ -33,7 +33,7 @@ export default function FaqAccordion(props: { items: readonly FaqItem[] }) {
                 class="overflow-hidden bg-[#FAFCFD] transition-[max-height] duration-200"
                 style={{ "max-height": isOpen() ? "220px" : "0px" }}
               >
-                <div class="px-5 pb-[18px] text-[13.5px] leading-[1.7] text-ink-soft">{item.answer}</div>
+                <div class="px-5 pb-[18px] text-label leading-[1.7] text-ink-soft">{item.answer}</div>
               </div>
             </div>
           );

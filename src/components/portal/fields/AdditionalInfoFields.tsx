@@ -43,9 +43,9 @@ export default function AdditionalInfoFields(props: AdditionalInfoFieldsProps) {
   return (
     <div class="flex flex-col gap-[22px]">
       <div>
-        <label class="mb-2 block text-[13px] font-semibold text-ink">Do you require disability support?</label>
+        <label class="mb-2 block text-label font-semibold text-ink">Do you require disability support?</label>
         <div class="flex gap-[22px] pt-1">
-          <label class="flex items-center gap-2 text-[13.5px] text-ink">
+          <label class="flex items-center gap-2 text-label text-ink">
             <input
               type="radio"
               name="disability"
@@ -56,7 +56,7 @@ export default function AdditionalInfoFields(props: AdditionalInfoFieldsProps) {
             />
             Yes
           </label>
-          <label class="flex items-center gap-2 text-[13.5px] text-ink">
+          <label class="flex items-center gap-2 text-label text-ink">
             <input
               type="radio"
               name="disability"

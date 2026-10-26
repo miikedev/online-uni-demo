@@ -16,8 +16,8 @@ export default function QrPayModal(props: { open: boolean; onClose: () => void; 
           <path d="M21 14v3" />
         </svg>
       </div>
-      <h3 class="mb-2 text-[17px] font-extrabold text-ink">{props.method?.title ?? "Scan to Pay"}</h3>
-      <p class="mb-[22px] text-[13.5px] leading-[1.6] text-ink-soft">{props.method?.description}</p>
+      <h3 class="mb-2 text-body-lg font-extrabold text-ink">{props.method?.title ?? "Scan to Pay"}</h3>
+      <p class="mb-[22px] text-label leading-[1.6] text-ink-soft">{props.method?.description}</p>
       <div class="mb-[22px] flex justify-center">
         <svg viewBox="0 0 120 120" width="160" height="160" class="rounded-[8px] border-[1.5px] border-border bg-white">
           <rect x="0" y="0" width="120" height="120" fill="#fff" />

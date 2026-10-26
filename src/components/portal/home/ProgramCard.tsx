@@ -18,7 +18,7 @@ export default function ProgramCard(props: { program: Program }) {
 
   return (
     <div class="flex flex-col gap-[14px] rounded-[10px] border-[1.5px] border-border p-[22px_24px]">
-      <h3 class="text-[16px] font-bold text-blue">
+      <h3 class="text-body font-bold text-blue">
         {props.program.name}
         <Show when={isSubmitted()}>
           <Badge variant={statusBadgeVariant[state.applicationStatus]} class="ml-[10px] align-[2px]">
@@ -27,14 +27,14 @@ export default function ProgramCard(props: { program: Program }) {
         </Show>
       </h3>
 
-      <div class="flex gap-7 text-[13px] text-ink-soft">
+      <div class="flex gap-7 text-label text-ink-soft">
         <div>
           Opening date
-          <span class="mt-[2px] block text-[13.5px] font-bold text-ink">{props.program.openDate}</span>
+          <span class="mt-[2px] block text-label font-bold text-ink">{props.program.openDate}</span>
         </div>
         <div>
           Closed date
-          <span class="mt-[2px] block text-[13.5px] font-bold text-ink">{props.program.closeDate}</span>
+          <span class="mt-[2px] block text-label font-bold text-ink">{props.program.closeDate}</span>
         </div>
       </div>
 
@@ -43,7 +43,7 @@ export default function ProgramCard(props: { program: Program }) {
         fallback={
           <Show
             when={state.applicationStatus === "Rejected"}
-            fallback={<p class="m-0 text-[12.5px] text-ink-soft">Unavailable — you already have a submitted application.</p>}
+            fallback={<p class="m-0 text-label text-ink-soft">Unavailable — you already have a submitted application.</p>}
           >
             <Button href={registerHref()} class="self-start">
               {applyLabel()}

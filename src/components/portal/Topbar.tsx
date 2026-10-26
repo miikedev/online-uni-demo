@@ -11,7 +11,7 @@ export default function Topbar(props: { title: string; onOpenSidebar: () => void
           <path d="M3 6h18M3 12h18M3 18h18" />
         </svg>
       </button>
-      <div class="text-[17px] font-extrabold tracking-[-0.01em] text-blue max-sm:text-[15px]">{props.title}</div>
+      <div class="text-body-lg font-extrabold tracking-[-0.01em] text-blue max-sm:text-body">{props.title}</div>
     </div>
   );
 }

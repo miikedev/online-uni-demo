@@ -6,27 +6,27 @@ export default function ArticleCard(props: { article: Article }) {
   const body = (
     <div class="flex flex-col gap-[10px] p-[26px_28px]">
       <div class="flex flex-wrap items-center gap-[10px]">
-        <span class="inline-flex items-center gap-[6px] rounded-[20px] border border-border bg-white px-[10px] py-[4px] text-[12px] font-bold uppercase tracking-[0.04em] text-blue-mid">
+        <span class="inline-flex items-center gap-[6px] rounded-[20px] border border-border bg-white px-[10px] py-[4px] text-caption font-bold uppercase tracking-[0.04em] text-blue-mid">
           {props.article.tag}
         </span>
         {props.article.date && (
-          <span class="text-[12px] font-semibold text-ink-soft">
+          <span class="text-caption font-semibold text-ink-soft">
             {props.article.date}
           </span>
         )}
       </div>
-      <h3 class="text-[16px] font-bold leading-[1.5] text-blue">
+      <h3 class="text-body font-bold leading-[1.5] text-blue">
         {props.article.title.en}
       </h3>
       {props.article.title.my && (
-        <p class="text-[14px] font-medium leading-[1.75] text-ink">
+        <p class="text-body font-medium leading-[1.75] text-ink">
           {props.article.title.my}
         </p>
       )}
-      <p class="text-[14px] leading-[1.7] text-ink-soft">
+      <p class="text-body leading-[1.7] text-ink-soft">
         {props.article.excerpt}
       </p>
-      <span class="mt-[4px] inline-flex items-center gap-[6px] text-[12px] font-bold text-blue-mid transition-all group-hover:gap-[10px]">
+      <span class="mt-[4px] inline-flex items-center gap-[6px] text-caption font-bold text-blue-mid transition-all group-hover:gap-[10px]">
         Read More →
       </span>
     </div>

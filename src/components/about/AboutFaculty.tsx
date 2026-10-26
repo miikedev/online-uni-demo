@@ -20,8 +20,8 @@ export default function AboutFaculty(props: { items: AboutFacultyItem[] }) {
                   />
                 </div>
               </div>
-              <h4 class="mb-1.5 text-[15px] font-bold leading-[1.4] text-blue">{item.name}</h4>
-              <p class="text-[13px] leading-[1.6] text-ink-soft">{item.description}</p>
+              <h4 class="mb-1.5 text-body font-bold leading-[1.4] text-blue">{item.name}</h4>
+              <p class="text-label leading-[1.6] text-ink-soft">{item.description}</p>
             </div>
           ))}
         </Reveal>

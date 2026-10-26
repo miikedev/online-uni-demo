@@ -19,8 +19,8 @@ export default function PortalProfileRoute() {
 
   return (
     <PortalLayout title="My Profile">
-      <div class="mb-1 text-[22px] font-extrabold text-blue">My Profile</div>
-      <p class="mb-7 text-[14px] leading-[1.6] text-ink-soft">View and manage your personal, academic, and guardian information.</p>
+      <div class="mb-1 text-title font-extrabold text-blue">My Profile</div>
+      <p class="mb-7 text-body leading-[1.6] text-ink-soft">View and manage your personal, academic, and guardian information.</p>
 
       <ProfileHeader profile={state.profile} onEdit={() => setMode("edit")} />
 

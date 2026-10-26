@@ -28,10 +28,10 @@ export default function DocumentGrid(props: { items: DocumentGridItem[]; onPrevi
             when={item.file}
             fallback={
               <div class="flex flex-col overflow-hidden rounded-[10px] border-[1.5px] border-border bg-white">
-                <div class="flex h-[150px] items-center justify-center border-b-[1.5px] border-border bg-blue-tint text-[13px] italic text-ink-soft">
+                <div class="flex h-[150px] items-center justify-center border-b-[1.5px] border-border bg-blue-tint text-label italic text-ink-soft">
                   Not attached
                 </div>
-                <div class="p-[12px_14px] text-[11.5px] font-semibold uppercase tracking-[0.04em] text-ink-soft">
+                <div class="p-[12px_14px] text-caption font-semibold uppercase tracking-[0.04em] text-ink-soft">
                   {item.label}
                 </div>
               </div>
@@ -48,7 +48,7 @@ export default function DocumentGrid(props: { items: DocumentGridItem[]; onPrevi
                   <Show
                     when={file().isImage}
                     fallback={
-                      <div class="flex flex-col items-center gap-[6px] text-[12px] tracking-[0.06em] text-blue">
+                      <div class="flex flex-col items-center gap-[6px] text-caption tracking-[0.06em] text-blue">
                         <FileIcon />
                         <b>PDF</b>
                       </div>
@@ -59,11 +59,11 @@ export default function DocumentGrid(props: { items: DocumentGridItem[]; onPrevi
                 </button>
                 <div class="flex items-center justify-between gap-[10px] p-[12px_14px]">
                   <div class="min-w-0">
-                    <div class="mb-[3px] text-[11.5px] font-semibold uppercase tracking-[0.04em] text-ink-soft">
+                    <div class="mb-[3px] text-caption font-semibold uppercase tracking-[0.04em] text-ink-soft">
                       {item.label}
                     </div>
-                    <div class="truncate text-[13.5px] font-bold text-ink">{file().name}</div>
-                    <div class="mt-[2px] text-[12px] text-ink-soft">{fmtSize(file().size)}</div>
+                    <div class="truncate text-label font-bold text-ink">{file().name}</div>
+                    <div class="mt-[2px] text-caption text-ink-soft">{fmtSize(file().size)}</div>
                   </div>
                   <Button variant="outline" size="sm" onClick={() => props.onPreview(item.key)}>
                     Preview

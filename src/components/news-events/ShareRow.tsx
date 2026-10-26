@@ -14,7 +14,7 @@ export default function ShareRow() {
   ];
   return (
     <div class="flex items-center gap-3 pt-[6px]">
-      <span class="text-[12px] font-bold uppercase tracking-[0.05em] text-ink-soft">Share</span>
+      <span class="text-caption font-bold uppercase tracking-[0.05em] text-ink-soft">Share</span>
       {links.map((link) => (
         <a
           href={link.href}

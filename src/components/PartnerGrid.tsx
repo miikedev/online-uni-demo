@@ -28,10 +28,10 @@ export default function PartnerGrid(props: {
             <div class="mb-[14px] text-xs font-bold uppercase tracking-[0.12em] text-blue-mid">
               {props.eyebrow}
             </div>
-            <h2 class="text-[clamp(24px,3vw,32px)] font-extrabold tracking-[-0.015em] text-blue">
+            <h2 class="text-heading-section font-extrabold tracking-[-0.015em] text-blue">
               {props.heading}
             </h2>
-            <p class="mt-3 text-[14px] leading-[1.7] text-ink-soft">{props.lede}</p>
+            <p class="mt-3 text-body leading-[1.7] text-ink-soft">{props.lede}</p>
           </Reveal>
         )}
 
@@ -41,7 +41,7 @@ export default function PartnerGrid(props: {
               <h3
                 class={`${
                   gi > 0 ? "mt-12 " : ""
-                }text-[14px] font-extrabold uppercase tracking-[0.04em] text-blue-mid`}
+                }text-body font-extrabold uppercase tracking-[0.04em] text-blue-mid`}
               >
                 {group.label}
               </h3>
@@ -69,7 +69,7 @@ export default function PartnerGrid(props: {
                         />
                       ) : (
                         <span
-                          class={`text-[14px] font-extrabold tracking-[0.02em] ${
+                          class={`text-body font-extrabold tracking-[0.02em] ${
                             ["text-blue", "text-blue-mid", "text-blue-dark", "text-blue-darker"][
                               i() % 4
                             ]
@@ -91,7 +91,7 @@ export default function PartnerGrid(props: {
 
         {/* {props.note && (
           <Reveal>
-            <p class="mt-4 text-[12px] italic leading-[1.6] text-ink-soft">{props.note}</p>
+            <p class="mt-4 text-caption italic leading-[1.6] text-ink-soft">{props.note}</p>
           </Reveal>
         )} */}
       </div>

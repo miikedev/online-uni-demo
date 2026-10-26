@@ -34,10 +34,10 @@ export default function ArticleList(props: {
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <div class="flex flex-wrap items-center justify-between gap-5 pb-8">
             <div>
-              <h2 class="text-[clamp(22px,2.8vw,28px)] font-extrabold tracking-heading text-blue">
+              <h2 class="text-heading-list font-extrabold tracking-heading text-blue">
                 {props.label}
               </h2>
-              <div class="mt-2 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-border bg-white px-3 py-1 text-[12px] font-bold text-blue-mid">
+              <div class="mt-2 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-border bg-white px-3 py-1 text-caption font-bold text-blue-mid">
                 {countText()}
               </div>
             </div>
@@ -57,7 +57,7 @@ export default function ArticleList(props: {
                 placeholder={`Search ${props.countLabel}…`}
                 value={query()}
                 onInput={(e) => setQuery(e.currentTarget.value)}
-                class="w-full rounded-[10px] border-[1.5px] border-border bg-white py-3 pl-10 pr-3.5 font-[inherit] text-[13.5px] text-ink transition-all placeholder:text-[#8FA3B2] focus:border-blue-mid focus:outline-none focus:shadow-[0_0_0_3px_rgba(14,92,140,0.14)]"
+                class="w-full rounded-[10px] border-[1.5px] border-border bg-white py-3 pl-10 pr-3.5 font-[inherit] text-label text-ink transition-all placeholder:text-[#8FA3B2] focus:border-blue-mid focus:outline-none focus:shadow-[0_0_0_3px_rgba(14,92,140,0.14)]"
               />
             </div>
           </div>
@@ -70,7 +70,7 @@ export default function ArticleList(props: {
               {(article) => <ArticleCard article={article} />}
             </For>
             {filtered().length === 0 && (
-              <p class="py-16 text-center text-[14px] text-ink-soft">
+              <p class="py-16 text-center text-body text-ink-soft">
                 No {props.countLabel} match your search. Try a different term.
               </p>
             )}

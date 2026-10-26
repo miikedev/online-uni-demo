@@ -14,7 +14,7 @@ export default function AcademicSubnav() {
           return (
             <A
               href={tab.url}
-              class={`whitespace-nowrap border-b-[2.5px] px-4 py-4 text-[14px] font-bold transition-colors ${
+              class={`whitespace-nowrap border-b-[2.5px] px-4 py-4 text-subnav font-bold transition-colors ${
                 active()
                   ? "border-blue text-blue"
                   : "border-transparent text-ink-soft hover:text-blue"

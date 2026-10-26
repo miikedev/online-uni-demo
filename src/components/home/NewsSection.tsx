@@ -6,7 +6,7 @@ export default function NewsSection() {
     <section class="bg-white py-12 max-sm:py-7">
       <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
         <Reveal class="mb-7 md:mb-[44px] flex flex-wrap items-end justify-between gap-6">
-          <h2 class="text-[clamp(24px,3vw,32px)] font-extrabold tracking-[-0.015em] text-blue">
+          <h2 class="text-heading-section font-extrabold tracking-[-0.015em] text-blue">
             {news.heading}
           </h2>
         </Reveal>
@@ -27,9 +27,9 @@ export default function NewsSection() {
                   ))}
                 </svg>
               </div>
-              <h4 class="mb-2 text-[16px] font-bold text-blue">{card.title}</h4>
-              <p class="mb-4 text-[14px] leading-[1.65] text-ink-soft">{card.description}</p>
-              <span class="inline-flex items-center gap-[6px] text-[14px] font-bold text-blue-mid">
+              <h4 class="mb-2 text-body font-bold text-blue">{card.title}</h4>
+              <p class="mb-4 text-body leading-[1.65] text-ink-soft">{card.description}</p>
+              <span class="inline-flex items-center gap-[6px] text-body font-bold text-blue-mid">
                 Read more →
               </span>
             </Reveal>

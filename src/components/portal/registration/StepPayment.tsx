@@ -16,13 +16,13 @@ const cellClass = "border-[1.5px] border-border p-[10px_14px]";
 export default function StepPayment(props: StepPaymentProps) {
   return (
     <div class="flex flex-col gap-[22px]">
-      <p class="text-[12.5px] leading-[1.7] text-ink-soft">
+      <p class="text-label leading-[1.7] text-ink-soft">
         Transfer the application fee to the account below, then attach a clear photo or PDF of your payment slip.
         Payment verification may take approximately 3–5 business days.
       </p>
 
       <div class="overflow-x-auto">
-        <table class="w-full border-collapse text-[13px]">
+        <table class="w-full border-collapse text-label">
           <thead>
             <tr class="bg-blue-tint">
               <th class={cellClass + " text-left"}>Fee Type</th>
@@ -64,7 +64,7 @@ export default function StepPayment(props: StepPaymentProps) {
       </div>
 
       <div class="flex flex-col gap-[6px]">
-        <label class="text-[13px] font-semibold text-ink">
+        <label class="text-label font-semibold text-ink">
           Payment Slip Attachment <span class="text-red">*</span>
         </label>
         <FileUpload

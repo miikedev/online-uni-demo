@@ -22,11 +22,11 @@ export default function ProfileEditForm(props: ProfileEditFormProps) {
   return (
     <div>
       <Show when={panel() === 1}>
-        <div class="mb-4 text-[15px] font-bold text-blue">Personal Information</div>
+        <div class="mb-4 text-body font-bold text-blue">Personal Information</div>
         <div class="mb-8">
           <PersonalInfoFields data={props.profile} onChange={props.onChange} />
         </div>
-        <div class="mb-4 text-[15px] font-bold text-blue">Academic Background</div>
+        <div class="mb-4 text-body font-bold text-blue">Academic Background</div>
         <AcademicBackgroundFields
           data={props.profile}
           onChange={props.onChange}
@@ -41,7 +41,7 @@ export default function ProfileEditForm(props: ProfileEditFormProps) {
       </Show>
 
       <Show when={panel() === 2}>
-        <div class="mb-4 text-[15px] font-bold text-blue">Guardian Information</div>
+        <div class="mb-4 text-body font-bold text-blue">Guardian Information</div>
         <GuardianInfoFields data={props.profile} onChange={props.onChange} />
         <div class="mt-7 flex justify-between border-t-[1.5px] border-blue-tint-2 pt-6">
           <Button variant="outline" onClick={() => setPanel(1)}>

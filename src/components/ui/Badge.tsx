@@ -12,7 +12,7 @@ const variantClasses: Record<BadgeVariant, string> = {
 export default function Badge(props: { variant: BadgeVariant; children: JSX.Element; class?: string }) {
   return (
     <span
-      class={`inline-flex items-center gap-[6px] rounded-full px-[13px] py-[5px] text-[12px] font-bold before:h-[6px] before:w-[6px] before:rounded-full before:bg-current ${variantClasses[props.variant]} ${props.class ?? ""}`}
+      class={`inline-flex items-center gap-[6px] rounded-full px-[13px] py-[5px] text-caption font-bold before:h-[6px] before:w-[6px] before:rounded-full before:bg-current ${variantClasses[props.variant]} ${props.class ?? ""}`}
     >
       {props.children}
     </span>

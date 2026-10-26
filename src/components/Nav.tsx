@@ -54,7 +54,7 @@ export default function Nav() {
         </A>
 
         <button
-          class="hidden cursor-pointer border-0 bg-transparent p-1 text-[22px] text-ink below-1140:block"
+          class="hidden cursor-pointer border-0 bg-transparent p-1 text-title text-ink below-1140:block"
           aria-label={open() ? "Close menu" : "Open menu"}
           aria-expanded={open()}
           aria-controls="mobile-nav"
@@ -74,7 +74,7 @@ export default function Nav() {
               <A
                 href={item.url}
                 onClick={close}
-                class={`whitespace-nowrap text-[14px] font-semibold transition-colors below-640:block below-640:w-full ${
+                class={`whitespace-nowrap text-nav font-semibold transition-colors below-640:block below-640:w-full ${
                   isActive(item.url) ? "text-blue" : "text-ink-soft hover:text-blue"
                 }`}
               >

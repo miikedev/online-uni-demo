@@ -6,7 +6,7 @@ export default function ReadOnlyBanner() {
           <rect x="5" y="11" width="14" height="9" rx="2" />
           <path d="M8 11V8a4 4 0 018 0v3" />
         </svg>
-        <span class="text-[13px] font-semibold text-blue">
+        <span class="text-label font-semibold text-blue">
           View only — this application is locked and can no longer be edited.
         </span>
       </div>

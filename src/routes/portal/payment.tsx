@@ -11,14 +11,14 @@ export default function PortalPaymentRoute() {
 
   return (
     <PortalLayout title="Payment / Receipt">
-      <div class="mb-1 text-[22px] font-extrabold text-blue">Payment / Receipt</div>
-      <p class="mb-5 text-[14px] leading-[1.6] text-ink-soft">
+      <div class="mb-1 text-title font-extrabold text-blue">Payment / Receipt</div>
+      <p class="mb-5 text-body leading-[1.6] text-ink-soft">
         Please note that payment verification may take approximately 3–5 business days to be processed and reflected
         as Completed in the system.
       </p>
 
       <div class="mb-5 overflow-x-auto">
-        <table class="w-full min-w-[560px] border-collapse text-[13px]">
+        <table class="w-full min-w-[560px] border-collapse text-label">
           <thead>
             <tr class="bg-blue-tint">
               <th class={cellClass + " text-left"}>No</th>
@@ -59,7 +59,7 @@ export default function PortalPaymentRoute() {
         </table>
       </div>
 
-      <p class="mb-5 text-[11.5px] text-ink-soft">
+      <p class="mb-5 text-caption text-ink-soft">
         Kindly ensure that the payment details submitted are accurate. If your payment status has not been updated
         after 5 business days, please contact the Admissions Office and provide proof of payment for further
         assistance.

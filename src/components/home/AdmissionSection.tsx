@@ -10,14 +10,14 @@ export default function AdmissionSection() {
         <div class="grid grid-cols-[0.9fr_1.1fr] items-center gap-14 max-[860px]:grid-cols-1">
           <Reveal>
             <Eyebrow>{admission.eyebrow}</Eyebrow>
-            <h2 class="mb-4 text-[clamp(24px,3vw,32px)] font-extrabold leading-[1.2] tracking-[-0.015em] text-blue">
+            <h2 class="mb-4 text-heading-section font-extrabold leading-[1.2] tracking-[-0.015em] text-blue">
               {admission.heading}
             </h2>
-            <p class="max-w-[440px] text-[16px] leading-[1.75] text-ink-soft">{admission.lede}</p>
+            <p class="max-w-[440px] text-body leading-[1.75] text-ink-soft">{admission.lede}</p>
             <div class="mt-7">
               <A
                 href={admission.cta.href}
-                class="inline-flex items-center gap-2 rounded-[9px] border-[1.5px] border-transparent bg-blue px-6 py-[13px] text-[14px] font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-blue-mid"
+                class="inline-flex items-center gap-2 rounded-[9px] border-[1.5px] border-transparent bg-blue px-6 py-[13px] text-body font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-blue-mid"
               >
                 {admission.cta.label}
               </A>
@@ -29,10 +29,10 @@ export default function AdmissionSection() {
               <div
                 class={`flex gap-[14px] py-[14px] ${i < admission.eligibility.length - 1 ? "border-b border-blue-tint-2" : ""}`}
               >
-                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue text-[12px] font-bold text-white">
+                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue text-caption font-bold text-white">
                   {i + 1}
                 </div>
-                <p class="pt-[3px] text-[14px] leading-[1.6] text-ink">{item}</p>
+                <p class="pt-[3px] text-body leading-[1.6] text-ink">{item}</p>
               </div>
             ))}
           </Reveal>

@@ -39,8 +39,8 @@ export default function ConfirmDialog(props: ConfirmDialogProps) {
           </svg>
         </Show>
       </div>
-      <h3 class="mb-2 text-[17px] font-extrabold text-ink">{props.title}</h3>
-      <p class="mb-[22px] text-[13.5px] leading-[1.6] text-ink-soft">{props.description}</p>
+      <h3 class="mb-2 text-body-lg font-extrabold text-ink">{props.title}</h3>
+      <p class="mb-[22px] text-label leading-[1.6] text-ink-soft">{props.description}</p>
       <div class="flex justify-end gap-3">
         <Button variant="outline" size="sm" onClick={props.onClose}>
           {props.cancelLabel ?? "Cancel"}

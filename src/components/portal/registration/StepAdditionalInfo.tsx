@@ -26,9 +26,9 @@ export default function StepAdditionalInfo(props: StepAdditionalInfoProps) {
   return (
     <div class="flex flex-col gap-[22px]">
       <div>
-        <label class="mb-2 block text-[13px] font-semibold text-ink">Do you require disability support?</label>
+        <label class="mb-2 block text-label font-semibold text-ink">Do you require disability support?</label>
         <div class="flex gap-[22px] pt-1">
-          <label class="flex items-center gap-2 text-[13.5px] text-ink">
+          <label class="flex items-center gap-2 text-label text-ink">
             <input
               type="radio"
               name="disability"
@@ -39,7 +39,7 @@ export default function StepAdditionalInfo(props: StepAdditionalInfoProps) {
             />
             Yes
           </label>
-          <label class="flex items-center gap-2 text-[13.5px] text-ink">
+          <label class="flex items-center gap-2 text-label text-ink">
             <input
               type="radio"
               name="disability"
@@ -56,7 +56,7 @@ export default function StepAdditionalInfo(props: StepAdditionalInfoProps) {
       <Show when={props.disabilityYes}>
         <div class="flex flex-col gap-3">
           <div class="flex flex-col gap-[6px]">
-            <label class="text-[13px] font-semibold text-ink">Special Requirements</label>
+            <label class="text-label font-semibold text-ink">Special Requirements</label>
             <textarea
               class={fieldControlClass + " min-h-[90px] resize-y"}
               placeholder="Describe any special requirements"
@@ -78,11 +78,11 @@ export default function StepAdditionalInfo(props: StepAdditionalInfoProps) {
       </Show>
 
       <div>
-        <label class="mb-2 block text-[13px] font-semibold text-ink">
+        <label class="mb-2 block text-label font-semibold text-ink">
           Are you applying as a CDM student? <span class="text-red">*</span>
         </label>
         <div class="flex gap-[22px] pt-1">
-          <label class="flex items-center gap-2 text-[13.5px] text-ink">
+          <label class="flex items-center gap-2 text-label text-ink">
             <input
               type="radio"
               name="cdm"
@@ -93,7 +93,7 @@ export default function StepAdditionalInfo(props: StepAdditionalInfoProps) {
             />
             Yes
           </label>
-          <label class="flex items-center gap-2 text-[13.5px] text-ink">
+          <label class="flex items-center gap-2 text-label text-ink">
             <input
               type="radio"
               name="cdm"
@@ -109,7 +109,7 @@ export default function StepAdditionalInfo(props: StepAdditionalInfoProps) {
 
       <Show when={props.cdmYes === true}>
         <div class="flex flex-col gap-3">
-          <p class="text-[12.5px] leading-[1.6] text-ink-soft">
+          <p class="text-label leading-[1.6] text-ink-soft">
             Please provide a CDM Recognition Letter issued by the relevant CDM authority. If you cannot provide one,
             upload a self-written statement of your CDM status accompanied by a signed Letter of Undertaking.
           </p>
@@ -132,7 +132,7 @@ export default function StepAdditionalInfo(props: StepAdditionalInfoProps) {
             <path d="M12 8v5" />
             <path d="M12 16h.01" />
           </svg>
-          <p class="text-[13px] leading-[1.6] text-red">
+          <p class="text-label leading-[1.6] text-red">
             According to our university policy, we only accept applications from CDM students with valid supporting
             documentation. As you have selected 'No,' you cannot proceed to the next page. Please try again later.
           </p>

@@ -14,10 +14,10 @@ export default function ProgramDetail(props: { page: ProgramPage }) {
             <For each={props.page.facts}>
               {(fact) => (
                 <div class="rounded-[12px] border-[1.5px] border-border bg-white px-5 py-[18px] shadow-1">
-                  <div class="mb-2 text-[11px] font-bold uppercase tracking-[0.05em] text-blue-mid">
+                  <div class="mb-2 text-caption font-bold uppercase tracking-[0.05em] text-blue-mid">
                     {fact.label}
                   </div>
-                  <div class="text-[15px] font-bold leading-[1.4] text-blue">{fact.value}</div>
+                  <div class="text-body font-bold leading-[1.4] text-blue">{fact.value}</div>
                 </div>
               )}
             </For>
@@ -29,13 +29,13 @@ export default function ProgramDetail(props: { page: ProgramPage }) {
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <div class="grid grid-cols-[2fr_1fr] items-start gap-7 max-[900px]:grid-cols-1">
             <div class="rounded-[12px] border-[1.5px] border-border bg-white p-9 shadow-1">
-              <h2 class="mb-[14px] text-[19px] font-extrabold tracking-[-0.01em] text-blue">
+              <h2 class="mb-[14px] text-title-sm font-extrabold tracking-[-0.01em] text-blue">
                 {props.page.detailsPending ? "Program details coming soon" : "Overview"}
               </h2>
               <p class="text-sm leading-[1.8] text-ink-soft">{props.page.overview}</p>
 
               <Show when={!props.page.detailsPending}>
-                <h2 class="mb-[14px] mt-8 text-[19px] font-extrabold tracking-[-0.01em] text-blue">
+                <h2 class="mb-[14px] mt-8 text-title-sm font-extrabold tracking-[-0.01em] text-blue">
                   Program Objectives
                 </h2>
                 <ul class="mt-1 flex flex-col gap-[10px]">
@@ -57,20 +57,20 @@ export default function ProgramDetail(props: { page: ProgramPage }) {
                   </For>
                 </ul>
 
-                <h2 class="mb-[14px] mt-8 text-[19px] font-extrabold tracking-[-0.01em] text-blue">
+                <h2 class="mb-[14px] mt-8 text-title-sm font-extrabold tracking-[-0.01em] text-blue">
                   Curriculum Highlights
                 </h2>
                 <div class="mt-1 grid grid-cols-2 gap-x-5 max-[560px]:grid-cols-1">
                   <For each={props.page.curriculum}>
                     {(item) => (
-                      <div class="border-b border-blue-tint-2 py-[9px] text-[13.5px] text-ink-soft">
+                      <div class="border-b border-blue-tint-2 py-[9px] text-label text-ink-soft">
                         {item}
                       </div>
                     )}
                   </For>
                 </div>
 
-                <h2 class="mb-[14px] mt-8 text-[19px] font-extrabold tracking-[-0.01em] text-blue">
+                <h2 class="mb-[14px] mt-8 text-title-sm font-extrabold tracking-[-0.01em] text-blue">
                   Career Opportunities
                 </h2>
                 <ul class="mt-1 flex flex-col gap-[10px]">
@@ -97,33 +97,33 @@ export default function ProgramDetail(props: { page: ProgramPage }) {
             <aside class="sticky top-[150px] flex flex-col gap-4">
               <div class="rounded-[12px] border-[1.5px] border-border bg-white p-6 shadow-1">
                 <h3 class="mb-3 text-sm font-extrabold text-blue">Admission Information</h3>
-                <p class="mb-4 text-[13px] leading-[1.7] text-ink-soft">{props.page.applyNote}</p>
+                <p class="mb-4 text-label leading-[1.7] text-ink-soft">{props.page.applyNote}</p>
                 <a
                   href="/academic/admission"
-                  class="block rounded-lg bg-blue-mid py-3 text-center text-[13.5px] font-bold text-white transition-colors hover:bg-[#136ba3]"
+                  class="block rounded-lg bg-blue-mid py-3 text-center text-label font-bold text-white transition-colors hover:bg-[#136ba3]"
                 >
                   Admission Information
                 </a>
                 <a
                   href={departmentUrl()}
-                  class="mt-[10px] block rounded-lg border-[1.5px] border-border bg-white py-[11px] text-center text-[13.5px] font-bold text-blue transition-colors hover:border-blue-mid hover:text-blue-mid"
+                  class="mt-[10px] block rounded-lg border-[1.5px] border-border bg-white py-[11px] text-center text-label font-bold text-blue transition-colors hover:border-blue-mid hover:text-blue-mid"
                 >
                   {props.page.departmentSlug ? "Back to Department" : "Back to Faculty Programs"}
                 </a>
               </div>
               <div class="rounded-[12px] border-[1.5px] border-border bg-white p-6 shadow-1">
                 <h3 class="mb-3 text-sm font-extrabold text-blue">Faculty</h3>
-                <p class="mb-4 text-[13px] leading-[1.7] text-ink-soft">
+                <p class="mb-4 text-label leading-[1.7] text-ink-soft">
                   {props.page.facultyName} — {props.page.departmentName ?? props.page.facultyBurmese}
                 </p>
                 <a
                   href={props.page.departmentSlug ? facultyUrl() : "/academic/faculty-school"}
-                  class="block rounded-lg border-[1.5px] border-border bg-white py-[11px] text-center text-[13.5px] font-bold text-blue transition-colors hover:border-blue-mid hover:text-blue-mid"
+                  class="block rounded-lg border-[1.5px] border-border bg-white py-[11px] text-center text-label font-bold text-blue transition-colors hover:border-blue-mid hover:text-blue-mid"
                 >
                   {props.page.departmentSlug ? "View Departments" : "View All Faculties"}
                 </a>
                 <Show when={props.page.departmentSlug}>
-                  <a href="/academic/faculty-school" class="mt-[10px] block rounded-lg border-[1.5px] border-border py-[11px] text-center text-[13.5px] font-bold text-blue hover:border-blue-mid">View All Faculties</a>
+                  <a href="/academic/faculty-school" class="mt-[10px] block rounded-lg border-[1.5px] border-border py-[11px] text-center text-label font-bold text-blue hover:border-blue-mid">View All Faculties</a>
                 </Show>
               </div>
             </aside>

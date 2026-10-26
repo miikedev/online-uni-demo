@@ -9,8 +9,8 @@ const base =
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded-[9px] border-[1.5px] font-bold transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0";
 
 const sizeClasses: Record<ButtonSize, string> = {
-  md: "px-6 py-[13px] text-[14px]",
-  sm: "px-4 py-[9px] text-[13px]",
+  md: "px-6 py-[13px] text-body",
+  sm: "px-4 py-[9px] text-label",
 };
 
 const variantClasses: Record<ButtonVariant, string> = {

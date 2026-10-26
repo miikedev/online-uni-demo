@@ -26,7 +26,7 @@ export default function ToastHost() {
       <For each={toasts()}>
         {(t) => (
           <div
-            class={`min-w-[260px] rounded-[8px] border-[1.5px] border-border border-l-4 bg-white px-[18px] py-[14px] text-[13px] font-semibold text-ink shadow-2 max-sm:min-w-0 ${
+            class={`min-w-[260px] rounded-[8px] border-[1.5px] border-border border-l-4 bg-white px-[18px] py-[14px] text-label font-semibold text-ink shadow-2 max-sm:min-w-0 ${
               t.variant === "error" ? "border-l-red" : "border-l-green"
             }`}
           >

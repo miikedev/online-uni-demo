@@ -10,6 +10,8 @@
 @import "@fontsource/padauk/400.css";
 @import "@fontsource/padauk/700.css";
 
+@import "./styles/typography.css";
+
 @theme {
   /* Brand */
   --color-blue: #07466E;
@@ -125,6 +127,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-weight: 400;
+  font-size: var(--text-body);
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;

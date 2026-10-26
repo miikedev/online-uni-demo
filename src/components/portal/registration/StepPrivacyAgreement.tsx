@@ -6,8 +6,8 @@ export interface StepPrivacyAgreementProps {
 
 const PolicyBox = (props: { title: string; children: string }) => (
   <div class="mb-4 rounded-[10px] border-[1.5px] border-border bg-[#FAFCFD] p-[20px_22px]">
-    <h4 class="mb-2 text-[13.5px] font-bold text-blue">{props.title}</h4>
-    <p class="text-[12.5px] leading-[1.75] text-ink-soft">{props.children}</p>
+    <h4 class="mb-2 text-label font-bold text-blue">{props.title}</h4>
+    <p class="text-label leading-[1.75] text-ink-soft">{props.children}</p>
   </div>
 );
 
@@ -34,7 +34,7 @@ export default function StepPrivacyAgreement(props: StepPrivacyAgreementProps) {
           disabled={props.readOnly}
           onChange={(e) => props.onChange(e.currentTarget.checked)}
         />
-        <span class="text-[13px] leading-[1.6] text-ink">
+        <span class="text-label leading-[1.6] text-ink">
           I have read and agree to the Terms of Application, Privacy Notice, and University Policy.
         </span>
       </label>

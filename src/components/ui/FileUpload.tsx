@@ -113,7 +113,7 @@ export default function FileUpload(props: FileUploadProps) {
             when={!props.readOnly}
             fallback={
               <div class="flex items-center gap-[14px] rounded-[10px] border-[1.5px] border-dashed border-border bg-blue-tint px-[14px] py-3">
-                <div class="text-[12px] text-ink-soft">No file attached</div>
+                <div class="text-caption text-ink-soft">No file attached</div>
               </div>
             }
           >
@@ -138,8 +138,8 @@ export default function FileUpload(props: FileUploadProps) {
               }`}
             >
               <UploadIcon />
-              <div class="text-[13.5px] font-bold text-blue">{props.title ?? "Click to upload or drag and drop"}</div>
-              <div class="text-[11.5px] text-ink-soft">{props.def.help}</div>
+              <div class="text-label font-bold text-blue">{props.title ?? "Click to upload or drag and drop"}</div>
+              <div class="text-caption text-ink-soft">{props.def.help}</div>
             </div>
           </Show>
         }
@@ -152,8 +152,8 @@ export default function FileUpload(props: FileUploadProps) {
               </Show>
             </div>
             <div class="min-w-0 flex-1">
-              <div class="truncate text-[13.5px] font-bold text-ink">{file().name}</div>
-              <div class="mt-[2px] text-[12px] text-ink-soft">
+              <div class="truncate text-label font-bold text-ink">{file().name}</div>
+              <div class="mt-[2px] text-caption text-ink-soft">
                 {fmtSize(file().size)} · <span class="font-semibold text-green">Attached</span>
               </div>
             </div>

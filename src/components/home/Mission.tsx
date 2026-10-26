@@ -10,19 +10,19 @@ export default function Mission() {
         <div class="grid grid-cols-2 items-start gap-14 max-[860px]:grid-cols-1">
           <Reveal>
             <Eyebrow>{mission.eyebrow}</Eyebrow>
-            <h2 class="mb-5 text-[clamp(24px,3vw,32px)] font-extrabold leading-[1.2] tracking-[-0.015em] text-blue">
+            <h2 class="mb-5 text-heading-section font-extrabold leading-[1.2] tracking-[-0.015em] text-blue">
               {mission.heading}
             </h2>
             {mission.paragraphs.map((paragraph, i) => (
               <p
-                class={`text-[16px] leading-[1.8] text-ink-soft ${i > 0 ? "mt-[14px]" : ""}`}
+                class={`text-body leading-[1.8] text-ink-soft ${i > 0 ? "mt-[14px]" : ""}`}
               >
                 {paragraph}
               </p>
             ))}
             <A
               href={mission.link.href}
-              class="group mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-blue"
+              class="group mt-6 inline-flex items-center gap-2 text-body font-bold text-blue"
             >
               {mission.link.label}
               <span class="transition-transform duration-150 group-hover:translate-x-1">→</span>
@@ -45,8 +45,8 @@ export default function Mission() {
                     ))}
                   </svg>
                 </div>
-                <h4 class="mb-[6px] text-[14px] font-bold text-blue">{crest.title}</h4>
-                <p class="text-[12px] leading-[1.6] text-ink-soft">{crest.description}</p>
+                <h4 class="mb-[6px] text-body font-bold text-blue">{crest.title}</h4>
+                <p class="text-caption leading-[1.6] text-ink-soft">{crest.description}</p>
               </Reveal>
             ))}
           </div>

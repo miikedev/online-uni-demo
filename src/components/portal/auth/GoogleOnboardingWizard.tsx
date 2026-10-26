@@ -82,7 +82,7 @@ export default function GoogleOnboardingWizard() {
     <AuthCard maxWidth={760} title="Complete Your Profile" subtitle="Just a few details before you can apply">
       <Stepper labels={GOOGLE_ONBOARDING_STEP_LABELS} current={step()} class="mb-2" />
 
-      <div class="mb-4 text-[15px] font-bold text-blue">{GOOGLE_ONBOARDING_STEP_TITLES[step() - 1]}</div>
+      <div class="mb-4 text-body font-bold text-blue">{GOOGLE_ONBOARDING_STEP_TITLES[step() - 1]}</div>
 
       {step() === 1 && <PersonalInfoFields data={data()} onChange={patch} />}
       {step() === 2 && <GuardianInfoFields data={data()} onChange={patch} />}

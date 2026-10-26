@@ -22,17 +22,17 @@ export default function FacultyCard(props: { faculty: Faculty }) {
             innerHTML={props.faculty.icon}
           />
         </div>
-        <span class="text-[11px] font-bold tabular-nums text-border">
+        <span class="text-caption font-bold tabular-nums text-border">
           {props.faculty.idx}
         </span>
       </div>
-      <h4 class="mb-1.5 text-[16px] font-bold leading-[1.4] text-blue">
+      <h4 class="mb-1.5 text-body font-bold leading-[1.4] text-blue">
         {props.faculty.name}
       </h4>
-      <p class="font-burmese text-[14px] font-semibold leading-[1.6] text-ink-soft">
+      <p class="font-burmese text-body font-semibold leading-[1.6] text-ink-soft">
         {props.faculty.burmese}
       </p>
-      <span class="mt-4 inline-flex -translate-x-1 items-center gap-1.5 text-[12px] font-bold text-blue-mid opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100 max-sm:hidden">
+      <span class="mt-4 inline-flex -translate-x-1 items-center gap-1.5 text-caption font-bold text-blue-mid opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100 max-sm:hidden">
         {departments.some(item => item.facultySlug === props.faculty.slug) ? "View departments" : "View programs"}
         <svg
           viewBox="0 0 24 24"

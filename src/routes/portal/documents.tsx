@@ -27,11 +27,11 @@ export default function PortalDocumentsRoute() {
 
   return (
     <PortalLayout title="Attach Documents for Application">
-      <div class="mb-1 text-[22px] font-extrabold text-blue">Attach Documents for Application</div>
-      <p class="mb-5 text-[14px] leading-[1.6] text-ink-soft">Items marked with * require file attachments.</p>
+      <div class="mb-1 text-title font-extrabold text-blue">Attach Documents for Application</div>
+      <p class="mb-5 text-body leading-[1.6] text-ink-soft">Items marked with * require file attachments.</p>
 
       <div class="mb-5 overflow-x-auto">
-        <table class="w-full min-w-[560px] border-collapse text-[13px]">
+        <table class="w-full min-w-[560px] border-collapse text-label">
           <thead>
             <tr class="bg-blue-tint">
               <th class={cellClass + " text-left"}>No</th>
@@ -63,7 +63,7 @@ export default function PortalDocumentsRoute() {
         </table>
       </div>
 
-      <p class="mb-5 text-[11.5px] text-ink-soft">The PDF document must not exceed 4MB in size.</p>
+      <p class="mb-5 text-caption text-ink-soft">The PDF document must not exceed 4MB in size.</p>
       <Button variant="outline" onClick={() => navigate("/portal/status")}>
         Back
       </Button>

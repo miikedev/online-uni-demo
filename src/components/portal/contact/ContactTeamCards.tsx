@@ -10,10 +10,10 @@ export default function ContactTeamCards() {
       <For each={contactTeams}>
         {(team) => (
           <div class="rounded-[10px] border-[1.5px] border-border p-[22px_24px]">
-            <h4 class="mb-3 text-[14.5px] font-bold text-blue">{team.title}</h4>
-            <p class="mb-4 text-[13px] leading-[1.9] text-ink-soft">{team.description}</p>
+            <h4 class="mb-3 text-body font-bold text-blue">{team.title}</h4>
+            <p class="mb-4 text-label leading-[1.9] text-ink-soft">{team.description}</p>
 
-            <div class="flex flex-col gap-[10px] text-[13px]">
+            <div class="flex flex-col gap-[10px] text-label">
               <a
                 href={`mailto:${team.email}`}
                 class="flex items-center gap-2 font-semibold text-blue-mid hover:underline"

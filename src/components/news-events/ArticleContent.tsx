@@ -24,18 +24,18 @@ export default function ArticleContent(props: ArticleContentProps) {
         />
       </Show>
       <div class="p-[38px_40px_42px] max-sm:p-[28px_22px_32px]">
-        <p class="mb-[22px] text-[16px] font-semibold leading-[1.8] text-ink">{props.article.excerpt}</p>
+        <p class="mb-[22px] text-body font-semibold leading-[1.8] text-ink">{props.article.excerpt}</p>
         {blocks().map((block) => {
           switch (block.type) {
             case "paragraph":
               return (
-                <p class="mb-[18px] text-[14px] leading-[1.9] text-ink last:mb-0">{block.text}</p>
+                <p class="mb-[18px] text-body leading-[1.9] text-ink last:mb-0">{block.text}</p>
               );
             case "letter":
               return <LetterBlock paragraphs={block.paragraphs} my={block.my} />;
             case "signature":
               return (
-                <p class="mb-[18px] mt-[26px] text-[14px] font-semibold leading-[1.8] text-ink-soft last:mb-0">
+                <p class="mb-[18px] mt-[26px] text-body font-semibold leading-[1.8] text-ink-soft last:mb-0">
                   {block.text}
                 </p>
               );

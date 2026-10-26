@@ -9,10 +9,10 @@ export default function FacultyDetail(props: { page: FacultyPage }) {
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <div class="flex flex-wrap items-end justify-between gap-5 pb-7">
             <div>
-              <h2 class="text-[clamp(20px,2.6vw,26px)] font-extrabold tracking-[-0.015em] text-blue">
+              <h2 class="text-heading-compact font-extrabold tracking-[-0.015em] text-blue">
                 Programs offered
               </h2>
-              <p class="mt-2 max-w-[520px] text-[13.5px] leading-[1.6] text-ink-soft">
+              <p class="mt-2 max-w-[520px] text-label leading-[1.6] text-ink-soft">
                 {props.page.description}
               </p>
             </div>
@@ -49,7 +49,7 @@ export default function FacultyDetail(props: { page: FacultyPage }) {
                     </span>
                     <span class="min-w-0 flex-1">
                       <span
-                        class={`block text-[11px] font-bold uppercase tracking-[0.05em] ${
+                        class={`block text-caption font-bold uppercase tracking-[0.05em] ${
                           isFeatured ? "text-blue" : "text-blue-mid"
                         }`}
                       >
@@ -60,7 +60,7 @@ export default function FacultyDetail(props: { page: FacultyPage }) {
                       </span>
                     </span>
                     {isFeatured && (
-                      <span class="shrink-0 text-[13px] font-bold text-blue-mid opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                      <span class="shrink-0 text-label font-bold text-blue-mid opacity-0 transition-opacity duration-150 group-hover:opacity-100">
                         →
                       </span>
                     )}

@@ -15,7 +15,7 @@ export default function ForgotPasswordView() {
 
   return (
     <AuthCard variant="plain" title="Reset Password" subtitle="MNOU Admission Portal">
-      <p class="-mt-[6px] text-[13px] leading-[1.7] text-ink-soft">
+      <p class="-mt-[6px] text-label leading-[1.7] text-ink-soft">
         Enter the email address associated with your application account. We'll send you a verification link to
         reset your password.
       </p>

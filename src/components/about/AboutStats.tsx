@@ -24,16 +24,16 @@ export default function AboutStats(props: {
             >
               {quote ? (
                 <>
-                  <div class="text-[12px] font-bold uppercase tracking-[0.06em] text-blue-mid">
+                  <div class="text-caption font-bold uppercase tracking-[0.06em] text-blue-mid">
                     {stat.label}
                   </div>
-                  <div class="mt-2 text-[22px] font-extrabold tracking-[-0.01em] text-blue">
+                  <div class="mt-2 text-title font-extrabold tracking-[-0.01em] text-blue">
                     {stat.num}
                   </div>
                 </>
               ) : (
                 <>
-                  <div class="text-[26px] font-extrabold tracking-[-0.01em] text-blue">{stat.num}</div>
+                  <div class="text-title-lg font-extrabold tracking-[-0.01em] text-blue">{stat.num}</div>
                   <div class="mt-1.5 text-xs font-semibold leading-[1.4] text-ink-soft">
                     {stat.label}
                   </div>

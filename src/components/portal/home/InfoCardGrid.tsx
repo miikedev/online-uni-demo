@@ -21,8 +21,8 @@ export default function InfoCardGrid() {
               />
             </div>
             <div class="flex flex-1 flex-col gap-2 p-[20px_20px_24px]">
-              <h3 class="text-[16px] font-bold text-blue">{card.title}</h3>
-              <p class="flex-1 text-[13.5px] leading-[1.6] text-ink-soft">{card.description}</p>
+              <h3 class="text-body font-bold text-blue">{card.title}</h3>
+              <p class="flex-1 text-label leading-[1.6] text-ink-soft">{card.description}</p>
               <Show when={card.href} fallback={<Button variant="outline" size="sm" class="self-start">{card.ctaLabel}</Button>}>
                 <Button href={card.href} variant="outline" size="sm" class="self-start">
                   {card.ctaLabel}

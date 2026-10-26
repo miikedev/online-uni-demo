@@ -6,7 +6,7 @@ import { Show } from "solid-js";
 export default function AutoFilledHint(props: { visible: boolean }) {
   return (
     <Show when={props.visible}>
-      <div class="mb-4 rounded-[8px] bg-blue-tint px-[14px] py-[10px] text-[11.5px] text-ink-soft">
+      <div class="mb-4 rounded-[8px] bg-blue-tint px-[14px] py-[10px] text-caption text-ink-soft">
         Auto-filled from your profile — feel free to update any field.
       </div>
     </Show>

@@ -16,7 +16,7 @@ export default function DegreeProgramTabs(props: { categories: DegreeCategory[] 
               return (
                 <button
                   onClick={() => setActiveId(cat.id)}
-                  class={`cursor-pointer rounded-full border-[1.5px] px-5 py-[11px] text-[14px] font-bold transition-colors ${
+                  class={`cursor-pointer rounded-full border-[1.5px] px-5 py-[11px] text-body font-bold transition-colors ${
                     isActive()
                       ? "border-blue bg-blue text-white"
                       : "border-border bg-white text-blue hover:border-blue-mid"
@@ -33,7 +33,7 @@ export default function DegreeProgramTabs(props: { categories: DegreeCategory[] 
       <section class="bg-white pb-24">
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
           <Reveal>
-            <h2 class="mb-5 text-[clamp(20px,2.6vw,26px)] font-extrabold tracking-[-0.015em] text-blue">
+            <h2 class="mb-5 text-heading-compact font-extrabold tracking-[-0.015em] text-blue">
               {active().label}
             </h2>
             {active().programs.length > 0 ? (
@@ -60,13 +60,13 @@ export default function DegreeProgramTabs(props: { categories: DegreeCategory[] 
                           </svg>
                         </span>
                         <span class="min-w-0 flex-1">
-                          <span class={`block text-[11px] font-bold uppercase tracking-[0.05em] ${url ? "text-blue" : "text-blue-mid"}`}>
+                          <span class={`block text-caption font-bold uppercase tracking-[0.05em] ${url ? "text-blue" : "text-blue-mid"}`}>
                             Undergraduate
                           </span>
                           <span class="mt-0.5 block text-sm font-semibold leading-[1.5] text-ink">{program}</span>
                         </span>
                         {url && (
-                          <span class="shrink-0 text-[13px] font-bold text-blue-mid opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                          <span class="shrink-0 text-label font-bold text-blue-mid opacity-0 transition-opacity duration-150 group-hover:opacity-100">
                             →
                           </span>
                         )}
@@ -76,7 +76,7 @@ export default function DegreeProgramTabs(props: { categories: DegreeCategory[] 
                 </For>
               </div>
             ) : (
-              <p class="rounded-[12px] border-[1.5px] border-dashed border-border bg-white px-5 py-[70px] text-center text-[14.5px] text-ink-soft">
+              <p class="rounded-[12px] border-[1.5px] border-dashed border-border bg-white px-5 py-[70px] text-center text-body text-ink-soft">
                 No degree programs are available right now.
               </p>
             )}

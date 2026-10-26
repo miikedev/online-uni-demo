@@ -31,10 +31,10 @@ export default function RelatedCard(props: RelatedCardProps) {
           hasThumb() ? "px-[18px] py-4" : "px-5 py-[18px]"
         }`}
       >
-        <span class="text-[10px] font-bold uppercase tracking-[0.04em] text-blue-mid">
+        <span class="text-caption font-bold uppercase tracking-[0.04em] text-blue-mid">
           {props.article.tag}
         </span>
-        <h5 class="text-[14px] font-bold leading-[1.5] text-blue">
+        <h5 class="text-body font-bold leading-[1.5] text-blue">
           {props.article.title.en}
         </h5>
       </div>

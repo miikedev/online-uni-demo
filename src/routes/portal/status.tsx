@@ -24,14 +24,14 @@ export default function PortalStatusRoute() {
 
   return (
     <PortalLayout title="Your Admission Status">
-      <div class="mb-1 text-[22px] font-extrabold text-blue">Admission Status</div>
-      <p class="mb-7 text-[14px] leading-[1.6] text-ink-soft">Track the progress of your submitted application in real time.</p>
+      <div class="mb-1 text-title font-extrabold text-blue">Admission Status</div>
+      <p class="mb-7 text-body leading-[1.6] text-ink-soft">Track the progress of your submitted application in real time.</p>
 
       <Show
         when={state.applicationSubmitted}
         fallback={
           <div class="rounded-[10px] border-[1.5px] border-dashed border-border bg-blue-tint p-9 text-center">
-            <p class="mb-4 text-[13.5px] text-ink-soft">You don't have a submitted application yet.</p>
+            <p class="mb-4 text-label text-ink-soft">You don't have a submitted application yet.</p>
             <Button href="/portal/applications">Browse Programs</Button>
           </div>
         }
@@ -46,7 +46,7 @@ export default function PortalStatusRoute() {
         />
 
         <div class="mt-7 rounded-[10px] border-[1.5px] border-dashed border-border bg-blue-tint p-[16px_18px]">
-          <div class="mb-2 text-[11.5px] font-semibold uppercase tracking-[0.05em] text-ink-soft">
+          <div class="mb-2 text-caption font-semibold uppercase tracking-[0.05em] text-ink-soft">
             Prototype preview — simulate admin decision
           </div>
           <div class="flex flex-wrap gap-[10px]">

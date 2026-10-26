@@ -22,8 +22,8 @@ export default function FilePreviewModal(props: FilePreviewModalProps) {
           <>
             <div class="mb-[14px] flex items-start justify-between gap-[14px]">
               <div class="min-w-0">
-                <h3 class="mb-[2px] text-[17px] font-extrabold text-ink">{props.title}</h3>
-                <div class="truncate text-[12px] text-ink-soft">
+                <h3 class="mb-[2px] text-body-lg font-extrabold text-ink">{props.title}</h3>
+                <div class="truncate text-caption text-ink-soft">
                   {file().name} · {fmtSize(file().size)}
                 </div>
               </div>

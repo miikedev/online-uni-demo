@@ -38,7 +38,7 @@ export default function StepReview(props: StepReviewProps) {
 
   return (
     <div>
-      <p class="-mt-2 mb-4 text-[12.5px] leading-[1.7] text-ink-soft">
+      <p class="-mt-2 mb-4 text-label leading-[1.7] text-ink-soft">
         Please check your information and attached files before submitting. Use "Edit" to change any section.
       </p>
 
@@ -93,7 +93,7 @@ export default function StepReview(props: StepReviewProps) {
           disabled={props.readOnly}
           onChange={(e) => props.onCertifyChange(e.currentTarget.checked)}
         />
-        <span class="text-[13px] leading-[1.6] text-ink">
+        <span class="text-label leading-[1.6] text-ink">
           I hereby certify that all student information provided is true and correct.
         </span>
       </label>

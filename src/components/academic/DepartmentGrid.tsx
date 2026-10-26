@@ -9,8 +9,8 @@ export default function DepartmentGrid(props: { faculty: FacultyPage; department
       <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
         <div class="flex flex-wrap items-end justify-between gap-5 pb-7">
           <div>
-            <h2 class="text-[clamp(20px,2.6vw,26px)] font-extrabold text-blue">Departments</h2>
-            <p class="mt-2 max-w-[520px] text-[13.5px] leading-[1.6] text-ink-soft">
+            <h2 class="text-heading-compact font-extrabold text-blue">Departments</h2>
+            <p class="mt-2 max-w-[520px] text-label leading-[1.6] text-ink-soft">
               Explore the departments and programs within the {props.faculty.title}.
             </p>
           </div>
@@ -28,7 +28,7 @@ export default function DepartmentGrid(props: { faculty: FacultyPage; department
                 <path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M9 10h.01M15 10h.01" />
               </svg>
               <span class="min-w-0 flex-1">
-                <span class="block text-[11px] font-bold uppercase tracking-[0.05em] text-blue-mid">{department.programs.length} {department.programs.length === 1 ? "program" : "programs"}</span>
+                <span class="block text-caption font-bold uppercase tracking-[0.05em] text-blue-mid">{department.programs.length} {department.programs.length === 1 ? "program" : "programs"}</span>
                 <span class="mt-0.5 block text-sm font-semibold leading-[1.5] text-ink">{department.name}</span>
               </span>
               <span aria-hidden="true" class="text-blue-mid">→</span>

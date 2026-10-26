@@ -13,28 +13,28 @@ export default function Footer() {
             <div class="flex items-center gap-2.5">
               <img src={footer.brand.logo} alt="MNOU logo" class="h-[32px] w-auto" />
             </div>
-            <p class="max-w-[260px] text-[14px] leading-[1.7] text-ink-soft">
+            <p class="max-w-[260px] text-body leading-[1.7] text-ink-soft">
               {footer.brand.description}
             </p>
           </div>
 
           {columns.map((col) => (
             <div>
-              <h5 class="mb-4 text-[12px] font-bold uppercase tracking-[0.06em] text-ink">{col.title}</h5>
+              <h5 class="mb-4 text-caption font-bold uppercase tracking-[0.06em] text-ink">{col.title}</h5>
               <ul class="space-y-[11px]">
                 {col.links.map((link) => (
                   <li>
                     {link.url.startsWith("#") ? (
                       <a
                         href={link.url}
-                        class="text-[14px] text-ink-soft transition-colors duration-150 hover:text-blue"
+                        class="text-body text-ink-soft transition-colors duration-150 hover:text-blue"
                       >
                         {link.label}
                       </a>
                     ) : (
                       <A
                         href={link.url}
-                        class="text-[14px] text-ink-soft transition-colors duration-150 hover:text-blue"
+                        class="text-body text-ink-soft transition-colors duration-150 hover:text-blue"
                       >
                         {link.label}
                       </A>

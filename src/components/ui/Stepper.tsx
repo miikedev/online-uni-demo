@@ -27,7 +27,7 @@ export default function Stepper(props: StepperProps) {
                 />
               )}
               <div
-                class={`relative z-[1] mb-2 flex h-[34px] w-[34px] items-center justify-center rounded-full border-2 text-[13px] font-bold ${
+                class={`relative z-[1] mb-2 flex h-[34px] w-[34px] items-center justify-center rounded-full border-2 text-label font-bold ${
                   done()
                     ? "border-green bg-green text-white"
                     : active()
@@ -37,7 +37,7 @@ export default function Stepper(props: StepperProps) {
               >
                 {done() ? "✓" : n}
               </div>
-              <div class={`max-w-[100px] text-[11.5px] font-semibold ${active() ? "text-blue" : "text-ink-soft"}`}>
+              <div class={`max-w-[100px] text-caption font-semibold ${active() ? "text-blue" : "text-ink-soft"}`}>
                 {label}
               </div>
             </div>

@@ -30,7 +30,7 @@ export default function ContactForm() {
 
   return (
     <div>
-      <div class="mb-4 text-[18px] font-extrabold text-blue">Contact Form</div>
+      <div class="mb-4 text-body-lg font-extrabold text-blue">Contact Form</div>
       <form
         onSubmit={submit}
         class="flex max-w-[640px] flex-col gap-[18px] rounded-[12px] border-[1.5px] border-border p-[36px_40px] max-sm:p-6"

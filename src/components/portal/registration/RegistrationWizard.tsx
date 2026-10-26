@@ -222,9 +222,9 @@ export default function RegistrationWizard(props: RegistrationWizardProps) {
             <path d="M12 19l-7-7 7-7" />
           </svg>
         </button>
-        <div class="text-[22px] font-extrabold text-blue">{pageTitle()}</div>
+        <div class="text-title font-extrabold text-blue">{pageTitle()}</div>
       </div>
-      <p class="mb-7 text-[14px] leading-[1.6] text-ink-soft">{pageSub()}</p>
+      <p class="mb-7 text-body leading-[1.6] text-ink-soft">{pageSub()}</p>
 
       <Show when={readOnly()}>
         <ReadOnlyBanner />
@@ -234,16 +234,16 @@ export default function RegistrationWizard(props: RegistrationWizardProps) {
 
       <div class="mx-auto max-w-[920px] rounded-[10px] border-[1.5px] border-border p-9 max-sm:p-[22px_18px]">
         <Show when={step() === 1}>
-          <div class="mb-4 text-[15px] font-bold text-blue">Step 1 · Personal Information</div>
+          <div class="mb-4 text-body font-bold text-blue">Step 1 · Personal Information</div>
           <AutoFilledHint visible={state.profileCompleted && !readOnly()} />
           <PersonalInfoFields data={data()} onChange={patchData} readOnly={readOnly()} />
         </Show>
         <Show when={step() === 2}>
-          <div class="mb-4 text-[15px] font-bold text-blue">Step 2 · Guardian Information</div>
+          <div class="mb-4 text-body font-bold text-blue">Step 2 · Guardian Information</div>
           <GuardianInfoFields data={data()} onChange={patchData} readOnly={readOnly()} />
         </Show>
         <Show when={step() === 3}>
-          <div class="mb-4 text-[15px] font-bold text-blue">Step 3 · Academic Background</div>
+          <div class="mb-4 text-body font-bold text-blue">Step 3 · Academic Background</div>
           <AcademicBackgroundFields
             data={data()}
             onChange={patchData}
@@ -256,7 +256,7 @@ export default function RegistrationWizard(props: RegistrationWizardProps) {
           />
         </Show>
         <Show when={step() === 4}>
-          <div class="mb-4 text-[15px] font-bold text-blue">Step 4 · Additional Information</div>
+          <div class="mb-4 text-body font-bold text-blue">Step 4 · Additional Information</div>
           <AutoFilledHint visible={state.profileCompleted && !readOnly()} />
           <StepAdditionalInfo
             special={data().special}
@@ -277,7 +277,7 @@ export default function RegistrationWizard(props: RegistrationWizardProps) {
           />
         </Show>
         <Show when={step() === 5}>
-          <div class="mb-4 text-[15px] font-bold text-blue">Step 5 · Payment Attachment</div>
+          <div class="mb-4 text-body font-bold text-blue">Step 5 · Payment Attachment</div>
           <StepPayment
             file={files().payment}
             onFileAttach={setFile("payment")}
@@ -288,11 +288,11 @@ export default function RegistrationWizard(props: RegistrationWizardProps) {
           />
         </Show>
         <Show when={step() === 6 && !readOnly()}>
-          <div class="mb-4 text-[15px] font-bold text-blue">Step 6 · Privacy Agreement</div>
+          <div class="mb-4 text-body font-bold text-blue">Step 6 · Privacy Agreement</div>
           <StepPrivacyAgreement checked={agreeChecked()} onChange={setAgreeChecked} />
         </Show>
         <Show when={step() === 7 && !readOnly()}>
-          <div class="mb-4 text-[15px] font-bold text-blue">Step 7 · Review &amp; Submit</div>
+          <div class="mb-4 text-body font-bold text-blue">Step 7 · Review &amp; Submit</div>
           <StepReview
             data={data()}
             programName={props.program.name}

@@ -9,8 +9,8 @@ export default function StatusSummaryCard() {
   return (
     <div class="mb-7 grid grid-cols-2 gap-5 max-sm:grid-cols-1">
       <div class="rounded-[10px] border-[1.5px] border-border p-[20px_22px]">
-        <div class="mb-[10px] text-[11.5px] font-semibold uppercase tracking-[0.05em] text-ink-soft">{programName()}</div>
-        <div class="grid grid-cols-2 gap-[8px_18px] text-[13px] max-sm:grid-cols-1">
+        <div class="mb-[10px] text-caption font-semibold uppercase tracking-[0.05em] text-ink-soft">{programName()}</div>
+        <div class="grid grid-cols-2 gap-[8px_18px] text-label max-sm:grid-cols-1">
           <div>
             <span class="text-ink-soft">Applicant ID</span>
             <br />
@@ -42,8 +42,8 @@ export default function StatusSummaryCard() {
       </div>
 
       <div class="rounded-[10px] border-[1.5px] border-border p-[20px_22px]">
-        <div class="mb-[10px] text-[11.5px] font-semibold uppercase tracking-[0.05em] text-ink-soft">Information Centre</div>
-        <div class="grid grid-cols-2 gap-[8px_18px] text-[13px] max-sm:grid-cols-1">
+        <div class="mb-[10px] text-caption font-semibold uppercase tracking-[0.05em] text-ink-soft">Information Centre</div>
+        <div class="grid grid-cols-2 gap-[8px_18px] text-label max-sm:grid-cols-1">
           <div>
             <span class="text-ink-soft">Opening Date</span>
             <br />

@@ -27,9 +27,9 @@ export default function AuthCard(props: AuthCardProps) {
           <Show when={isPlain()}>
             <img src="/mnou-original-logo-new.svg" alt="MNOU logo" class="mx-auto mb-3 h-[52px] w-[52px] object-contain" />
           </Show>
-          <h1 class={`text-[19px] font-extrabold ${isPlain() ? "text-blue" : "text-white"}`}>{props.title}</h1>
+          <h1 class={`text-title-sm font-extrabold ${isPlain() ? "text-blue" : "text-white"}`}>{props.title}</h1>
           <Show when={props.subtitle}>
-            <p class={`mt-1 text-[12.5px] ${isPlain() ? "text-ink-soft" : "text-blue-tint-2"}`}>{props.subtitle}</p>
+            <p class={`mt-1 text-label ${isPlain() ? "text-ink-soft" : "text-blue-tint-2"}`}>{props.subtitle}</p>
           </Show>
         </div>
         <div class="flex flex-col gap-[18px] px-8 pt-8 pb-[34px] max-sm:px-[22px] max-sm:pt-[26px] max-sm:pb-7">
