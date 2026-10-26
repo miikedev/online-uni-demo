@@ -17,6 +17,13 @@ function buildAttachment(file: File): FileAttachment {
   };
 }
 
+/** Frees the blob backing an attachment. Without this, replaced/removed files
+ *  stay resident until the tab closes — a 10MB PDF per attach/remove cycle.
+ *  Only blob: URLs are revoked, so mock attachments (url: "#") pass through. */
+export function releaseAttachment(file: FileAttachment | null | undefined): void {
+  if (file?.url?.startsWith("blob:")) URL.revokeObjectURL(file.url);
+}
+
 const FileIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[22px] w-[22px] text-blue">
     <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -69,6 +76,8 @@ export default function FileUpload(props: FileUploadProps) {
       showToast(`File is too large — maximum ${props.def.maxMb}MB`, "error");
       return;
     }
+    // Release the outgoing blob before it loses its last reference.
+    releaseAttachment(props.value);
     props.onAttach(buildAttachment(file));
     showToast(`${props.def.label} attached`);
   };
@@ -76,6 +85,12 @@ export default function FileUpload(props: FileUploadProps) {
   const openPicker = () => {
     if (props.readOnly) return;
     inputRef?.click();
+  };
+
+  const handleRemove = () => {
+    // Release first, then let the parent drop its reference.
+    releaseAttachment(props.value);
+    props.onRemove?.();
   };
 
   return (
@@ -157,7 +172,7 @@ export default function FileUpload(props: FileUploadProps) {
                 type="button"
                 aria-label="Remove file"
                 title="Remove file"
-                onClick={() => props.onRemove?.()}
+                onClick={handleRemove}
                 class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border-[1.5px] border-transparent text-ink-soft transition-colors duration-150 hover:border-red hover:bg-red-bg hover:text-red"
               >
                 <RemoveIcon />

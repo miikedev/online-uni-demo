@@ -1,4 +1,5 @@
 import type { Faculty } from "~/data/academic";
+import { departments } from "~/data/departments";
 
 export default function FacultyCard(props: { faculty: Faculty }) {
   return (
@@ -32,7 +33,7 @@ export default function FacultyCard(props: { faculty: Faculty }) {
         {props.faculty.burmese}
       </p>
       <span class="mt-4 inline-flex -translate-x-1 items-center gap-1.5 text-[12px] font-bold text-blue-mid opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100 max-sm:hidden">
-        View programs
+        {departments.some(item => item.facultySlug === props.faculty.slug) ? "View departments" : "View programs"}
         <svg
           viewBox="0 0 24 24"
           fill="none"

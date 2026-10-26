@@ -34,7 +34,13 @@ export default function FilePreviewModal(props: FilePreviewModalProps) {
             <div class="flex h-[min(66vh,600px)] items-center justify-center overflow-hidden rounded-[8px] border-[1.5px] border-border bg-blue-tint">
               <Show
                 when={file().isImage}
-                fallback={<iframe src={file().url} title={file().name} class="h-full w-full border-0 bg-white" />}
+                fallback={
+                  // blob: URLs inherit the page origin, so an unsandboxed frame
+                  // would let an HTML/SVG upload run script against the app.
+                  // Empty sandbox = unique opaque origin, no scripts, no
+                  // same-origin access. PDFs render fine under it.
+                  <iframe src={file().url} title={file().name} sandbox="" class="h-full w-full border-0 bg-white" />
+                }
               >
                 <img src={file().url} alt={file().name} class="max-h-full max-w-full object-contain" />
               </Show>

@@ -1,7 +1,7 @@
 import type { JSX } from "solid-js";
 import { createContext, useContext } from "solid-js";
 import { createStore, produce } from "solid-js/store";
-import type { ApplicationStatus, FileAttachment, RegSnapshot, RegistrationData } from "~/data/admission";
+import type { ApplicationStatus, FileAttachment, FileKey, RegSnapshot, RegistrationData } from "~/data/admission";
 import { mockProfile, mockProfileFile } from "~/data/admission";
 
 // Mock, client-only "session" for the admission portal. There is no backend
@@ -20,9 +20,15 @@ export interface AdmissionState {
   drafts: Record<string, RegSnapshot>;
   /** Snapshot taken at submit time — drives the read-only copy and "Edit". */
   submittedData: RegSnapshot | null;
+  /** True once the Google-onboarding wizard has been finished, which unlocks
+   * the "Auto-filled from your profile" hints on the registration wizard. */
+  profileCompleted: boolean;
   /** "My Profile" — independent of any submitted application. */
   profile: RegistrationData;
   profileFile: FileAttachment | null;
+  /** CDM Recognition Letter / Self-Declaration captured during onboarding, so a
+   * later application can reuse it instead of asking the student to re-upload. */
+  profileCdmFile: FileAttachment | null;
 }
 
 export interface AdmissionActions {
@@ -35,6 +41,11 @@ export interface AdmissionActions {
   updateProfile(patch: Partial<RegistrationData>): void;
   setProfileFile(file: FileAttachment): void;
   removeProfileFile(): void;
+  setProfileCdmFile(file: FileAttachment): void;
+  removeProfileCdmFile(): void;
+  /** Called when the Google-onboarding wizard finishes: stores the collected
+   * profile + documents and marks the profile as complete. */
+  completeOnboarding(data: RegistrationData, files: Partial<Record<FileKey, FileAttachment>>): void;
 }
 
 export type AdmissionStore = [AdmissionState, AdmissionActions];
@@ -48,8 +59,10 @@ export function AdmissionProvider(props: { children: JSX.Element }) {
     applicationStatus: "Pending Approval",
     drafts: {},
     submittedData: null,
+    profileCompleted: false,
     profile: { ...mockProfile },
     profileFile: { ...mockProfileFile },
+    profileCdmFile: null,
   });
 
   const actions: AdmissionActions = {
@@ -83,6 +96,14 @@ export function AdmissionProvider(props: { children: JSX.Element }) {
     updateProfile: (patch) => setState("profile", (p) => ({ ...p, ...patch })),
     setProfileFile: (file) => setState("profileFile", file),
     removeProfileFile: () => setState("profileFile", null),
+    setProfileCdmFile: (file) => setState("profileCdmFile", file),
+    removeProfileCdmFile: () => setState("profileCdmFile", null),
+    completeOnboarding: (data, files) => {
+      setState("profile", { ...data });
+      setState("profileCompleted", true);
+      if (files.academic) setState("profileFile", files.academic);
+      if (files.cdm) setState("profileCdmFile", files.cdm);
+    },
   };
 
   return <AdmissionContext.Provider value={[state, actions]}>{props.children}</AdmissionContext.Provider>;

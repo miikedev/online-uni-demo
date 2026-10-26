@@ -1,5 +1,6 @@
 import { ReviewGroup, ReviewRow } from "~/components/portal/registration/ReviewGroup";
 import type { FileAttachment, RegistrationData } from "~/data/admission";
+import { formatLocation } from "~/data/admission";
 
 function fmtDate(value: string): string {
   if (!value) return "";
@@ -16,11 +17,11 @@ export default function ProfileViewPanel(props: { profile: RegistrationData; fil
         <ReviewRow label="Full Name (Myanmar)" value={p().mmName} />
         <ReviewRow label="Full Name (English)" value={p().enName} />
         <ReviewRow label="Nationality" value={p().nationality} />
+        <ReviewRow label="Gender" value={p().gender} />
         <ReviewRow label="NRC / National ID Number" value={p().nrc} />
         <ReviewRow label="Birthday" value={fmtDate(p().birthday)} />
-        <ReviewRow label="Religion" value={p().religion} />
-        <ReviewRow label="Email" value={p().email} />
-        <ReviewRow label="Current Location" value={p().location} />
+        <ReviewRow label="Telegram Username" value={p().telegram} />
+        <ReviewRow label="Current Location" value={formatLocation(p())} />
       </ReviewGroup>
 
       <ReviewGroup title="Guardian Information">

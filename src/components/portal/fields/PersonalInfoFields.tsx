@@ -1,5 +1,7 @@
+import { For, Show } from "solid-js";
 import type { RegistrationData } from "~/data/admission";
-import Field, { fieldControlClass } from "~/components/ui/Field";
+import { GENDER_OPTIONS, OTHER_LOCATION, regions, townshipsFor } from "~/data/admission";
+import Field, { fieldControlClass, fieldSelectClass } from "~/components/ui/Field";
 
 export interface FieldGroupProps {
   data: RegistrationData;
@@ -7,10 +9,20 @@ export interface FieldGroupProps {
   readOnly?: boolean;
 }
 
-/** Step 1 · Personal Information — shared by the Registration Wizard, the
- * Google onboarding wizard, and the Profile edit form. */
+/** Step 1 · Personal Information — shared by the Registration Wizard, the * Google onboarding wizard, and the Profile edit form.
+ *
+ * Region/State and Township are a dependent pair: picking a region resets the
+ * township, "Other" as the region swaps the township select for a free-text
+ * input, and "Other" as the township reveals a second free-text field. */
 export default function PersonalInfoFields(props: FieldGroupProps) {
   const set = <K extends keyof RegistrationData>(key: K) => (value: string) => props.onChange({ [key]: value } as Partial<RegistrationData>);
+  const setAll = (patch: Partial<RegistrationData>) => props.onChange(patch);
+
+  const regionIsOther = () => props.data.region === OTHER_LOCATION;
+  const showTownshipOtherField = () => !regionIsOther() && props.data.township === OTHER_LOCATION;
+
+  const onRegionChange = (value: string) => setAll({ region: value, township: "", townshipOther: "", locationOther: "" });
+  const onTownshipChange = (value: string) => setAll({ township: value, townshipOther: "" });
 
   return (
     <div class="grid grid-cols-2 gap-x-6 gap-y-5 max-sm:grid-cols-1">
@@ -41,6 +53,17 @@ export default function PersonalInfoFields(props: FieldGroupProps) {
           onInput={(e) => set("nationality")(e.currentTarget.value)}
         />
       </Field>
+      <Field label="Gender" required>
+        <select
+          class={fieldSelectClass}
+          value={props.data.gender}
+          disabled={props.readOnly}
+          onChange={(e) => set("gender")(e.currentTarget.value)}
+        >
+          <option value="">Select</option>
+          <For each={GENDER_OPTIONS}>{(option) => <option value={option}>{option}</option>}</For>
+        </select>
+      </Field>
       <Field label="NRC / National ID Number">
         <input
           class={fieldControlClass}
@@ -59,34 +82,56 @@ export default function PersonalInfoFields(props: FieldGroupProps) {
           onInput={(e) => set("birthday")(e.currentTarget.value)}
         />
       </Field>
-      <Field label="Religion" required>
+      <Field label="Telegram Username" required>
         <input
           class={fieldControlClass}
-          placeholder="e.g. Buddhist"
-          value={props.data.religion}
+          placeholder="e.g. @shwesin"
+          value={props.data.telegram}
           disabled={props.readOnly}
-          onInput={(e) => set("religion")(e.currentTarget.value)}
+          onInput={(e) => set("telegram")(e.currentTarget.value)}
         />
       </Field>
-      <Field label="Email" required>
-        <input
-          type="email"
-          class={fieldControlClass}
-          placeholder="you@example.com"
-          value={props.data.email}
-          disabled={props.readOnly}
-          onInput={(e) => set("email")(e.currentTarget.value)}
-        />
+      <Field label="Region/State" required>
+        <select class={fieldSelectClass} value={props.data.region} disabled={props.readOnly} onChange={(e) => onRegionChange(e.currentTarget.value)}>
+          <option value="">Select Region/State</option>
+          <For each={regions}>{(region) => <option value={region}>{region}</option>}</For>
+        </select>
       </Field>
-      <Field label="Current Location" required>
-        <input
-          class={fieldControlClass}
-          placeholder="City, Country"
-          value={props.data.location}
-          disabled={props.readOnly}
-          onInput={(e) => set("location")(e.currentTarget.value)}
-        />
+      <Field label="Township" required hint={!props.data.region ? "Select a Region/State first" : undefined}>
+        <Show
+          when={!regionIsOther()}
+          fallback={
+            <input
+              class={fieldControlClass}
+              placeholder="Enter your location"
+              value={props.data.locationOther}
+              disabled={props.readOnly}
+              onInput={(e) => set("locationOther")(e.currentTarget.value)}
+            />
+          }
+        >
+          <select
+            class={fieldSelectClass}
+            value={props.data.township}
+            disabled={props.readOnly || !props.data.region}
+            onChange={(e) => onTownshipChange(e.currentTarget.value)}
+          >
+            <option value="">Select Township</option>
+            <For each={townshipsFor(props.data.region)}>{(township) => <option value={township}>{township}</option>}</For>
+          </select>
+        </Show>
       </Field>
+      <Show when={showTownshipOtherField()}>
+        <Field label="Please specify Township" required full>
+          <input
+            class={fieldControlClass}
+            placeholder="Enter your township"
+            value={props.data.townshipOther}
+            disabled={props.readOnly}
+            onInput={(e) => set("townshipOther")(e.currentTarget.value)}
+          />
+        </Field>
+      </Show>
     </div>
   );
 }

@@ -18,8 +18,7 @@ export default defineConfig({
             "X-Frame-Options": "DENY",
             "Referrer-Policy": "strict-origin-when-cross-origin",
             "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-            "Strict-Transport-Security":
-              "max-age=63072000; includeSubDomains; preload",
+            "Strict-Transport-Security":"max-age=63072000; includeSubDomains; preload",
             // Content-Security-Policy is served per-request from
             // src/middleware/index.ts with a request-scoped script nonce.
           },

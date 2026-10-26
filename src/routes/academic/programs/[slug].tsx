@@ -5,16 +5,12 @@ import AcademicSubnav from "~/components/academic/AcademicSubnav";
 import ProgramDetail from "~/components/academic/ProgramDetail";
 import ErrorPage from "~/components/ErrorPage";
 import PageHead from "~/components/PageHead";
-import { programPages } from "~/data/academic";
+import { getProgramPage } from "~/data/departments";
 import { errorPages } from "~/data/pages";
 
 export default function ProgramSlugPage() {
   const params = useParams();
-  const page = createMemo(() =>
-    Object.hasOwn(programPages, params.slug)
-      ? programPages[params.slug]
-      : undefined,
-  );
+  const page = createMemo(() => getProgramPage(params.slug));
   return (
     <>
       {page() ? (

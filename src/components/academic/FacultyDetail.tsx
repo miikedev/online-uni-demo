@@ -1,6 +1,6 @@
 import { For } from "solid-js";
 import Reveal from "~/components/home/Reveal";
-import type { FacultyPage } from "~/data/academic";
+import { programLevel, type FacultyPage } from "~/data/academic";
 
 export default function FacultyDetail(props: { page: FacultyPage }) {
   return (
@@ -17,7 +17,7 @@ export default function FacultyDetail(props: { page: FacultyPage }) {
               </p>
             </div>
             <div class="inline-flex items-center gap-1.5 rounded-[20px] border-[1.5px] border-border bg-white px-3 py-[5px] text-xs font-bold text-blue-mid">
-              {props.page.programCount} programs
+              {props.page.programCount} {props.page.programCount === 1 ? "program" : "programs"}
             </div>
           </div>
         </div>
@@ -53,7 +53,7 @@ export default function FacultyDetail(props: { page: FacultyPage }) {
                           isFeatured ? "text-blue" : "text-blue-mid"
                         }`}
                       >
-                        Undergraduate
+                        {programLevel(program.name)}
                       </span>
                       <span class="mt-0.5 block text-sm font-semibold leading-[1.5] text-ink">
                         {program.name}

@@ -8,7 +8,7 @@ export interface StepperProps {
 }
 
 /** Generic step indicator shared by the 7-step registration wizard and the
- * 3-step Google onboarding wizard. */
+ *  4-step Google onboarding wizard. */
 export default function Stepper(props: StepperProps) {
   return (
     <div class={`mb-10 flex max-w-[920px] items-start justify-between ${props.class ?? ""}`}>

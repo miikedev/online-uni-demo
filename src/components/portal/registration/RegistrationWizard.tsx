@@ -7,11 +7,13 @@ import QrPayModal from "~/components/ui/QrPayModal";
 import Stepper from "~/components/ui/Stepper";
 import { showToast } from "~/components/ui/Toast";
 import type { FileAttachment, FileKey, Program, RegSnapshot } from "~/data/admission";
-import { REGISTRATION_STEP_LABELS, emptyRegistrationData, fileDefs, qrPaymentMethods } from "~/data/admission";
+import { REGISTRATION_STEP_LABELS, emptyRegistrationData, fileDefs, qrPaymentMethods, validateRegistrationStep } from "~/data/admission";
 import AcademicBackgroundFields from "~/components/portal/fields/AcademicBackgroundFields";
 import GuardianInfoFields from "~/components/portal/fields/GuardianInfoFields";
 import PersonalInfoFields from "~/components/portal/fields/PersonalInfoFields";
+import type { AdmissionState } from "~/lib/admission-store";
 import { useAdmission } from "~/lib/admission-store";
+import AutoFilledHint from "./AutoFilledHint";
 import ReadOnlyBanner from "./ReadOnlyBanner";
 import StepAdditionalInfo from "./StepAdditionalInfo";
 import StepPayment from "./StepPayment";
@@ -29,6 +31,15 @@ function emptySnapshot(): RegSnapshot {
   return { data: { ...emptyRegistrationData }, files: {}, disabilityYes: false, cdmYes: null, step: 1 };
 }
 
+/** Documents already on file from Google onboarding / the student's profile,
+ * so a returning student doesn't re-upload them for every new application. */
+function profileFiles(state: AdmissionState): Partial<Record<FileKey, FileAttachment>> {
+  const files: Partial<Record<FileKey, FileAttachment>> = {};
+  if (state.profileFile) files.academic = state.profileFile;
+  if (state.profileCdmFile) files.cdm = state.profileCdmFile;
+  return files;
+}
+
 /** The 7-step application form: Personal -> Guardian -> Academic ->
  * Additional -> Payment -> Privacy -> Review. Mirrors the prototype's
  * regStep/regData/regFiles wizard, but backed by Solid signals + the mock
@@ -42,7 +53,12 @@ export default function RegistrationWizard(props: RegistrationWizardProps) {
 
   const initial = (): RegSnapshot => {
     if (props.mode !== "new") return state.submittedData ?? emptySnapshot();
-    return actions.getDraft(props.program.id) ?? emptySnapshot();
+    const draft = actions.getDraft(props.program.id);
+    if (draft) return draft;
+    // A brand-new application only inherits the profile once the student has
+    // actually been through Google onboarding.
+    if (!state.profileCompleted) return emptySnapshot();
+    return { ...emptySnapshot(), data: { ...emptyRegistrationData, ...state.profile }, files: profileFiles(state) };
   };
 
   const seed = initial();
@@ -117,6 +133,12 @@ export default function RegistrationWizard(props: RegistrationWizardProps) {
     }
     if (step() === 4 && cdmYes() === false) {
       showToast("You cannot proceed — CDM student status is required", "error");
+      return;
+    }
+    // Validate required fields for the current step.
+    const missing = validateRegistrationStep(step(), data(), disabilityYes());
+    if (missing.length) {
+      showToast(`Please fill in: ${missing.join(", ")}`, "error");
       return;
     }
     if (step() === 5 && !files().payment) {
@@ -213,6 +235,7 @@ export default function RegistrationWizard(props: RegistrationWizardProps) {
       <div class="mx-auto max-w-[920px] rounded-[10px] border-[1.5px] border-border p-9 max-sm:p-[22px_18px]">
         <Show when={step() === 1}>
           <div class="mb-4 text-[15px] font-bold text-blue">Step 1 · Personal Information</div>
+          <AutoFilledHint visible={state.profileCompleted && !readOnly()} />
           <PersonalInfoFields data={data()} onChange={patchData} readOnly={readOnly()} />
         </Show>
         <Show when={step() === 2}>
@@ -234,6 +257,7 @@ export default function RegistrationWizard(props: RegistrationWizardProps) {
         </Show>
         <Show when={step() === 4}>
           <div class="mb-4 text-[15px] font-bold text-blue">Step 4 · Additional Information</div>
+          <AutoFilledHint visible={state.profileCompleted && !readOnly()} />
           <StepAdditionalInfo
             special={data().special}
             onSpecialChange={(v) => patchData({ special: v })}

@@ -1,5 +1,13 @@
 # SolidStart
 
+## Project status and implementation history
+
+Student admission and Google sign-in are temporarily paused; their source is preserved for the developer handoff. See [admission pause and reactivation](docs/admission-pause.md).
+
+Record every implementation step and its validation in the [implementation change log](docs/change-log.md). Repository working agreements are in [AGENTS.md](AGENTS.md).
+
+The [academic navigation documentation](docs/academic-navigation.md) traces faculty → department → program pages, explains provisional content, and lists maintenance checks. Use `bun test src/data/departments.test.ts` for catalog validation, `bun run build` to build, and `bun run start` to serve the built app with Bun.
+
 Everything you need to build a Solid project, powered by [`solid-start`](https://start.solidjs.com);
 
 ## Error pages

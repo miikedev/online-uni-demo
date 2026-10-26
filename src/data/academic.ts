@@ -167,6 +167,12 @@ export const faculties: Faculty[] = [
   },
 ];
 
+export function programLevel(name: string): string {
+  if (name.startsWith("Diploma")) return "Diploma";
+  if (name.startsWith("Certificate")) return "Certificate";
+  return "Undergraduate";
+}
+
 export interface FacultyProgram {
   name: string;
   slug?: string;
@@ -407,6 +413,14 @@ export const facultyPages: Record<string, FacultyPage> = {
   },
 };
 
+// Stable faculty-scoped URLs distinguish identically named programs.
+for (const [facultySlug, page] of Object.entries(facultyPages)) {
+  page.programs = page.programs.map(program => ({
+    ...program,
+    slug: program.slug ?? `${facultySlug}-${program.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
+  }));
+}
+
 export interface ProgramPage {
   title: string;
   subtitle: string;
@@ -420,6 +434,9 @@ export interface ProgramPage {
   facultySlug: string;
   facultyName: string;
   facultyBurmese: string;
+  departmentSlug?: string;
+  departmentName?: string;
+  detailsPending?: boolean;
 }
 
 export const programPages: Record<string, ProgramPage> = {
@@ -434,10 +451,12 @@ export const programPages: Record<string, ProgramPage> = {
         label: "Business and Management Sciences",
         href: "/academic/faculties/business-and-management-sciences",
       },
+      { label: "HR Management", href: "/academic/departments/business-and-management-sciences/human-resource-management" },
       { label: "BBA (HRM)" },
     ],
     facts: [
       { label: "Faculty", value: "Business & Management Sciences" },
+      { label: "Department", value: "Human Resource Management" },
       { label: "Degree Level", value: "Undergraduate" },
       { label: "Duration", value: "4 Years" },
       { label: "Mode of Study", value: "Online / Interim Education Program" },
@@ -472,10 +491,40 @@ export const programPages: Record<string, ProgramPage> = {
     applyNote:
       "Admissions for this program follow MNOU's general Interim Education Program requirements.",
     facultySlug: "business-and-management-sciences",
+    departmentSlug: "human-resource-management",
+    departmentName: "Department of Human Resource Management",
     facultyName: "Business and Management Sciences",
     facultyBurmese: "စီးပွားရေးနှင့်စီမံခန့်ခွဲမှုသိပ္ပံမဟာဌာန",
   },
 };
+
+// Preserve supplied detail content; never fabricate curricula or durations.
+for (const [facultySlug, faculty] of Object.entries(facultyPages)) {
+  for (const program of faculty.programs) {
+    if (!program.slug || Object.hasOwn(programPages, program.slug)) continue;
+    programPages[program.slug] = {
+      title: program.name,
+      subtitle: faculty.title,
+      crumbs: [
+        { label: "Home", href: "/" },
+        { label: "Academics", href: "/academic/faculty-school" },
+        { label: faculty.title, href: `/academic/faculties/${facultySlug}` },
+        { label: program.name },
+      ],
+      facts: [
+        { label: "Faculty", value: faculty.title.replace(/^Faculty of /, "") },
+        { label: "Degree Level", value: programLevel(program.name) },
+      ],
+      overview: "Further program details will be published when available.",
+      objectives: [], curriculum: [], careers: [],
+      applyNote: "Visit Admission Information for updates on applications.",
+      facultySlug,
+      facultyName: faculty.title.replace(/^Faculty of /, ""),
+      facultyBurmese: faculties.find(item => item.slug === facultySlug)?.burmese ?? "",
+      detailsPending: true,
+    };
+  }
+}
 
 export interface DegreeCategory {
   id: string;

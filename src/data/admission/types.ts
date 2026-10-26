@@ -78,18 +78,28 @@ export interface QrPaymentMethod {
 }
 
 /** Values collected across Steps 1–4 of the registration wizard (and reused
- * by the Google onboarding wizard + Profile edit form for the shared
- * personal/guardian/academic field groups). */
+ *  by the Google onboarding wizard + Profile edit form for the shared
+ *  personal/guardian/academic field groups). */
 export interface RegistrationData {
   // Step 1 · Personal Information
   mmName: string;
   enName: string;
   nationality: string;
+  gender: string;
   nrc: string;
   birthday: string;
-  religion: string;
+  telegram: string;
+  /** Selected Region/State, or "Other" — see OTHER_LOCATION in ./locations. */
+  region: string;
+  /** Selected township within `region`, or "Other". */
+  township: string;
+  /** Typed township, shown when `township` is "Other". */
+  townshipOther: string;
+  /** Typed location, shown when `region` is "Other". */
+  locationOther: string;
+  /** Signed-in identity shown in the Profile header — supplied by Google
+   *  Sign In rather than typed, so it has no form field. */
   email: string;
-  location: string;
   // Step 2 · Guardian Information
   gMmName: string;
   gEnName: string;
@@ -101,6 +111,9 @@ export interface RegistrationData {
   lastYear: string;
   previousDegree: string;
   // Step 4 · Additional Information
+  disabilityType: string;
+  canSelfAnswer: string;
+  needsAnswerAssistance: string;
   special: string;
 }
 
@@ -108,11 +121,15 @@ export const emptyRegistrationData: RegistrationData = {
   mmName: "",
   enName: "",
   nationality: "",
+  gender: "",
   nrc: "",
   birthday: "",
-  religion: "",
+  telegram: "",
+  region: "",
+  township: "",
+  townshipOther: "",
+  locationOther: "",
   email: "",
-  location: "",
   gMmName: "",
   gEnName: "",
   gNrc: "",
@@ -121,6 +138,9 @@ export const emptyRegistrationData: RegistrationData = {
   lastSchool: "",
   lastYear: "",
   previousDegree: "",
+  disabilityType: "",
+  canSelfAnswer: "",
+  needsAnswerAssistance: "",
   special: "",
 };
 
@@ -144,4 +164,14 @@ export const REGISTRATION_STEP_LABELS = [
   "Review",
 ] as const;
 
-export const GOOGLE_ONBOARDING_STEP_LABELS = ["Personal", "Guardian", "Academic"] as const;
+export const GOOGLE_ONBOARDING_STEP_LABELS = ["Personal", "Guardian", "Academic", "Documents"] as const;
+
+/** Section heading for each onboarding step, in the same order as the labels. */
+export const GOOGLE_ONBOARDING_STEP_TITLES = [
+  "Step 1 · Personal Information",
+  "Step 2 · Guardian Information",
+  "Step 3 · Academic Background",
+  "Step 4 · Additional Information",
+] as const;
+
+export const GOOGLE_ONBOARDING_STEP_COUNT = GOOGLE_ONBOARDING_STEP_LABELS.length;

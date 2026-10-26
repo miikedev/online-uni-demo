@@ -1,6 +1,6 @@
 import { Show } from "solid-js";
 import type { FileAttachment, FileKey, RegistrationData } from "~/data/admission";
-import { fileDefs } from "~/data/admission";
+import { fileDefs, formatLocation } from "~/data/admission";
 import DocumentGrid from "./DocumentGrid";
 import { ReviewGroup, ReviewRow } from "./ReviewGroup";
 
@@ -46,11 +46,11 @@ export default function StepReview(props: StepReviewProps) {
         <ReviewRow label="Full Name (Myanmar)" value={d().mmName} />
         <ReviewRow label="Full Name (English)" value={d().enName} />
         <ReviewRow label="Nationality" value={d().nationality} />
+        <ReviewRow label="Gender" value={d().gender} />
         <ReviewRow label="NRC / National ID Number" value={d().nrc} />
         <ReviewRow label="Birthday" value={fmtDate(d().birthday)} />
-        <ReviewRow label="Religion" value={d().religion} />
-        <ReviewRow label="Email" value={d().email} />
-        <ReviewRow label="Current Location" value={d().location} />
+        <ReviewRow label="Telegram Username" value={d().telegram} />
+        <ReviewRow label="Current Location" value={formatLocation(d())} />
       </ReviewGroup>
 
       <ReviewGroup title="Guardian Information" onEdit={() => props.onEditStep(2)}>
