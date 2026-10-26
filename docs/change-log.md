@@ -1,5 +1,11 @@
 # Implementation change log
 
+## 2026-10-26 — Rename homepage hero admission button
+
+1. Changed `hero.cta.label` in `src/data/homepage.ts` from “Admission Information” to “Apply Now” at the user's request.
+2. Kept the destination `/academic/admission`; admission and Google sign-in remain paused. Other CTA labels are unchanged.
+3. Validation: reviewed the targeted source diff and checked whitespace before committing. No new tests or build required for this copy-only change. Revert the label to restore the previous wording.
+
 ## 2026-10-26 — Commit typography changes
 
 Prepared the shared rem typography scale, migrated components, navigation sizing, and documentation for commit at the user's request. Excluded `mnou-portfolio-updated-ui` from staging and left reference HTML untouched. Build and CSS verification results are recorded below; staged paths and whitespace are checked before committing.
