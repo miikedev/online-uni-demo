@@ -2,6 +2,18 @@ import { createMiddleware } from "@solidjs/start/middleware";
 
 const isDev = import.meta.env.DEV;
 
+// CMS cover images are cross-origin. Allow only the configured backend origin
+// rather than opening img-src to every https host.
+const apiImageSource = (() => {
+  const baseUrl = import.meta.env.VITE_API_BASE_URL;
+  if (!baseUrl) return null;
+  try {
+    return new URL(baseUrl).origin;
+  } catch {
+    return null;
+  }
+})();
+
 // Strict CSP with a per-request nonce placeholder. SolidStart's SSR output
 // includes two inline scripts (the `_$HY` hydration bootstrap and the `$R`
 // streaming-RPC serializer), so `script-src 'self'` alone blocks hydration
@@ -13,7 +25,7 @@ function contentSecurityPolicy(nonce: string): string {
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}'`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:",
+    `img-src 'self' data:${apiImageSource ? ` ${apiImageSource}` : ""}`,
     "font-src 'self' data:",
     "object-src 'none'",
     "base-uri 'self'",
@@ -27,6 +39,11 @@ export default createMiddleware([
     // Read back from createHandler's options fn (entry-server.tsx) via the
     // PageEvent's nativeEvent.context.
     event.context.solidNonce = nonce;
+    // Set CSP on the event response instead of rebuilding the Response returned
+    // by next(): server-function RPC results are streamed through that Response,
+    // and wrapping it with `new Response(response.body, ...)` detaches the stream
+    // so client-side query() fetches receive an empty body (no news data).
+    event.res.headers.set("Content-Security-Policy", contentSecurityPolicy(nonce));
 
     if (isDev) {
       // Strip control characters (e.g. CR/LF) before logging to prevent log
@@ -34,12 +51,12 @@ export default createMiddleware([
       const safeUrl = event.req.url.replace(/[\r\n]+/g, "");
       console.log("Request received:", safeUrl);
       const startedAt = Date.now();
-      const response = (await next()) as Response;
+      const response = await next();
       console.log(`Request took ${Date.now() - startedAt}ms`);
-      return withCsp(response, nonce);
+      return response;
     }
 
-    return withCsp((await next()) as Response, nonce);
+    return next();
   },
 ]);
 
@@ -48,10 +65,4 @@ function randomBytes16Base64(): string {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
   return btoa(String.fromCharCode(...bytes));
-}
-
-function withCsp(response: Response, nonce: string): Response {
-  const headers = new Headers(response.headers);
-  headers.set("Content-Security-Policy", contentSecurityPolicy(nonce));
-  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }

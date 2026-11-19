@@ -1,5 +1,10 @@
-export type { Article, ArticleBlock, NewsCategory } from "./types";
-export { openingCeremony } from "./opening-ceremony";
+export type { Article, ArticleBlock, NewsCategory, NewsTag } from "./types";
+export { articleTags } from "./types";
+export {
+  openingCeremony,
+  NEWS_LETTER_FALLBACK_IMAGE,
+  NEWS_DOCUMENT_FALLBACK_IMAGE,
+} from "./opening-ceremony";
 export { announcements } from "./announcements";
 export { news } from "./news";
 

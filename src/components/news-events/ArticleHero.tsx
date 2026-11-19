@@ -1,4 +1,5 @@
-import { Show } from "solid-js";
+import { For, Show } from "solid-js";
+import { articleTags } from "~/data/news";
 import type { Article, NewsCategory } from "~/data/news";
 
 interface ArticleHeroProps {
@@ -21,9 +22,13 @@ export default function ArticleHero(props: ArticleHeroProps) {
           Back to {props.category.label}
         </a>
         <div class="mb-4 flex flex-wrap items-center gap-[10px]">
-          <span class="inline-flex items-center gap-[6px] rounded-[20px] bg-blue px-[12px] py-[5px] text-caption font-bold uppercase tracking-[0.04em] text-white">
-            {props.article.tag}
-          </span>
+          <For each={articleTags(props.article)}>
+            {(tag) => (
+              <span class="inline-flex items-center gap-[6px] rounded-[20px] bg-blue px-[12px] py-[5px] text-caption font-bold uppercase tracking-[0.04em] text-white">
+                {tag.name}
+              </span>
+            )}
+          </For>
           <Show when={props.article.date}>
             <span class="text-caption font-semibold text-blue-mid">{props.article.date}</span>
           </Show>

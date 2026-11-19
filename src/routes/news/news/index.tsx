@@ -1,7 +1,13 @@
+import type { RouteDefinition } from "@solidjs/router";
 import PageHead from "~/components/PageHead";
 import NewsSubnav from "~/components/news-events/NewsSubnav";
-import ArticleList from "~/components/news-events/ArticleList";
+import CategoryArticleList from "~/components/news-events/CategoryArticleList";
 import { news } from "~/data/news";
+import { preloadNewsPosts } from "~/lib/news-api";
+
+export const route = {
+  preload: () => preloadNewsPosts(),
+} satisfies RouteDefinition;
 
 const crumbs = [
   { label: "Home", href: "/" },
@@ -18,11 +24,7 @@ export default function News() {
         crumbs={crumbs}
       />
       <NewsSubnav />
-      <ArticleList
-        label={news.label}
-        articles={news.articles}
-        countLabel={news.countLabel}
-      />
+      <CategoryArticleList category={news} />
     </>
   );
 }

@@ -6,6 +6,7 @@ export default function ArticleList(props: {
   articles: Article[];
   countLabel: string;
   label: string;
+  emptyLabel?: string;
 }) {
   const [query, setQuery] = createSignal("");
 
@@ -71,7 +72,9 @@ export default function ArticleList(props: {
             </For>
             {filtered().length === 0 && (
               <p class="py-16 text-center text-body text-ink-soft">
-                No {props.countLabel} match your search. Try a different term.
+                {query().trim()
+                  ? `No ${props.countLabel} match your search. Try a different term.`
+                  : (props.emptyLabel ?? `No ${props.countLabel} available yet.`)}
               </p>
             )}
           </div>

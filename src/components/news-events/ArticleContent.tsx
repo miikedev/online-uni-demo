@@ -31,6 +31,12 @@ export default function ArticleContent(props: ArticleContentProps) {
               return (
                 <p class="mb-[18px] text-body leading-[1.9] text-ink last:mb-0">{block.text}</p>
               );
+            case "heading":
+              return (
+                <h2 class="mb-[12px] mt-[26px] text-title font-bold text-blue last:mb-0">
+                  {block.text}
+                </h2>
+              );
             case "letter":
               return <LetterBlock paragraphs={block.paragraphs} my={block.my} />;
             case "signature":

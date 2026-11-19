@@ -1,4 +1,5 @@
-import { Show } from "solid-js";
+import { For, Show } from "solid-js";
+import { articleTags } from "~/data/news";
 import type { Article } from "~/data/news";
 
 interface RelatedCardProps {
@@ -31,9 +32,15 @@ export default function RelatedCard(props: RelatedCardProps) {
           hasThumb() ? "px-[18px] py-4" : "px-5 py-[18px]"
         }`}
       >
-        <span class="text-caption font-bold uppercase tracking-[0.04em] text-blue-mid">
-          {props.article.tag}
-        </span>
+        <div class="flex flex-wrap gap-x-3 gap-y-1">
+          <For each={articleTags(props.article)}>
+            {(tag) => (
+              <span class="text-caption font-bold uppercase tracking-[0.04em] text-blue-mid">
+                {tag.name}
+              </span>
+            )}
+          </For>
+        </div>
         <h5 class="text-body font-bold leading-[1.5] text-blue">
           {props.article.title.en}
         </h5>

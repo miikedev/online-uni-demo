@@ -1,14 +1,20 @@
 import { A } from "@solidjs/router";
+import { For } from "solid-js";
+import { articleTags } from "~/data/news";
 import type { Article } from "~/data/news/types";
 
 export default function ArticleCard(props: { article: Article }) {
-  const thumb = props.article.thumbnail;
+  const thumb = () => props.article.thumbnail;
   const body = (
     <div class="flex flex-col gap-[10px] p-[26px_28px]">
       <div class="flex flex-wrap items-center gap-[10px]">
-        <span class="inline-flex items-center gap-[6px] rounded-[20px] border border-border bg-white px-[10px] py-[4px] text-caption font-bold uppercase tracking-[0.04em] text-blue-mid">
-          {props.article.tag}
-        </span>
+        <For each={articleTags(props.article)}>
+          {(tag) => (
+            <span class="inline-flex items-center gap-[6px] rounded-[20px] border border-border bg-white px-[10px] py-[4px] text-caption font-bold uppercase tracking-[0.04em] text-blue-mid">
+              {tag.name}
+            </span>
+          )}
+        </For>
         {props.article.date && (
           <span class="text-caption font-semibold text-ink-soft">
             {props.article.date}
@@ -37,11 +43,11 @@ export default function ArticleCard(props: { article: Article }) {
       href={props.article.detailUrl}
       class="group block overflow-hidden rounded-xl border-[1.5px] border-border bg-white shadow-1 transition-all duration-200 hover:-translate-y-[3px] hover:border-blue-tint-2 hover:shadow-2"
     >
-      {thumb ? (
+      {thumb() ? (
         <div class="grid grid-cols-[260px_1fr] max-sm:grid-cols-1">
           <div class="bg-blue-tint-2">
             <img
-              src={thumb}
+              src={thumb()!}
               alt={props.article.title.en}
               loading="lazy"
               class="block h-full w-full min-h-[180px] object-cover max-sm:max-h-[220px]"

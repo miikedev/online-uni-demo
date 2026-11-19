@@ -1,5 +1,7 @@
 # SolidStart
 
+News & Events lists and article details are now driven by the live CMS API, filtered by tag and validated at the network boundary. Copy `.env.example` to `.env` and set `VITE_API_BASE_URL` for your environment. See [API integration](docs/api-integration.md) and [news & events navigation](docs/news-events-nav.md).
+
 ## Project status and implementation history
 
 Student admission and Google sign-in are temporarily paused; their source is preserved for the developer handoff. See [admission pause and reactivation](docs/admission-pause.md).

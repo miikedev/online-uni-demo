@@ -7,19 +7,23 @@ import type { Article } from "~/data/news";
 interface ArticleDetailProps {
   article: Article;
   category: NewsCategory;
+  related: Article[];
 }
 
 /** Full article detail page assembled from the prototype's hero + shell +
  * related sections. */
 export default function ArticleDetail(props: ArticleDetailProps) {
-  const { article, category } = props;
   return (
     <>
-      <ArticleHero category={category} article={article} />
+      <ArticleHero category={props.category} article={props.article} />
       <section class="bg-white pb-24">
         <div class="mx-auto w-full max-w-[1180px] px-8 max-sm:px-5">
-          <ArticleContent article={article} />
-          <RelatedArticles category={category} article={article} />
+          <ArticleContent article={props.article} />
+          <RelatedArticles
+            category={props.category}
+            article={props.article}
+            articles={props.related}
+          />
         </div>
       </section>
     </>

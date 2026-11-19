@@ -51,96 +51,42 @@ Three tabbed sections below main nav:
 
 ---
 
-## Dynamic Content Features
+## Dynamic Content (live CMS API since 2026-11-19)
 
-### 1. Article Cards (All Pages)
-- Title (English + Myanmar)
-- Date
-- Tag/Category
+### Article Cards (All Pages)
+- Title (English + Myanmar when supplied)
+- Date from `published_at`
+- Every CMS tag as a badge (not one hardcoded category label)
 - Excerpt
-- Thumbnail (Opening Ceremony only)
-- Link to detail page
+- CMS cover image when `cover_image_url` is set, otherwise the dummy data's inline-SVG fallback art
+- Link to detail page built from the section slug and post slug
 
-### 2. Search/Filter
-- Client-side search by `data-title` attribute
-- Updates count badge dynamically
-- Shows "no results" message when empty
+### Search/Filter
+- Client-side title/excerpt search over the fetched list
+- Count badge reflects fetched articles or filtered results
 
-### 3. Count Badge
-- Displays total articles or filtered count
+### Count Badge
+- Displays the fetched article count or filtered count
 - Text varies: "articles" vs "announcements"
 
-### 4. Page Header
-- Breadcrumb navigation
-- Page title and description
+### Page Header
+- Breadcrumb navigation, page title and description stay in static route config
 
----
+## API-backed architecture
 
-## Design Architecture for Dynamic Content
-
-### Data Structure (JSON)
-```json
-{
-  "category": "opening-ceremony",
-  "articles": [
-    {
-      "id": "string",
-      "title": { "en": "string", "my": "string" },
-      "date": "YYYY-MM-DD",
-      "tag": "string",
-      "excerpt": "string",
-      "thumbnail": "url | null",
-      "detailUrl": "string"
-    }
-  ]
-}
-```
-
-### Component Architecture
-```
-news-events/
-├── data/
-│   ├── opening-ceremony.json
-│   ├── announcements.json
-│   └── news.json
-├── components/
-│   ├── article-card.js
-│   ├── search-filter.js
-│   └── count-badge.js
-└── templates/
-    └── article-detail.html
-```
-
-### Implementation (SolidStart SSR)
-
-#### Routes
-```
-src/routes/news-and-events/
-├── index.tsx              (redirects to opening-ceremony)
-├── opening-ceremony.tsx
-├── announcements.tsx
-└── news.tsx
-```
-
-#### Data Layer
-```
-src/data/news-events/
-├── types.ts               (Article, NewsCategory interfaces)
-├── index.ts               (exports, newsTabs config)
-├── opening-ceremony.ts
-├── announcements.ts
-└── news.ts
-```
-
-#### Components
-```
+```text
+.env                              VITE_API_BASE_URL (copy from .env.example)
+src/lib/api.ts                    URL building, Zod validation, HTTP errors
+src/lib/api-query.ts              createApiQuery() Solid hook wrapper
+src/lib/news-api.ts               Per-endpoint server functions + query cache + hooks
+src/lib/news-mapper.ts            CMS post -> Article, tag filtering, HTML -> blocks
 src/components/news-events/
-├── ArticleCard.tsx         (individual card)
-├── ArticleList.tsx         (list + search/filter)
-└── NewsSubnav.tsx          (tab navigation)
+  CategoryArticleList.tsx         One Suspense/ErrorBoundary region per section
+  NewsArticleRoute.tsx            Parallel detail + section-list requests
+  ArticleCard.tsx / ArticleHero.tsx / RelatedCard.tsx  Render all tags
+src/routes/news/{news,announcements,opening-ceremony}/index.tsx
 ```
 
-### API-Ready Architecture
-- Dummy data in `src/data/news-events/*.ts`
-- To bind API: replace data imports with `server` functions
-- Components stay unchanged, only data source changes
+The three list routes pass their static `NewsCategory` metadata (label, count label, related label) to `CategoryArticleList`; the actual posts come from one shared `GET /api/posts?page=1&per_page=50` request cached under `news-posts`. Each section filters that response by its own CMS tag. Detail routes use `GET /api/posts/{slug}` for the article and the same shared list for the related card. Every list and detail route also exports a `preload` function that calls those cached queries. Because all sections share one list key, switching tabs reuses the loaded response instead of starting another request — tab clicks show their articles immediately. Requests run in SolidStart server functions because the CMS has no CORS headers and the site CSP restricts `connect-src`.
+
+The backend currently ignores `tags=` in list responses, so `postsToArticles()` filters by each post's `tags` array. Public section `announcements` maps to CMS tag `announcement`. Static article modules under `src/data/news/` remain as reference data and for section labels; they are no longer the rendered source. See [API integration](api-integration.md) for the response envelope, validation, configuration, and reversal steps.

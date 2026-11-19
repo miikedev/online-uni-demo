@@ -86,3 +86,7 @@ export const openingCeremony: NewsCategory = {
     },
   ],
 };
+
+/** Reused by API-backed news posts when the CMS has no cover image. */
+export const NEWS_LETTER_FALLBACK_IMAGE = LETTER_ART;
+export const NEWS_DOCUMENT_FALLBACK_IMAGE = DOC_ART;
