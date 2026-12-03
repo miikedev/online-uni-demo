@@ -1,22 +1,26 @@
+import { Show, createResource } from "solid-js";
 import PartnerGrid from "~/components/PartnerGrid";
 import { collaborationPage } from "~/data/collaboration";
-import { partners } from "~/data/partners";
+import { groupPartners } from "~/data/partner-categories";
+import { loadPartnerCatalog } from "~/lib/partner-catalog";
 
 export default function PartnerWall() {
-  const local = partners.filter((p) => p.group !== "International");
-  const international = partners.filter((p) => p.group === "International");
+  const [catalog] = createResource(() => loadPartnerCatalog());
   return (
-    <PartnerGrid
-      eyebrow={collaborationPage.eyebrow}
-      heading={collaborationPage.heading}
-      lede={collaborationPage.lede}
-      note={collaborationPage.note}
-      showHeader={false}
-      groups={[
-        { label: "Local", partners: local },
-        { label: "International", partners: international },
-      ]}
-      class="pt-16 pb-24"
-    />
+    <Show when={!catalog.error} fallback={<div class="mx-auto max-w-[1180px] px-8 py-16 text-body text-ink-soft" role="alert">Collaboration partners are temporarily unavailable.</div>}>
+      <Show when={catalog()} fallback={<div class="mx-auto max-w-[1180px] px-8 py-16 text-body text-ink-soft" role="status">Loading collaboration partners…</div>}>
+        {(data) => (
+          <PartnerGrid
+            eyebrow={collaborationPage.eyebrow}
+            heading={collaborationPage.heading}
+            lede={collaborationPage.lede}
+            note={collaborationPage.note}
+            showHeader={false}
+            groups={groupPartners(data().categories, data().partners)}
+            class="pt-16 pb-24"
+          />
+        )}
+      </Show>
+    </Show>
   );
 }

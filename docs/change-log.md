@@ -1,5 +1,13 @@
 # Implementation change log
 
+## 2026-12-03 — Publish the collaboration catalog work to the demo repository
+
+1. **Purpose:** Publish the current site, including the pending collaboration category/catalog work, to the newly created `miikedev/online-uni-demo` repository for demonstration.
+2. **Affected files:** `src/data/partners.ts` restored the Singapore-Myanmar Vocational Training Institute (SMV) to the `international` category. The uncommitted catalog migration had assigned it `local`, contradicting the existing 16 Local / 1 International data contract, the category tests, the page subtitle, and the change-log entry for the category migration. Documentation, components, and tests from the catalog work are published as written.
+3. **Behavior:** The collaboration page again renders both Local and International sections, with SMV under International. No other production behavior changes.
+4. **Validation:** `bun test src/data/partner-categories.test.ts src/lib/partner-catalog.test.ts` passed (10 tests, 51 assertions). `bun run build` passed. `git diff --check` passed.
+5. **Follow-up / reversal:** If SMV is intentionally local, change its `categoryId` back to `local`, update the category tests and collaboration copy to match a single group, and re-run the validation. This repository snapshot is published to `demo`; `origin` remains the private source repository.
+
 ## 2026-11-19 — Fix empty server-function RPC responses on client navigation
 
 1. **Purpose:** Clicking a News & Events tab (or any client-side link that triggers a `query()` fetch) navigated correctly but never rendered API data; a full browser reload showed it immediately. The cause was not the router cache: the CSP middleware rebuilt every response with `new Response(response.body, …)`, which detached the streamed body of server-function RPC responses (`/_server?id=…`). The browser received HTTP 200 with an empty body, so `createAsync` never got a payload.
@@ -47,6 +55,27 @@
 3. **Behavior:** Documentation only. No source selection, endpoint, environment variable, or auth behavior changed; the app still uses mock catalog data and admission remains paused.
 4. **Validation:** `bun run build` and `git diff --check` passed. `bun test src/lib/partner-catalog.test.ts src/data/partner-categories.test.ts` ran 10 tests with 8 passing: all 5 source-boundary/HTTP-adapter tests pass, but 2 pre-existing `partner-categories` assertions fail because the uncommitted `src/data/partners.ts` edit reclassifies the formerly International SMV partner as `local` (17 local / 0 international vs. the expected 16 / 1). Those data and test files were left untouched. Live API checks remain pending because no endpoint exists.
 5. **Follow-up / reversal:** Once the partner classification is settled, reconcile the category expectations or data and re-run the suite. When an endpoint exists, follow the activation checklist and update both API guides. To reverse, delete `docs/api-integration.md` and remove the links added to `README.md` and `docs/collaboration-categories.md`.
+
+## 2026-10-26 — Prepare collaboration catalog for its future API
+
+1. **Source boundary:** Added `src/lib/partner-catalog.ts`. The collaboration page now loads through one source interface; today the default returns existing mock files. Zod validates response shape and category references before rendering.
+2. **HTTP adapter:** Added an injectable JSON endpoint adapter with status handling. Category IDs are runtime strings so API categories can be added without changing a TypeScript union. The adapter is not selected because the API is not available yet.
+3. **Loading behavior:** `PartnerWall` uses a Solid resource and reports loading/unavailable status. The homepage continues using its flat mock partner list.
+4. **Planning and tests:** Documented the proposed response envelope and migration steps in `docs/collaboration-categories.md`. Added source boundary and HTTP adapter tests in `src/lib/partner-catalog.test.ts`.
+5. **Validation:** `bun test src/data/partner-categories.test.ts src/lib/partner-catalog.test.ts` passed (10 tests, 51 assertions). `bun run build` and `git diff --check` passed. Validation also rejects executable link URLs and protocol-relative image hosts. Browser/live API checks remain pending because no API endpoint exists. Admission and HTML reference files are unaffected.
+
+## 2026-10-26 — Fix missing collaboration category headings
+
+1. Traced `PartnerWall`'s category group data into `PartnerGrid`. The source supplied `heading`, while the grid rendered `label`, leaving category headings blank; the bundler did not type-check this mismatch.
+2. Updated `PartnerGrid` to consume the shared `PartnerGroup` shape, render group headings/counts from `heading`, and iterate reactively with Solid `<For>`. The homepage's flat partner input still renders without category headings.
+3. Validation: `bun run build` and `git diff --check` passed; source inspection confirmed the grid now reads `group.heading`. Browser rendering was not verified.
+
+## 2026-10-26 — Category-driven collaboration headings
+
+1. **Data:** Added ordered category definitions and a validated grouping helper in `src/data/partner-categories.ts`. Migrated all 17 partner records from optional/defaulted grouping to explicit typed category IDs, preserving the existing 16 Local / 1 International split and all partner links/images.
+2. **Rendering:** Replaced hardcoded filters/headings in `PartnerWall`. Updated `PartnerGrid` to derive groups reactively and render configured headings, optional descriptions, counts, and matching cards using Solid's `<For>`. Empty groups are hidden, an empty catalog has a message, and the homepage retains its flat grid. Category headings use shared typography tokens and labeled regions.
+3. **Page copy and documentation:** Updated the collaboration page subtitle to include both local and international partners. Added `docs/collaboration-categories.md` explaining architecture and data-only category additions; linked it from the README.
+4. **Validation:** Added Bun tests for membership preservation, a third category, ordering, descriptions, empty categories, invalid ownership, and duplicate IDs. All five collaboration tests passed (36 assertions); the combined collaboration/academic catalog run also passed (10 tests, 596 assertions). `bun run build` and `git diff --check` passed. Source review confirmed the homepage still supplies a flat list, empty groups are filtered, and no old `.group` consumers remain. Browser layout and live interactions were not verified. No admission or reference HTML changes.
 
 ## 2026-10-26 — Rename homepage hero admission button
 

@@ -2,6 +2,8 @@
 
 News & Events lists and article details are now driven by the live CMS API, filtered by tag and validated at the network boundary. Copy `.env.example` to `.env` and set `VITE_API_BASE_URL` for your environment. See [API integration](docs/api-integration.md) and [news & events navigation](docs/news-events-nav.md).
 
+Collaboration headings still use a validated catalog source that is mock backed today and prepared for a future API. See [collaboration category and API planning](docs/collaboration-categories.md).
+
 ## Project status and implementation history
 
 Student admission and Google sign-in are temporarily paused; their source is preserved for the developer handoff. See [admission pause and reactivation](docs/admission-pause.md).
@@ -9,6 +11,8 @@ Student admission and Google sign-in are temporarily paused; their source is pre
 Record every implementation step and its validation in the [implementation change log](docs/change-log.md). Repository working agreements are in [AGENTS.md](AGENTS.md).
 
 Site font sizes are centralized in `src/styles/typography.css`; see the [typography token guide](docs/typography.md) for usage and adjustments.
+
+Collaboration headings and groups use a validated catalog source that is mock backed today and prepared for an API. See [collaboration categories and API planning](docs/collaboration-categories.md).
 
 The [academic navigation documentation](docs/academic-navigation.md) traces faculty → department → program pages, explains provisional content, and lists maintenance checks. Use `bun test src/data/departments.test.ts` for catalog validation, `bun run build` to build, and `bun run start` to serve the built app with Bun.
 

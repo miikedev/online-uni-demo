@@ -1,11 +1,8 @@
-import { For } from "solid-js";
+import { For, createMemo, createUniqueId } from "solid-js";
+import { Dynamic } from "solid-js/web";
 import Reveal from "~/components/home/Reveal";
 import type { Partner } from "~/data/partners";
-
-export interface PartnerGroupDef {
-  label: string;
-  partners: Partner[];
-}
+import type { PartnerGroup } from "~/data/partner-categories";
 
 export default function PartnerGrid(props: {
   eyebrow: string;
@@ -13,12 +10,15 @@ export default function PartnerGrid(props: {
   lede: string;
   note: string;
   partners?: Partner[];
-  groups?: PartnerGroupDef[];
+  groups?: PartnerGroup<Partner>[];
   showHeader?: boolean;
   class?: string;
 }) {
-  const groups: PartnerGroupDef[] =
-    props.groups ?? [{ label: "", partners: props.partners ?? [] }];
+  const headingId = createUniqueId();
+  const groups = createMemo<PartnerGroup<Partner>[]>(() =>
+    (props.groups ?? [{ id: "all", heading: "", partners: props.partners ?? [] }])
+      .filter(group => group.partners.length > 0),
+  );
 
   return (
     <section class={props.class ?? "py-12"}>
@@ -35,20 +35,29 @@ export default function PartnerGrid(props: {
           </Reveal>
         )}
 
-        {groups.map((group, gi) => (
-          <div>
-            {group.label && (
-              <h3
-                class={`${
-                  gi > 0 ? "mt-12 " : ""
-                }text-body font-extrabold uppercase tracking-[0.04em] text-blue-mid`}
-              >
-                {group.label}
-              </h3>
+        <For each={groups()} fallback={<p class="text-body text-ink-soft">No collaboration partners are available yet.</p>}>
+          {(group, gi) => (
+          <div role={group.heading ? "region" : undefined} aria-labelledby={group.heading ? `${headingId}-${group.id}` : undefined}>
+            {group.heading && (
+              <div class={gi() > 0 ? "mt-12" : ""}>
+                <div class="flex flex-wrap items-baseline gap-3">
+                  <Dynamic
+                    component={props.showHeader === false ? "h2" : "h3"}
+                    id={`${headingId}-${group.id}`}
+                    class="text-title-sm font-extrabold text-blue"
+                  >
+                    {group.heading}
+                  </Dynamic>
+                  {/* <span class="text-label font-semibold text-blue-mid">
+                    {group.partners.length} {group.partners.length === 1 ? "partner" : "partners"}
+                  </span> */}
+                </div>
+                {group.description && <p class="mt-2 max-w-[640px] text-body leading-body text-ink-soft">{group.description}</p>}
+              </div>
             )}
             <div
               class={`grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-[14px] ${
-                group.label ? "mt-[8px]" : "mt-9"
+                group.heading ? "mt-[8px]" : "mt-9"
               }`}
             >
               <For each={group.partners}>
@@ -87,7 +96,8 @@ export default function PartnerGrid(props: {
               </For>
             </div>
           </div>
-        ))}
+          )}
+        </For>
 
         {/* {props.note && (
           <Reveal>

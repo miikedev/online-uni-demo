@@ -3,7 +3,7 @@ import type { AboutCrumb } from "~/data/about";
 export const collaborationPage = {
   title: "Collaboration",
   subtitle:
-    "MNOU works hand in hand with interim university councils across the country to deliver the Interim Education Program.",
+    "MNOU works with local and international partner institutions to support its education programs.",
   crumbs: [{ label: "Home", href: "/" }, { label: "Collaboration" }] as AboutCrumb[],
   eyebrow: "Collaboration",
   heading: "Who collaborates with us",

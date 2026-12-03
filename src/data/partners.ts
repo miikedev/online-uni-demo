@@ -4,13 +4,14 @@ export interface Partner {
   url: string;
   image: string;
   external?: boolean;
-  group?: "Local" | "International";
+  categoryId: string;
 }
 
 const PLACEHOLDER = "https://www.mnou.university/";
 
 export const partners: Partner[] = [
   {
+    categoryId: "local",
     acronym: "IAC",
     name: "Interim Administrative Council (Monywa University)",
     image: "/iucs-logos/monywa-u-ac.jpg",
@@ -18,18 +19,21 @@ export const partners: Partner[] = [
     external: true,
   },
   {
+    categoryId: "local",
     acronym: "IUC",
     name: "Interim University Council (Bhamo)",
     image: "/iucs-logos/ucsb-bhamo-iuc.jpg",
     url: PLACEHOLDER,
   },
   {
+    categoryId: "local",
     acronym: "UCT",
     name: "University Council (Taunggok University)",
     image: "/iucs-logos/taunggok-uct.jpeg",
     url: PLACEHOLDER,
   },
   {
+    categoryId: "local",
     acronym: "HTU",
     name: "Hinthada Technological University IUAC",
     image: "/iucs-logos/hinthada-tu-iuac.jpg",
@@ -37,6 +41,7 @@ export const partners: Partner[] = [
     external: true,
   },
   {
+    categoryId: "local",
     acronym: "BUC",
     name: "Bago University Interim Administrative Council",
     image: "/iucs-logos/bago-iuac.jpg",
@@ -44,6 +49,7 @@ export const partners: Partner[] = [
     external: true,
   },
   {
+    categoryId: "local",
     acronym: "UON",
     name: "University of Nursing (Mandalay) — Interim University Council",
     image: "/iucs-logos/uon-mandalay-iumc.jpg",
@@ -51,6 +57,7 @@ export const partners: Partner[] = [
     external: true,
   },
   {
+    categoryId: "local",
     acronym: "NUAC",
     name: "National University of Arts and Culture — Yangon",
     image: "/iucs-logos/nuac-yangon.jpg",
@@ -58,6 +65,7 @@ export const partners: Partner[] = [
     external: true,
   },
   {
+    categoryId: "local",
     acronym: "UMC",
     name: "University of Mandalay Interim Council",
     image: "/iucs-logos/umc-mandalay.jpeg",
@@ -65,6 +73,7 @@ export const partners: Partner[] = [
     external: true,
   },
   {
+    categoryId: "local",
     acronym: "YAU",
     name: "Yezin Agricultural University Interim Council",
     image: "/iucs-logos/yau-agri.png",
@@ -72,6 +81,7 @@ export const partners: Partner[] = [
     external: true,
   },
   {
+    categoryId: "local",
     acronym: "DTU",
     name: "Dawei Technological University Council",
     image: "/iucs-logos/dtu-dawei.jpg",
@@ -79,6 +89,7 @@ export const partners: Partner[] = [
     external: true,
   },
   {
+    categoryId: "local",
     acronym: "ILU",
     name: "Interim Lashio University Council",
     image: "/iucs-logos/ilu-lashio.jpg",
@@ -86,6 +97,7 @@ export const partners: Partner[] = [
     external: true,
   },
   {
+    categoryId: "local",
     acronym: "NMC",
     name: "Interim National Management Degree College Council",
     image: "/iucs-logos/nmc.jpg",
@@ -93,6 +105,7 @@ export const partners: Partner[] = [
     external: true,
   },
   {
+    categoryId: "local",
     acronym: "IVS",
     name: "Interim University Council — Veterinary Science",
     image: "/iucs-logos/ivs-vet.png",
@@ -100,6 +113,7 @@ export const partners: Partner[] = [
     external: true,
   },
   {
+    categoryId: "local",
     acronym: "KUC",
     name: "Kyaukse University Administrative Council",
     image: "/iucs-logos/kuc-kyaukse.jpg",
@@ -107,6 +121,7 @@ export const partners: Partner[] = [
     external: true,
   },
   {
+    categoryId: "local",
     acronym: "MUC",
     name: "Maubin University Interim Administrative Council",
     image: "/iucs-logos/muc-maubin.jpg",
@@ -114,16 +129,17 @@ export const partners: Partner[] = [
     external: true,
   },
   {
-    acronym: "SMV",
-    name: "Singapore-Myanmar Vocational Training Institute",
-    image: "/iucs-logos/smvti.jpg",
-    url: PLACEHOLDER,
-    group: "International",
-  },
-  {
+    categoryId: "local",
     acronym: "WYU",
     name: "West Yangon University — Interim Administrative Council",
     image: "/iucs-logos/wyu-west-yangon.jpg",
+    url: PLACEHOLDER,
+  },
+  {
+    categoryId: "international",
+    acronym: "SMV",
+    name: "Singapore-Myanmar Vocational Training Institute",
+    image: "/iucs-logos/smvti.jpg",
     url: PLACEHOLDER,
   },
 ];
